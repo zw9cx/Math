@@ -1,0 +1,39 @@
+# LaTeX の補助ファイルとログ
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.dvi
+*.xdv
+
+# 文献、索引、用語集の生成ファイル
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.idx
+*.ilg
+*.ind
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+
+# Beamer の補助ファイル
+*.nav
+*.snm
+*.vrb
+
+# TeX 原稿と PDF はバージョン管理する
+!*.tex
+!*.pdf
