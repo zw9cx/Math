@@ -1,0 +1,965 @@
+\documentclass{ltjsarticle}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{ascmac}
+\usepackage{latexsym}
+\usepackage{fancybox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usetikzlibrary{intersections,calc,arrows.meta}
+
+
+\theoremstyle{definition}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{補題}[section]
+\newtheorem{cor}{系}[section]
+\newtheorem{proposition}{命題}[section]
+\newtheorem{definition}{定義}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{excercize}{演習}[section]
+\newtheorem{problem}{問題}[section]
+\newtheorem{remark}{注意}[section]
+
+\newcommand{\inn}{~\text{in}\ }
+\newcommand{\on}{~\text{on}\ }
+\newcommand{\loc}{\text{loc}}
+\newcommand{\Om}{\Omega}
+\newcommand{\pOm}{\partial\Omega}
+\newcommand{\Ombar}{\overline{\Omega}}
+\newcommand{\ssubset}{\subset\subset}
+\let\div\relax
+\DeclareMathOperator{\div}{\mathrm{div}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+\usepackage[shortlabels]{enumitem}
+
+\DeclareMathOperator{\Ker}{\mathrm{Ker}}
+\DeclareMathOperator{\Image}{\mathrm{Im}}
+\DeclareMathOperator{\id}{\mathrm{id}}
+\DeclareMathOperator{\dist}{\mathrm{dist}}
+\DeclareMathOperator{\diam}{\mathrm{diam}}
+\DeclareMathOperator{\tr}{\mathrm{tr}}
+\DeclareMathOperator{\diag}{\mathrm{diag}}
+
+\allowdisplaybreaks
+
+
+
+\begin{document}
+
+\title{楕円型偏微分方程式　覚書}
+\author{D}
+\date{\today}
+\maketitle
+
+\tableofcontents
+
+\begin{thebibliography}{99}
+  \bibitem[GT]{GilbargTrudinger}
+  D. Gilbarg and N. S. Trudinger, 
+  \newblock {\em Eliptic Partial Differential Equations of Second Order}, Classics in Mathematics, Springer, 2001
+\end{thebibliography}
+
+
+
+\clearpage
+
+\section{Laplace方程式}
+
+\(\Omega\subset \mathbb{R}^n\)を領域とする．\(\Om_0\subset\Om\)を\(C^1\)級の境界を持つ有界な部分領域とするとき，次のGaussの発散定理が成り立つことを思い出そう；すなわち，\(\Om\)上の\(C^1\)級ベクトル場\(\bm w\)に対して
+\begin{equation}\label{thm:Gauss-div}
+  \int_\Om \div\bm w~ dx=\int_{\pOm}\bm w\cdot\bm \nu ~ds
+\end{equation}
+が成立する．ここに，\(\bm\nu \)は\(\pOm\)における外向き単位法線ベクトルであり，\(ds\)は\(\pOm\)における\((n-1)\)-次元の面積要素である．\(\bm w=Du(=\nabla u)\)に対して\eqref{thm:Gauss-div}を適用すると，次の公式が得られる；
+\begin{equation}\label{eq:Laplacian-formula}
+  \int_\Om \Delta u ~dx=\int_{\pOm}Du\cdot \bm\nu~ds=\int_{\pOm} \frac{\partial u}{\partial \bm \nu}~ds.
+\end{equation}
+
+\subsection{平均値の定理}
+
+\begin{screen}
+  \begin{definition}
+    \(u\in C^2(\Omega)\)が調和（harmonic）であるとは，\(\Delta u=0\inn \Omega\)であることをいう．また，\(u\)が劣調和（subharmonic）（優調和（superharmonic））であるとは，それぞれ\(\Delta u\geq(\leq )~0\inn \Om\)であることをいう．
+  \end{definition}
+\end{screen}
+
+\(u\)が優調和ならば\(-u\)は劣調和なので，優調和関数に関する命題はしばしば劣調和関数の場合に帰着されることに注意する．
+
+\begin{screen}
+  \begin{theorem}\label{thm:mean-value}
+    \(u\in C^2(\Om)\)とする．\(\Delta u\geq(\leq)~0\inn \Om\)ならば，任意の球\(B=B_R(y)\ssubset\Om\)に対して次の公式が成立する；
+    \begin{align}
+    u(y)&\leq (\geq)~\frac{1}{n\omega_n R^{n-1} }\int_{\partial  B}u~ds,\\
+    u(y)& \leq (\geq)~\frac{1}{\omega_n R^n }\int_{B}u~dx.
+    \end{align}
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \(u\)が劣調和の場合のみ示す．\(\rho\in(0,R)\)を任意にとり，\(B_\rho=B_\rho(y)\)とおき\(B_\rho\)上で\eqref{eq:Laplacian-formula}を用いると
+  \begin{equation}
+    \int_{\partial B_\rho}\frac{\partial u}{\partial \bm \nu}~ds=\int_{B_\rho} \Delta u ~dx\geq0
+  \end{equation}
+  を得る．この等式の左辺を変形すると\footnote{二つ目の等号は次の計算に基づいている；\(\frac{\partial u}{\partial \bm \nu}(y+\rho\omega)=Du(y+\rho\omega)\cdot \frac{y+\rho\omega-y}{|y+\rho\omega-y|}=Du(y+\rho\omega)\cdot\omega,~ \frac{\partial u}{\partial  \rho}(y+\rho\omega)=Du(y+\rho\omega)\cdot \frac{\partial(y+\rho\omega)}{\partial \rho}=Du(y+\rho\omega)\cdot\omega.\)}
+  \begin{align*}
+    \int_{\partial B_\rho}\frac{\partial u}{\partial \bm \nu}~ds
+    &=\rho^{n-1}\int_{|\omega|=1}\frac{\partial u}{\partial \bm \nu}(y+\rho\omega)~d\omega\\
+    &=\rho^{n-1}\int_{|\omega|=1}\frac{\partial u}{\partial \rho}(y+\rho\omega)~d\omega\\
+    &=\rho^{n-1}\frac{\partial}{\partial\rho}\int_{|\omega|=1}u(y+\rho\omega)~d\omega\\
+    &=\rho^{n-1}\frac{\partial}{\partial\rho}\left(\rho^{1-n}\int_{\partial B_\rho}u~ds\right)
+  \end{align*}
+となるから，\(\rho\)の関数\(\displaystyle\rho^{1-n}\int_{\partial B_\rho}u(y+\rho\omega)~ds\)は\(0<\rho<R\)で単調増加．よって
+\begin{equation}
+  \rho^{1-n}\int_{\partial B_\rho}u~ds\leq R^{1-n}\int_{\partial B_R}u~ds\quad(0<\forall\rho<R)
+\end{equation}
+を得る．また，\(u\)は\(y\)で連続であるから，積分領域が有界であることに注意して
+\begin{align}
+  \left|\rho^{1-n}\int_{\partial B_\rho}u~ds-n\omega_n u(y)\right|
+  &\leq \int_{|\omega|=1}|u(y+\rho\omega)-u(y)|~d\omega\to0\quad(\rho\to0)
+\end{align}
+を得る．よって，\(\rho\to0\)とすれば前半の不等式
+\begin{equation}
+  u(y)\leq\frac{1}{n\omega_n R^{n-1} }\int_{\partial  B}u~ds
+\end{equation}
+を得る．後半の不等式は，不等式\(\displaystyle n\omega_n\rho^{n-1}u(y)\leq \int_{\partial B_\rho}u ~ds\)を\(r\in[0,R]\)で積分すると得られる．
+\end{proof}
+
+\subsection{最大値原理}
+
+\begin{screen}
+  \begin{theorem}\label{thm:max-principle}
+    \(u\in C^2(\Om)\)が\(\Delta u\geq(\leq)~0\inn \Om\)を満たすとする．ある\(y\in \Om\)が存在して\(u(y)=\sup_\Om u\ (\inf_\Om u)\)となるならば\(u\)は定数である．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  劣調和の場合のみ示す．\(M\coloneq\sup_\Om u,~\Om_M\coloneq \{z\in \Om \mid u(z)=M\}\)とおく．\(y\in\Om_M\)より\(\Om_M\neq \emptyset\)であり，\(u\)は連続であるから\(\Om_M\)は\(\Om\)の閉集合である．\(z\in \Om_M\)を任意に取る．劣調和関数\(u-M\)に対して定理\eqref{thm:mean-value}を適用すると，任意の球\(B_R(z)\ssubset\Om\)に対して
+  \begin{equation}
+    0=u(z)-M\leq \frac{1}{\omega_n R^n}\int_{B_R(z)}(u-M)~dx\leq0
+  \end{equation}
+  が成立するから\(u=M\inn B_R(z)\)であり，したがって\(B_R(z)\subset \Om_M\)である．よって\(\Om_M\)は\(\Om\)の開集合である，\(\Om\)の連結性から\(\Om_M=\Om\)となるしかない．
+\end{proof}
+
+  \begin{cor}\label{cor:sup-bd}
+    \(\Om\)を有界領域とする．\(u\in C^2(\Om)\cap C^0(\Ombar)\)が\(\Delta u\geq(\leq)~0\inn \Om\)を満たすとする．このとき
+    \begin{equation}
+      \sup_\Om u=\sup_{\pOm} u~(\inf_\Om u=\inf_{\pOm} u)
+    \end{equation}
+    が成立する．したがって，調和関数\(u\)に対しては次の評価が成り立つ；
+    \begin{equation}
+      \inf_{\pOm} u\leq u(x)\leq \sup_{\pOm} u\quad(x\in \Om).
+    \end{equation}
+  \end{cor}
+
+  \begin{proof}
+    劣調和の場合のみ示す．\(u\)は有界閉集合\(\Ombar\)上で最大値をもつ．もし\(\Om\)上で最大値をとるならば\(u\)は\(\Om\)上定数であり，\(u\)の連続性から\(\pOm\)上でも同じ値を取るから所望の等式は成立する．もし\(x\in \pOm\)で最大値をとるならば，\(u(y)\leq u(x)=\sup_{\pOm}u\ (\forall y\in \Om)\)より\(\sup_{\Om}u\leq \sup_{\pOm}u\)．また，\(x_n\to x\)なる\((x_n)_n\subset \Om\)をとれば，\(u\)の\(\Ombar\)における連続性から\(\sup_\Om u\geq u(x_n)\to u(x)=\sup_{\pOm}u\)が従う．以上より所望の等式を得る．
+  \end{proof}
+
+  \begin{cor}\label{cor:comparison-principle}
+    \(u,v\in C^2(\Om)\cap C^0(\Ombar)\)が\(\Delta u=\Delta v\inn\Om,\ u=v\on \pOm\)を満たすならば，\(u=v\inn \Om.\)
+  \end{cor}
+
+  \begin{proof}
+    \(w=u-v\)とおくと\(w\in C^2(\Om)\cap C^0(\Ombar)\)は\(\Om\)上調和で\(w=0\on\pOm\)を満たす．よって系\eqref{cor:sup-bd}より\(w=0\inn \Om\).
+  \end{proof}
+
+\subsection{Harnackの不等式}
+
+\begin{screen}
+  \begin{theorem}\label{thm:Harnack-ineq}
+    \(u\)を\(\Om\)上の非負調和関数とする．任意の有界部分領域\(\Om'\ssubset\Om\)に対して，\(\Om'\)のみに依存する定数\(C=C_{\Om'}\)が存在して，次の不等式を満たす；
+    \[\sup_{\Om'}u\leq C\inf_{\Om'}u.\]
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \(y\in\Om,\ B_{4R}(y)\subset\Om\)とする．\(x_1,x_2\in B_R(y)\)を任意にとる．包含関係\(B_R(x_1)\subset B_{2R}(y)\subset B_{3R}(x_2)\)と\(u\geq0\)に注意して定理\eqref{thm:mean-value}を用いると次の不等式たちを得る；
+  \begin{align}
+    u(x_1)&=\frac{1}{\omega_n R^n}\int_{B_R(x_1)}u\ dx\leq\frac{1}{\omega_n R^n}\int_{B_{2R}(y)}u\ dx ,\\
+    u(x_2)&=\frac{1}{\omega_n (3R)^n}\int_{B_{3R}(x_2)}u\ dx\geq \frac{1}{\omega_n (3R)^n}\int_{B_{2R}(y)}u\ dx.
+  \end{align}
+
+  以上より\(u(x_1)\leq 3^nu(x_2)\ (\forall x_1,x_2\in B_R(y))\)を得る．さて，有界な\(\Om'\ssubset\Om\)を任意にとり，\(x_1,x_2\in \overline{\Om'}\)を\(u(x_1)=\sup_{\Om'}u,\ u(x_2)=\inf_{\Om'}u\)となるようにとる．\(\Om\)は弧状連結だから，\(x_1\)と\(x_2\)を結ぶ連続曲線\(\Gamma:[0,1]\to \Om\)がとれる．\(R>0\)を\(4R<\dist(\Gamma,\pOm)\)となるようにとる．\(\{B_R(\Gamma(t))\mid t\in[0,1]\}\)は\(\Gamma([0,1])\)の開被覆である．\(\Gamma([0,1])\)はコンパクトだから，有限個の半径\(R\)の球\(B_1,\ldots,B_N\)で\(\Gamma([0,1])\)を被覆できる．適切に添え字を付け替えることで\(x_1\in B_1,\ x_2\in B_N\)であるとしてよい．このとき，\(B_{4R}(x_i)\subset\Om\)であることに注意して上で得た球における評価を繰り返し用いることにより\(u(x_1)\leq 3^{nN}u(x_2)\)を得る．これが求めるべき不等式であった．．\textcolor{red}{この証明は間違っている．球の個数\(N\)は関数\(u\)に依存しているが，求める定数は\(u\)に依存してはならない．\(R\)を\(\Gamma\)に依存しないように取り，\(\Om'\)を有限個の半径\(R\)の球で被覆して，この議論を適用しなければならない．}
+\end{proof}
+
+\subsection{Greenの表現公式}
+
+\(u,v\in C^2(\Ombar)\)とする．\(\bm w=vDu\)として式\eqref{thm:Gauss-div}を適用すると，Greenの第一公式
+\begin{equation}\label{eq:Green-first}
+  \int_\Om v\Delta u\ dx+\int_\Om Du\cdot Dv\ dx=\int_{\pOm}v\frac{\partial u}{\partial \bm\nu}\ ds
+\end{equation}
+
+を得る．\(u\)と\(v\)を入れ替えた式と辺々引けば，次のGreenの第二公式
+
+\begin{equation}\label{eq:Green-second}
+  \int_\Om (v\Delta u-u\Delta v)\ dx=\int_{\pOm} \left(v\frac{\partial u}{\partial \bm\nu}-u\frac{\partial v}{\partial \bm\nu}\right)\ ds
+\end{equation}
+
+を得る．
+
+\(y\in \Om \)を固定する．正規化されたLaplace方程式の基本解\footnote{{distributionの意味で\(\Delta\Gamma=\delta\)  (Dirac delta)を満たす．}}とは，
+
+\begin{equation}
+  \Gamma(x-y)=\Gamma(|x-y|)=
+  \begin{dcases}
+    \frac{1}{n(2-n)\omega_n}|x-y|^{-n+2} & n>2,\\
+    \frac{1}{2\pi}\log|x-y| & n=2.
+  \end{dcases}
+\end{equation}
+
+のことをいう．微分を計算することで次がわかる；
+
+\begin{align}
+  D_i\Gamma(x-y)&=\frac{1}{n\omega_n}(x_i-y_i)|x-y|^{-n},\\
+  D_{ii}\Gamma(x-y)&=\frac{1}{n\omega_n}|x-y|^{-n}-\frac{1}{\omega_n}(x_i-y_i)^2|x-y|^{-n-2},\\
+  D_{ij}\Gamma(x-y)&=-\frac{1}{\omega_n}(x_j-y_j)|x-y|^{-n-2}\ (i\neq j)
+\end{align}
+
+したがって，特に\(x\neq y\)において\(\Delta\Gamma(x-y)=\sum_{i=1}^n D_{ii}\Gamma(x-y)=0\)である．\(x=y\)における\(\Gamma(x-y)\)の特異性についての定量的な評価を記しておく（後で使うから）；
+
+\begin{align}
+  |D_i\Gamma(x-y)|&\leq \frac{1}{n\omega_n}|x-y|^{-n+1},\\
+  |D_{ij}\Gamma(x-y)|&\leq\frac{1}{\omega_n} |x-y|^{-n},\\
+  |D^{\beta}\Gamma(x-y)|&\leq C_{n,|\beta|}|x-y|^{-n+2-|\beta|}.
+\end{align}
+
+特異性により，\(v=\Gamma(\cdot-y)\)として\(\Om\)上で式\eqref{eq:Green-second}を適用することはできない．そのため\(B_\rho=B_\rho(y)\ (\rho>0)\)として\(\Om\setminus \overline{B_\rho}\)上で適用して，\(\rho\to0\)とすることでこの問題を解消する；
+
+\begin{equation}\label{eq:Green-second-Gamma}
+  \int_{\Om\setminus \overline{B_\rho}} (\Gamma\Delta u-u\Delta \Gamma)\ dx=\int_{\pOm}\left(\Gamma\frac{\partial u}{\partial \bm\nu}-u\frac{\partial \Gamma}{\partial \bm\nu}\right) \ ds-\int_{\partial B_\rho}\left(\Gamma\frac{\partial u}{\partial \bm\nu}-u\frac{\partial \Gamma}{\partial \bm\nu}\right) \ ds.
+\end{equation}
+
+ただし\(\Delta\Gamma=0\)である．右辺の第二項の積分を評価する．\(x\in \partial B_\rho\)に対して\(|x-y|=\rho\)が成立することに注意せよ；
+\begin{align*}
+  \left|\int_{\partial B_\rho}\Gamma(x-y)\frac{\partial u}{\partial \bm\nu} ds\right|
+  &=\left|\Gamma(\rho)\int_{\partial B_\rho}\frac{\partial u}{\partial \bm\nu} ds\right| \leq \frac{1}{n(n-2)\omega_n}\rho^{-n+2}n\omega_n\rho^{n-1}\sup_{B_\rho}|Du|\to0\ (\rho\to0).
+\end{align*}
+
+
+また，\(\partial B_\rho\)上で
+\begin{align*}
+  \frac{\partial\Gamma}{\partial \bm\nu}&=D\Gamma(x-y)\cdot \frac{x-y}{|x-y|}=\sum_{i=1}^n D_i\Gamma(x-y)\cdot\frac{x_i-y_i}{|x-y|}=\frac{1}{n\omega_n}\rho^{-n+1}
+\end{align*}
+
+が成立するから，
+\begin{align*}
+  \int_{\partial B_\rho}u\frac{\partial \Gamma}{\partial \bm\nu} &= \frac{1}{n\omega_n\rho^{n-1}}\int_{\partial B_\rho}u\ dx \to u(y)\ (\rho\to0).
+\end{align*}
+
+さらに，式\eqref{eq:Green-second-Gamma}の左辺に関して
+\begin{equation}
+  \int_{B_\rho}\Gamma\Delta u\ dx=O(\rho^2)\ (\rho\to0)
+\end{equation}
+
+が成立する．よって式\eqref{eq:Green-second-Gamma}において\(\rho\to0\)とすれば，
+
+\begin{equation}\label{eq:Green-rep-formula}
+  u(y)=\int_\Om \Gamma(x-y)\Delta u\ dx
+  -\int_{\pOm}\left(\Gamma(x-y)\frac{\partial u}{\partial \bm\nu}-u\frac{\partial \Gamma}{\partial \bm\nu}(x-y)\right) \ ds
+\end{equation}
+
+となる．これをGreenの表現公式という．\(u\)が\(\Om\)にコンパクト台を持つなら，\eqref{eq:Green-rep-formula}は
+
+\begin{equation}
+  u(y)=\int_\Om \Gamma(x-y)\Delta u(x)\ dx
+\end{equation}
+
+となる．また，\(u\)が\(\Om\)上調和なら，\eqref{eq:Green-rep-formula}は
+
+\begin{equation}\label{eq:Green-harmonic-case}
+  u(y)=\int_{\pOm}\left(u\frac{\partial \Gamma}{\partial \bm\nu}(x-y)-\Gamma(x-y)\frac{\partial u}{\partial \bm\nu}\right) \ ds(x)
+\end{equation}
+
+となる．このとき右辺の被積分関数は\(y\)に関して\(C^\infty\)級，特に実解析的である．よって\(u\)も\(y\)に関して実解析的になる．
+
+さて，\(h\in C^1(\Ombar)\cap C^2(\Om)\)を
+\begin{equation}
+  \Delta h=0\inn \Om,\quad h=-\Gamma(\cdot-y)\on \pOm
+\end{equation}
+
+を満たすものとする\footnote{存在すれば一意である．これは比較原理（系\ref{cor:comparison-principle}）より従う．}．\(u,h\)に関して式\eqref{eq:Green-second}を適用すれば，
+
+\begin{equation}\label{eq:Green-h}
+  -\int_\Om h\Delta u\ dx=\int_{\pOm} \left(u\frac{\partial h}{\partial \bm\nu}-h\frac{\partial u}{\partial \bm\nu}\right) \ ds
+\end{equation}
+
+を得る．ここで，\(G=\Gamma(\cdot-y)+h\)とおき，式\eqref{eq:Green-rep-formula}と式\eqref{eq:Green-h}を辺々足して整理すれば，
+
+\begin{equation}
+  u(y)=\int_{\pOm}\left(u\frac{\partial G}{\partial \bm\nu}-G\frac{\partial u}{\partial \bm\nu}\right) \ ds+\int_\Om G\Delta u\ dx
+\end{equation}
+
+を得る．\(G=0\on \pOm\)であるから，この式は
+
+\begin{equation}\label{eq:Green-rep-general}
+  u(y)=\int_{\pOm} u\frac{\partial G}{\partial \bm\nu} \ ds+\int_\Om G\Delta u\ dx
+\end{equation}
+
+となる．\(G=G(x,y)\)を\(\Om\)におけるGreen関数といい，これは\(\Om\)によって一意に定まる．最後の等式は，\(u\in C^2(\Ombar)\)の各点での値はは境界での値と\(\Delta u\)の値によって復元できることを示している．
+
+\subsection{Poisson積分}
+
+\(B_R=B_R(0)\)とする．\(x\in B_R\setminus\{0\}\)に対して
+\[\bar{x}\coloneq \frac{R^2}{|x|^2}x\]
+と定める（\(B_R\)に関する反転）．\(x=0\)のときは\(\bar{x}=\infty\)と定める．\(B_R\)におけるGreen関数は次で与えられる；
+\begin{align*}
+  G(x,y) &= 
+  \begin{dcases}
+    \Gamma(|x-y|)-\Gamma(\frac{|y|}{R}|x-\bar{y}|),  & y\neq0,\\
+    \Gamma(|x|)-\Gamma(R), & y=0
+  \end{dcases}\\
+  &= \Gamma(\sqrt{|x|^2+|y|^2-2x\cdot y})-\Gamma\left(\sqrt{\left(\frac{|x||y|}{R}\right)^2+R^2-2x\cdot y}\right)\quad (x,y\in B_R,\ x\neq y).
+\end{align*}
+
+これは次のようにして確かめられる；\(y\in B_R\)を固定し，
+
+\begin{equation*}
+h(x)\coloneq
+\begin{dcases}
+  -\Gamma\left(\frac{|y|}{R}|x-\bar{y}|\right),  & y\neq0,\\
+  -\Gamma(R), & y=0
+\end{dcases}
+\end{equation*}
+
+とおくと，\(\Gamma(x-y)\)の微分を計算したときと同様に\(\Delta h=0\inn B_R\)がわかる．\(h(x)=-\Gamma(x-y)\on \partial B_R\)を確かめれば良いが，そのためには\(x\in \partial B_R\)に対して
+
+\[\frac{|y|}{R}|x-\bar{y}|=|x-y|\]
+
+を示せば十分である．これを確かめるには両辺を直接計算してもよいし，図形的な考察により理解することもできる．\(G\)の二行目の表示と，簡単な不等式\(|x|^2+|y|^2\leq (|x||y|/R)^2+R^2\)により次がわかる；
+
+\begin{equation}
+  G(x,y)=G(y,x),\quad G(x,y)\leq0\qquad(x,y\in \overline{B_R}).
+\end{equation}
+
+また，直接計算により，\(x\in \partial B_R\)に対し
+
+\begin{equation}
+ \frac{\partial G}{\partial \bm\nu}=DG\cdot\frac{x}{R}=\frac{R^2-|y|^2}{n\omega_n R}|x-y|^{-n}
+\end{equation}
+
+が確かめられる．\(u\in C^2(B_R)\cap C^1(\overline{B_R})\)が\(B_R\)上調和であるとき，式\eqref{eq:Green-rep-general}より
+
+\begin{equation}\label{eq:Poisson-integral}
+  u(y)=\frac{R^2-|y|^2}{n\omega_n R}\int_{\partial B_R}\frac{u(x)}{|x-y|^{n}}\ ds(x)
+  \quad(y\in B_R)
+\end{equation}
+
+を得る．式\eqref{eq:Poisson-integral}の右辺を\(u\)のPoisson積分という．\(y=0\)とするとこれは平均値の定理の一般化になっている．また，この表示を利用して，次の調和関数の再生公式が得られる；
+
+\begin{screen}
+  \begin{theorem}\label{thm:Poisson-integral}
+    \(\varphi\)を\(\partial B_R\)上の連続関数とする．このとき
+    \begin{equation}
+      u(x)=
+      \begin{dcases}
+        \frac{R^2-|x|^2}{n\omega_n R}\int_{\partial B_R}\frac{\varphi (y)}{|x-y|^{n}}\ ds(y), & x\in B_R,\\
+        \varphi(x), & x\in \partial B_R
+      \end{dcases}
+    \end{equation}
+    とおくと，\(u\)は\(B_R\)上調和であり，\(u\in C(\overline{B_R})\)である．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \(u\)が\(B_R\)上調和であることは直ちにわかる（微分の積分の順序を交換し，\(\partial G/\partial \bm\nu\)が調和であること根気強く計算して確かめよ\footnote{\(R^2-|x|^2=|x-y|^2-2x\cdot(x-y)\)と，\(|x-y|^{-n+2}\)が調和であることを用いて計算した（報告）．}）．\(u\)の\(\partial B_R\)における連続性を確かめる．まず定数関数\(u=1\)に対して式\eqref{eq:Poisson-integral}を適用して，
+  \begin{equation}
+    \int_{\partial B_R}K(x,y)\ d s(y)=1,\quad K(x,y)=\frac{R^2-|x|^2}{n\omega_n R|x-y|^{n}} \quad(x\in B_R,\ y\in\partial B_R)
+  \end{equation}
+  を得る\footnote{\(K\)をPoisson Kernelという．}．\(x_0\in\partial B_R,\ \varepsilon>0\)を任意にとり固定する．\(\varphi\)は\(\partial B_R\)上連続であるから，ある\(\delta>0\)が存在して，\(|x-x_0|<\delta\)ならば\(|\varphi(x)-\varphi(x_0)|<\varepsilon\)となる．このような\(\delta>0\)と，\(|\varphi(x)|\leq M \ (\forall x\in \partial B)\)なる\(M>0\)をとる．\(|x-x_0|<\delta/2\)なる\(x\)を任意にとる．\(x\in B_R\)ならば
+  \begin{align*}
+    |u(x)-u(x_0)| &= \left|\int_{\partial B_R}K(x,y)(\varphi(y)-\varphi(x_0))\ ds(y)\right|\\
+    &\leq \int_{|y-x_0|<\delta}K(x,y)|\varphi(y)-\varphi(x_0)|\ ds(y)
+    +\int_{|y-x_0|\geq\delta}K(x,y)|\varphi(y)-\varphi(x_0)|\ ds(y)\\
+    &\leq \varepsilon+\frac{2M (R^2-|x|^2)R^{n-2}}{(\delta/2)^n}.
+  \end{align*}
+  であり，\(x\in\partial B_R\)ならば\(|u(x)-u(x_0)|=|\varphi(x)-\varphi(x_0)|<\varepsilon\)が成立する．よって両方の場合を吟味することにより，
+  \begin{equation}
+    \limsup_{x\to x_0}|u(x)-u(x_0)|\leq\varepsilon
+  \end{equation}
+を得る．\(\varepsilon>0\)は任意であったから，
+\begin{equation}
+  \lim_{x\to x_0}|u(x)-u(x_0)|=0.
+\end{equation}
+よって結論を得る．
+\end{proof}
+
+
+
+\subsection{調和関数の収束定理}
+
+\begin{screen}
+  \begin{theorem}\label{thm:mean-value-harmonic}
+    \(u\in C^0(\Om)\)が調和であることと，任意の球\(B=B_R(y)\ssubset\Om\)に対して平均値の等式
+    \begin{equation}\label{eq:mean-value}
+      u(y)=\frac{1}{n\omega_n R^{n-1}}\int_{\partial B}u\ ds  
+    \end{equation}
+    が成り立つことは同値である．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{itemize}
+    \item \((\Longrightarrow)\)定理\ref{thm:mean-value}．
+    \item \((\Longleftarrow)\)\(u\)が任意の球\(B=B_R(y)\)に対して式\eqref{eq:mean-value}を満たすとする．このとき，平均値の等式として
+    \begin{equation}
+      u(y)=\frac{1}{\omega_n R^{n}}\int_{B}u\ ds
+    \end{equation}
+    も成り立つことに注意する．定理\ref{thm:Poisson-integral}より，\(h\in C^2(B)\cap C^0(\overline{B})\)であって
+    \[\Delta h=0\inn B,\ h=u\on \partial B\]なるものがとれる．\(w=u-h\)とおくと\(w\)は任意の球に対して平均値の等式\eqref{eq:mean-value}を満たす．よって定理\ref{thm:max-principle}，系\ref{cor:sup-bd}の証明と同様の議論\footnote{これらの証明には平均値の定理しか用いていないことをよく確かめよ．}を行うことにより\(w=0\inn B\)がわかる．
+\textcolor{blue}{
+  やっぱり真面目に書いてみることにする．\(\sup_B w=M,\ B_M\coloneq\{z\in B\mid w(z)=M\}\)とする．もし\(B_M\neq\emptyset\)なら，\(z\in B_M\)と\(B_r(z)\ssubset B\)に対して
+  \begin{equation}
+    \frac{1}{\omega_n R^n}\int_{B_r(z)}(w-M)\ dx=w(z)-M= 0.
+  \end{equation}
+  最左辺の被積分関数は非正だから\(w=M\inn B_r(z)\)となるしかない．ゆえに\(B_M\)は\(B\)の開集合かつ閉集合なので，\(B\)の連結性から\(B_M=B\)，すなわち\(w=M\inn B\)が従う（これが強最大値原理）．いま\(w\)は\(\overline{B}\)上で最大値をとるが，もし\(B\)上で最大値をとるならば，\(w\)は定数で，\(w=0\on \partial B\)と\(w\)の連続性より\(w=0\inn B\)となるしかない．もし\(\partial B\)上で最大値をとるなら\(w\leq 0\inn B\)を得るが，\(-w\)に対して同じ議論を行うことで\(-w\leq 0\inn B\)を得るから\(w=0\inn B\)．
+  }よって\(u=h\inn B\)であるから\(\Delta u(y)=\Delta h(y)=0\)．\(y\in\Om\)は任意であった．\qedhere
+  \end{itemize}
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}\label{thm:harmonic-limit}
+    調和関数列の一様収束極限は調和関数である．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \((u_m)_m\)を\(\Om\)上の調和関数列とし，\(u_m\to u\ \text{uniformly in }\Om\)とする．\(u\)は\(\Om\)上連続である．球\(B=B_R(y)\ssubset\Om\)を任意にとる．各\(m\)に対して\(u_m\)は調和であるから，平均値の定理より
+  \begin{equation}
+    u_m(y)=\frac{1}{n\omega_n R^{n-1}}\int_{\partial B}u_m \ ds
+  \end{equation}
+  が成り立つ．\(m\to\infty\)とすれば，一様収束性から
+  \begin{equation}
+    u(y)=\frac{1}{n\omega_n R^{n-1}}\int_{\partial B}u\ ds
+  \end{equation}
+  が成り立つ．定理\ref{thm:mean-value-harmonic}より\(u\)は調和である．
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}
+    単調増加な調和関数列\((u_n)_n\)は，ある点\(y\in\Om\)において有界（すなわち 
+    \((u_n(y))_n\)が有界数列）であるとする．このとき，任意の有界部分領域\(\Om'\ssubset\Om\)に対して，\((u_n)_n\)は\(\Om'\)上一様収束する．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \((u_n(y))_n\)は上に有界な単調増加数列なので収束し，特にCauchy列である．\(\varepsilon>0\)を任意にとる．ある\(N\in \mathbb{N}\)が存在して，\(m\geq n> N\)ならば\(0\leq u_m(y)-u_n(y)<\varepsilon\)となる．有界部分領域\(\Om'\ssubset\Om\)を任意にとる．
+  \begin{itemize}
+    \item \(y\in\overline{\Om'}\)のとき．\(m\geq n>N\)に対して，\(u_m-u_n\)は非負調和であることに注意する．Harnackの不等式（定理\ref{thm:Harnack-ineq}）より，ある定数\(C=C_{\Om'}\)が存在して，
+    \begin{align*}
+      \sup_{\Om'}|u_m-u_n|\leq C\inf_{\Om'}|u_m-u_n|\leq C|u_m(y)-u_n(y)|\leq C\varepsilon.
+    \end{align*}
+    ゆえに\((u_n)_n\)は\(\Om'\)上一様収束する\footnote{\(C^0(\Om')\)は\(\sup\)ノルムに関して完備であることを用いた．}．
+    \item \(y\notin\overline{\Om'}\)のとき．\(x\in \overline{\Om'}\)を\(u_m(x)-u_n(x)=\sup_{\Om'}(u_m-u_n)\)なるようにとる．\(x\)と\(y\)を結ぶ連続曲線\(\Gamma\)をとる．\(\Gamma\)上の点を中心とする半径\(R(<\dist(\Gamma,\pOm)/4)\)の有限個の球の族\(\{B_1,\ldots,B_N\}\)をとる．定理\ref{thm:Harnack-ineq}の証明で得た球\(B\)における評価\(\sup_B (u_m-u_n)\leq C'\inf_B (u_m-u_n)\)を繰り返し用いることで，
+    \begin{equation}
+      \sup_{\Om'}(u_m-u_n)\leq C'^N(u_m(y)-u_n(y))\leq C'^N\varepsilon.
+    \end{equation}
+    を得る．後は先の場合と同様．．\textcolor{red}{この証明は不十分である．各\(\Om'\)上での一様収束先\(u_{\Om'}\)の存在がわかったが，広義一様収束先として\(\Om\)上で定義された関数を構成すべきである．これの解決は容易で，\(u(x)=u_{\Om'}(x)\)とすればこれは\(\Om\)上well-definedとなる．}\qedhere
+  \end{itemize}
+\end{proof}
+
+
+
+\subsection{微分の内部評価}
+
+\(u\in C^2(\Om)\)は\(\Om\)上調和，\(y\in \Om,\ B=B_R(y)\ssubset \Om\)とする．\(D_i u\)もまた調和であるから，平均値の定理（定理\ref{thm:mean-value}）が使える；
+
+\begin{equation}
+  D_i u(y)=\frac{1}{\omega_n R^n}\int_B D_i u\ dx=\frac{1}{\omega_n R^n}\int_{\partial B}u\nu_i\ ds.
+\end{equation}
+
+ただし，最後の等号は発散定理による；\(\bm w={}^t (0,\ldots, u,\ldots, 0)\)（第\(i\)成分のみが\(u\)でその他の成分は\(0\)）とおき，\(\bm \nu={}^t(\nu_1,\ldots,\nu_n)\)と表した．ゆえに
+
+\begin{equation}
+  |D_i u(y)|\leq \frac{n}{R}\sup_{\partial B}|u|.
+\end{equation}
+
+\(R\to \dist(y,\pOm)=d_y\)として，
+
+\begin{equation}
+  |D_i u(y)|\leq \frac{n}{d_y}\sup_{\partial B}|u|.
+\end{equation}
+
+\(\Om'\ssubset \Om\)とし，\(y\in \Om'\)について上限をとる．\(d=\dist(\Om',\pOm)\)とすれば
+
+\begin{equation}
+  \sup_{\Om'}|D_i u|\leq \frac{n}{d}\sup_{\partial B}|u|.
+\end{equation}
+
+これより次の主張を得る；
+
+\begin{screen}
+  \begin{theorem}\label{thm:normal-family}
+    \(\Om\)上の調和関数列\((u_m)_m\)は一様有界であるとする．このとき，ある部分列\((u_{m_k})_k\)が存在して，任意の\(\Om'\ssubset\Om\)に対して\((u_{m_k})_k\)は\(\Om'\)上一様収束する．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  Ascoli--Arzelàの定理より，\((u_m)_m\)が同程度連続であることを示せば十分である．\(\Om'\ssubset\Om\)を任意にとる．球\(B\ssubset\Om'\)及び\(x,y\in B\)を任意にとる．このとき，\(\sup_m\sup_\Om|u_m|=M<\infty\)とおけば，平均値の定理から
+\begin{equation}
+  |u_m(x)-u_m(y)|=\left|\int_0^1(y-x)\cdot Du_m((1-t)x+ty)\ dt\right|\leq CM|x-y|
+\end{equation}
+を得る．ここに，\(C=C_{\diam(\Om',\pOm),n}\)．よって示された．．\textcolor{red}{この証明は間違っている．\(\Om'\)に依存しないように部分列を抜き出す必要があるので，真面目にやるなら，\(\Om\)を可算個の相対コンパクト部分領域の増大列で近似した上で，対角線論法を用いて部分列を構成しなければならない．}
+\end{proof}
+
+
+\subsection{Perronの方法}
+
+本節では，有界領域\(\Om\)におけるDirichlet問題に対するアプローチの一つであるPerron's methodについて論ずる．領域\(\Om\)におけるDirichlet問題とは，\(\pOm\)上の関数\(\varphi\)に対して
+\begin{equation}\label{eq:Dirichlet-problem}
+  \begin{dcases}
+    \Delta u=0 & \inn \Om,\\
+    u=\varphi & \on \pOm.
+  \end{dcases}
+\end{equation}
+の解\(u\)を求めるという問題である．
+
+\subsubsection{劣（優）調和関数の一般化}
+
+
+
+初めに，\(C^2(\Om)\)の元に対して定義された劣（優）調和関数の定義を\(C^0(\Om)\)の元に拡張する．
+
+\begin{screen}
+  \begin{definition}\label{def:generalized-harmonic}
+    \(u\in C^0(\Om)\)が劣（優）調和であるとは，任意の球\(B\ssubset\Om\)と任意の\(B\)上で調和な関数\(h\in C^2(\Om )\cap C^0(\overline{B})\)に対して
+    \begin{equation}
+      u\leq(\geq)h\on \partial B\quad\text{ならば}\quad u\leq(\geq)h\inn B
+    \end{equation}
+が成立することである．
+  \end{definition}
+\end{screen}
+
+\begin{remark}
+  定義\ref{def:generalized-harmonic}は\(C^2(\Om)\)に対する劣（優）調和関数の定義の拡張になっている；すなわち，\(u\in C^2(\Om)\)が\(\Delta u\geq(\leq)0\inn\Om\)を満たすならば\(u\)は定義\ref{def:generalized-harmonic}の意味で劣（優）調和である．これは最大値原理から直ちに従う；劣調和の場合のみ示す．球\(B\ssubset\Om\)を任意にとる．\(u\leq h\on\partial B\)なる\(B\)上の調和関数\(h\)に対して，\(u-h\leq 0\on\partial B\)であるから\(u-h\leq0\inn B\)．
+\end{remark}
+
+本節では，以降劣（優）調和といったら定義\ref{def:generalized-harmonic}を指すこととする．定理\ref{thm:max-principle}などと同様の性質が成り立つことを確かめよう；
+
+\begin{screen}
+  \begin{theorem}\label{thm:strong-max-principle-general}
+    \(u\in C^0(\Ombar)\)を劣調和関数とする．
+    \begin{enumerate}[(1)]
+      \item ある\(y\in \Om\)が存在して\(u(y)=\sup_{\Om}u\)となるならば\(u\)は定数である．
+      \item 優調和関数\(v\in C^0(\Ombar)\)は\(v\geq u \on\pOm\)を満たすとする．このとき，\(v>u\ \text{throughont}\inn \Om\)または\(v\equiv u\)のどちらかが成立する．
+    \end{enumerate}
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{enumerate}[(1)]
+    \item \(\Om_M\coloneq \{z\in \Om \  \mid u(z)=\sup_{\Om}u\}\)とする．\(y\in\Om_M\)より\(\Om_M\neq\emptyset\)であり，\(u\)の連続性から\(\Om_M\)は\(\Om\)の閉集合である．\(\Om_M\)が\(\Om\)の開集合であることを示せば，\(\Om\)の連結性から\(\Om_M=\Om\)となるため主張が従う．\(z\in\Om_M\)を任意にとる．球\(B=B_R(z)\ssubset \Om\)に対し，
+    \begin{equation}
+      \Delta h=0\inn B,\quad h=u\on\partial B
+    \end{equation}
+    なる\(h\in C^0(\overline{B})\)をとる（定理\ref{thm:Poisson-integral}）．\(u\leq h\on\partial B\)かつ\(h\)は\(B\)上調和であるから，\(u\)の劣調和性から\(u\leq h\inn B\)となる．このとき，
+    \begin{equation}
+      M=u(z)=\sup_B u\leq \sup_B h=\sup_{\partial B}h=\sup_{\partial B}u\leq M
+    \end{equation}
+    が成り立つから全て等号で，\(\sup_B h=M\)となる．また，\(z\in B\)より\(M=u(z)\leq h(z)\leq M\)であるから\(h(z)=M\)．ゆえに調和関数に対する強最大値原理（定理\ref{thm:max-principle}）より\(h= M\inn B\)を得る．これにより\(u=M\on\partial B\)を得るが，球\(B_R(z)\ssubset\Om\)は任意であったから\(u=M\inn B\)を得る．よって\(B_R(z)\subset \Om_M\)であるから\(\Om_M\)は\(\Om\)の開集合であり，求める主張を得る．
+    \item 結論の否定を仮定して矛盾を導く．このとき，ある\(y\in \Om\)が存在して\((u-v)(y)=\sup_\Om(u-v)=M\geq0\)となる．また，ある球\(B=B_R(y)\ssubset\Om\)とある\(z\in\partial B\)が存在して\((u-v)(z)<M\)であるとしてよい\footnote{もし任意の\(y\in \{u-v=M\}\)と任意の\(y\)中心の球\(B\ssubset \Om\)に対して\(u-v=M\on\partial B\)であるならば，\(\{u-v=M\}\)は\(\Om\)の開集合となるが，連結性の議論から\(u-v\equiv M\)となり背理法の仮定に矛盾．}．\(\overline{u},\overline{v}\in C^0(\overline{B})\)を次のように定める；
+    \begin{align*}
+      \Delta\overline{u}=0\inn B,\quad \overline{u}=u\on \partial B,\\
+      \Delta\overline{v}=0\inn B,\quad \overline{v}=v\on \partial B.
+    \end{align*}
+    \(u\)は劣調和，\(v\)は優調和であるから，\(u\leq \overline{u}\inn B,\ v\geq \overline{v}\inn B\)が成立する．\(y\in B\)であるから，
+    \begin{equation}
+      M=\sup_B(u-v)= (u-v)(y)\leq(\overline{u}-\overline{v})(y)\leq \sup_B(\overline{u}-\overline{v})=\sup_{\partial B}(\overline{u}-\overline{v})=\sup_{\partial B}(u-v)\leq M
+    \end{equation}
+    が成立する．よって全て等号で，\(\sup_B(\overline{u}-\overline{v})=(\overline{u}-\overline{v})(y)=M\)が成立する．よって，調和関数に対する最大値原理より\(\overline{u}-\overline{v}=M\inn B\)を得る．特に\(u-v=\overline{u}-\overline{v}=M\on\partial B\)となるが，これは\(B\)のとり方に矛盾．以上より結論が従う．\qedhere
+  \end{enumerate}
+\end{proof}
+
+
+
+\begin{screen}
+  \begin{definition}
+    \(u\in C^0(\Om)\)を劣調和関数とする．球\(B\ssubset \Om\)に対して，
+    \begin{equation}
+      \Delta\overline{u}=0\inn B,\quad \overline{u}=u\on \partial B
+    \end{equation}
+    なる\(\overline{u}\in C^2(B)\cap C^0(\overline{B})\)が一意に存在するので，これを用いて\(u\)のharmonic lifting \(U\)を
+    \begin{equation}
+      U(x)\coloneq
+      \begin{dcases*}
+        \overline{u}(x) & \(x\in B\),\\
+        u(x) & \(x\in \Om-B\)
+      \end{dcases*}
+    \end{equation}
+    で定める．
+  \end{definition}
+\end{screen}
+
+\begin{screen}
+  \begin{proposition}\label{thm:harmonic-lifting-subharmonic}
+    \(U\in C^0(\Om)\)であり，\(U\)は\(\Om\)上劣調和である．
+  \end{proposition}
+\end{screen}
+
+\begin{proof}
+  \begin{enumerate}[・]
+    \item \(U\)は\(\overline{B}\)と\(\Om-B\)で定義された連続関数の貼り合わせであるから\(\Om\)上連続である．
+    \item 球\(B'\ssubset \Om\)と，\(B'\)上の調和関数\(h\)で\(U\leq h\on\partial B'\)なるものを任意にとる．\(u\)は劣調和かつ\(U\)は\(B\)上調和，\(u\leq U\on\partial B\)であるから， \(u\leq U\inn B\)である．特に\(U\)の定義から\(u\leq U\inn\Om\)が成立する．\(u\leq U\leq h\on\partial B'\)かつ\(u\)は劣調和であるから，\(u\leq h\inn B'\)である．よって，\(U=u\leq h\inn B'-B\)が成立する．あと示すべきは\(U\leq h\inn B\cap B'\)である．\(U-h\)は\(B\cap B'\)上調和であり，\(U-h\leq 0\on\partial (B'\cap B)\)が成立する\footnote{\(\partial B'\)の部分は\(h\)のとり方から，\(\partial B\)の部分はすでに示した結果から従う．}．よって調和関数に対する強最大値原理より\(U-h\leq 0\inn B\cap B'\)が成立する．以上より\(U\leq h\inn B'\)が従う．\qedhere
+  \end{enumerate}
+\end{proof}
+
+\begin{screen}
+  \begin{proposition}\label{prop:subharmonic-max}
+    \(u_1,\ldots,u_N\)を劣調和関数としたとき，\(u\coloneq\max\{u_1,\ldots,u_N\}\)も劣調和である．
+  \end{proposition}
+\end{screen}
+
+\begin{proof}
+  明らか．
+\end{proof}
+
+これまでの命題において\(u\)を\(-u\)に置き換えることで，優調和関数に対する命題も従う．
+
+\subsubsection{Perron solutionの構成}
+
+次に，ある条件を満たす劣調和関数の族から（\(C^2\)級の意味で）調和な関数を構成する方法について論ずる．
+
+\begin{screen}
+  \begin{definition}
+    \(\Om\)を有界領域，\(\varphi\)を\(\pOm\)上の有界関数とする．劣（優）調和関数\(u\in C^0(\overline{\Om})\)が\(\varphi\)に関する劣（優）関数であるとは，\(u\leq(\geq)\varphi\on\pOm\)が成立することをいう．
+  \end{definition}
+\end{screen}
+
+\begin{remark}\label{rmk:sub-superharmonic}
+  定数関数\(\inf_{\Om}\varphi,\sup_{\Om}\varphi\)はそれぞれ\(\varphi\)に関する劣関数，優関数になっている．\(\varphi\)に関する任意の劣関数\(v\)，優関数\(u\)に対して，\(v\leq \varphi\leq u\on\pOm\)が成立するから，定理\ref{thm:strong-max-principle-general}(2)より\(v<u\ \text{throughout}\inn\Om\)または\(v\equiv u\)のどちらかが成立する．
+\end{remark}
+
+\begin{screen}
+  \begin{definition}
+    \(\pOm\)上の有界関数\(\varphi\)に関する劣関数全体の集合を\(S_\varphi\)で表す．すなわち，
+    \[S_\varphi\coloneq\{u\in C^0(\overline{\Om})\mid u \text{ は }\varphi\text{ に関する劣関数}\}=\{u\in C^0(\overline{\Om})\mid u\leq \varphi\on\pOm\}.\]
+  \end{definition}
+\end{screen}
+
+Perron's methodの基本的な結果は以下の通りである；
+
+\begin{screen}
+  \begin{theorem}\label{thm:Perron-solution}
+    \(u(x)=\sup_{v\in S_\varphi}v(x)\ (x\in\Om)\)と定めると，\(u\)は\(\Om\)上調和である．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{itemize}
+    \item 定理\ref{thm:strong-max-principle-general}より，\(v\leq \sup_{\pOm}\varphi\inn\Om\ (\forall v\in S_{\varphi})\)であるから\(u\leq \sup_{\pOm}\varphi\inn\Om\)．よって\(u\)は\(\Om\)上well-definedである．
+    \item \(y\in\Om\)を任意にとり，\(\Delta u(y)=0\)を示す．\(u\)の定義から，\(v_n\in S_\varphi\ (n=1,2,\ldots)\)であって\(v_n(y)\to u(y)\)なるものがとれる．必要ならば\(v_n\)を\(\max(v_n,\inf_{\pOm}\varphi)\)に置き換えることで\((v_n)_n\)は一様有界であるとしてよい．
+    \item 球\(B=B_R(y)\ssubset \Om\)をとる．\(B\)に関する\(v_n\)のharmonic lifting \(V_n\)をとる．\(V_n=v_n\leq\varphi\on\pOm\)であり，\(V_n\)は命題\ref{thm:harmonic-lifting-subharmonic}より\(V_n\)は劣調和であるから\(V_n\in S_\varphi\)である．\(v_n(y)\leq V_n(y)\leq u(y)\)であるから挟み撃ちの原理より\(V_n(y)\to u(y)\ (n\to\infty)\)が成立する．
+    \item \((V_n)_n\)は\(B\)上一様有界な調和関数列であるから，定理\ref{thm:normal-family}より，部分列\((V_{n_k})_k\)であって任意の球\(B_{\rho}(y)\ (\rho<R)\)上で一様収束するものがとれる．この\(V_{n_k}\)の収束先を\(v\)とおけば，定理\ref{thm:harmonic-limit}より\(v\)は\(B\)上調和である．\(V_{n_k}(x)\leq u(x)\ (x\in B)\)であるから，\(k\to\infty\)として\(v(x)\leq u(x)\)を得る．\(\lim_{k\to\infty}V_{n_k}(y)=u(y),v(y)\)であるから\(v(y)=u(y)\)である．
+    \item \(v=u\inn B\)が示されれば，\(\Delta u(y)=\Delta v(y)=0\)となり証明が完了する．よって以下\(v=u\inn B\)を示す．\(z\in B\)が\(v(z)<u(z)\)を満たすと仮定して矛盾を導く．\(u\)の定義から，ある\(\overline{u}\in S_\varphi\)が存在して\(v(z)<\overline{u}(z)\)が成立する．
+    \item \(w_k=\max(V_{n_k},\overline{u})\)とおくと命題\ref{prop:subharmonic-max}より\(w_k\)は劣調和である．\(W_k\)を\(B\)に関する\(w_k\)のharmonic liftingとする．適切に部分列を取り直すことで，\(B\)上の調和関数\(w\)が存在して\(W_k\to w\ \text{uniformly in } B_\rho(y)\ssubset B\)であるとしてよい．\(w_k\geq V_{n_k}\geq v_{n_k}\inn B\)であるから特に\(w\geq v\inn B,\ w(y)\geq v(y)\)である．一方で，\(w_k\in S_{\varphi}\)であるから\(w_k(y)\leq u(y)\)であり，\(k\to\infty\)として\(w(y)\leq u(y)\)を得る．よって\(v(y)=w(y)=u(y)\)を得る．\(v-w\leq 0\inn B,\ (v-w)(y)=0\)であるから，調和関数に対する最大値原理より\(v=w\inn B\)．これは\(\overline{u}(z)\leq w(z)=v(z) <\overline{u}(z)\)に矛盾する．ゆえに\(v=u\inn B\)が成立し，証明が完了した．\qedhere
+  \end{itemize}
+\end{proof}
+
+定理\ref{thm:Perron-solution}で構成した\(u\)はPerron solutionと呼ばれる．もし\(\Om,\ \varphi\)に対してDirichlet問題\eqref{eq:Dirichlet-problem}が解を持つならばそれはPerron solutionである；実際，\(w\)をDirichlet問題\eqref{eq:Dirichlet-problem}の解とし，\(u\)をPerron solutionとする．\(w\)は\(\varphi\)に関する優関数であるから，任意の\(v\in S_\varphi\)に対して\(v\leq w\inn\Om\)が成立し，ゆえに\(u\leq w\inn\Om\)．一方で\(w\in S_\varphi\)であるから\(w\leq u\inn\Om\)．以上より\(u=w\inn \Om\)．
+
+\subsubsection{Dirichlet問題の解の存在性}
+
+Dirichlet問題の（古典）解が存在するならそれはPerron solutionであることはわかった．次に，与えられた\(\varphi,\ \Om\)に対するDirichlet問題\eqref{eq:Dirichlet-problem}の解の存在性について考えてみよう．\(\varphi\)に連続性を課し，領域\(\Om\)の条件について考察する．そのために，境界点のbarrierという概念を導入する．
+
+\begin{screen}
+  \begin{definition}\label{def:barrier}
+    \(\xi\in\pOm\)とする．\(w=w_\xi\in C^0(\Ombar)\)が\(\Om\)における\(\xi\)のbarrierであるとは，以下の二つの条件を満たすことをいう；
+    \begin{enumerate}[(i)]
+      \item \(w\)は\(\Om\)上superharmonicである．
+      \item \(w>0\inn \Ombar-\{\xi\}\)かつ\(w(\xi)=0\)．
+    \end{enumerate}
+  \end{definition}
+\end{screen}
+
+上と同様にしてlocal barrierという概念も定義される．
+
+\begin{screen}
+  \begin{definition}
+    \(\xi\in\pOm\)とする．\(w=w_\xi\in C^0(\Ombar)\)が\(\Om\)における\(\xi\)のlocal barrierであるとは，\(\xi\)のある近傍\(N\)が存在して以下の二つの条件を満たすことをいう；
+    \begin{enumerate}[(i)]
+      \item \(w\)は\(\Om\cap N\)上superharmonicである．
+      \item \(w>0\inn \overline{\Om\cap N}-\{\xi\}\)かつ\(w(\xi)=0\)．
+    \end{enumerate}
+  \end{definition}
+\end{screen}
+
+\begin{remark}
+  local barrierからbarrierが構成できることをみよう．これによって，local barrierとbarrierは実質同じ概念であることがわかる．\(w\)を\(\Om\)における\(\xi\)のlocal barrierとする．球\(B\)を\(\xi\in B\ssubset N\)かつ\(m\coloneq \inf_{N-B}w>0\)を満たすようにとる．関数\(\overline{w}\)を
+  \begin{equation}
+    \overline{w}(x)=
+    \begin{dcases*}
+      \min (m,w(x)), & \(x\in \Ombar\cap B\)\\
+      m, & \(x\in \Ombar-B\)\\
+    \end{dcases*}
+  \end{equation}
+  で定めるとこれは\(\Om\)における\(\xi\)のbarrierである．以下，定義\ref{def:barrier}の(i),(ii)を確かめる．
+  \begin{enumerate}[(i)]
+    \item \(\overline{w}\)は\(\Ombar\)上連続である．球\(B'\ssubset \Om\)と，\(B'\)上の調和関数\(h\)で\(\overline{w}\geq h\on\partial B'\)なるものを任意にとる．\(B'-B\)上では\(h\)に最大値原理を適用して\(h\leq m=\overline{w}\inn B'-B\)．\(B'\cap B\)上では\(\overline{w}=\min (m,w)\)であり，これはsuperharmonicであるから\(h\leq \overline{w}\inn B'\cap B\)である．以上より\(h\leq \overline{w}\inn B'\)であるから\(\overline{w}\)はsuperharmonicである．
+    \item これは明らか．
+  \end{enumerate}
+\end{remark}
+
+\begin{screen}
+  \begin{definition}
+    \(\xi\in \pOm\)がregularであるとは，\(\xi\)のbarrierが存在することをいう．
+  \end{definition}
+\end{screen}
+
+\begin{lemma}
+    \(u\)を\(\varphi\)に関するPerron solutionとする．\(\xi\in \pOm\)がregularかつ\(\varphi\)が\(\xi\)において連続ならば，\(u(x)\to \varphi(\xi)\ (x\to\xi)\)である．
+\end{lemma}
+
+\begin{proof}
+  \(\varepsilon>0\)を任意にとる．\(M\coloneq \sup_{\pOm}|\varphi|\)とする．\(\varphi\)は\(\xi\)で連続であるから，\(\delta>0\)を，\(|x-\xi|\leq \delta\)ならば\(|\varphi(x)-\varphi(\xi)|<\varepsilon\)となるようにとれる．また，定数\(k>0\)を，\(|x-\xi|\geq \delta\)ならば\(kw(x)\geq 2M\)となるようにとる\footnote{\(w(x)>0\ (x\neq \xi)\)であるからそのような\(k\)がとれる．}．このとき，\(\varphi(\xi)+\varepsilon+kw,\ \varphi(\xi)-\varepsilon-kw\)はそれぞれ\(\varphi\)の優（劣）関数である．よって，\(u=\sup_{S_\varphi}v\)であったこと，及び注意\ref{rmk:sub-superharmonic}を踏まえると
+  \begin{equation}
+    \varphi(\xi)-\varepsilon-kw\leq u\leq \varphi(\xi)+\varepsilon+kw\inn\Om,
+  \end{equation} 
+  すなわち
+  \begin{equation}
+    |u(x)-\varphi(\xi)|\leq \varepsilon+kw\ (x\in\Om)
+  \end{equation}
+  を得る．\(w(x)\to0\ (x\to\xi)\)であったから，\(u(x)\to \varphi(\xi)\ (x\to\xi)\)を得る．
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}\label{thm:Perron-method-goal}
+    次の(1),(2)は同値である；
+    \begin{enumerate}[(i)]
+      \item 任意の\(\varphi\in C^0(\pOm)\)に対して，Dirichlet問題\eqref{eq:Dirichlet-problem}が解\(u\in C^2(\Om)\cap C^0(\Ombar)\)を持つ．
+      \item 任意の\(\xi\in\pOm\)はregularである．
+    \end{enumerate}
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{enumerate}[・]
+    \item (ii)\(\Longrightarrow\)(i)はこれまでの議論による；\(u\)を\(\varphi\)に関するPerron solutionとすると，前の補題より\(u\)は\(\pOm\)まで連続に拡張できる．
+    \item (i)\(\Longrightarrow\)(ii)を示す．\(\xi\in\pOm\)を任意にとる．\(\varphi(x)=|x-\xi|\)に関する\eqref{eq:Dirichlet-problem}の解\(u\)は\(\xi\)のbarrierになっている；\(\Om\)上superharmonicであることは明らかで，\(x\neq \xi\)ならば\(u(x)>0\)であることは最大値原理から従う．
+  \end{enumerate}
+\end{proof}
+
+定理\ref{thm:Perron-method-goal}により，任意の連続な境界値に対して\eqref{eq:Dirichlet-problem}が解を持つための（境界に対する）必要十分条件を記述することができた．しかし，定理\ref{thm:Perron-method-goal}の(ii)はいささか技術的であるし，幾何的な条件かと言われると微妙であるため，より簡明な十分条件を以下に記す．
+
+\begin{screen}
+  \begin{definition}
+    有界領域\(\Om\subset \mathbb{R}^n\)がexterior sphere conditionを満たすとは，任意の\(\xi\in\pOm\)に対してある球\(B\subset \mathbb{R}^n\)が存在して\(\overline{B}\cap \Ombar=\{\xi\}\)となることをいう．
+  \end{definition}
+\end{screen}
+
+\begin{screen}
+  \begin{proposition}
+    \(\Om\subset \mathbb{R}^n\)がexterior sphere conditionを満たすならば，任意の\(\xi\in\pOm\)はregularである．
+  \end{proposition}
+\end{screen}
+
+\begin{proof}
+  \(\xi\in\pOm\)を任意にとり，球\(B=B_R(y)\)を\(\overline{B}\cap \Ombar=\{\xi\}\)を満たすようにとる．このとき，\(x\in \Ombar\)に対して
+  \begin{equation}
+    w(x)=
+    \begin{dcases*}
+      R^{-n+2}-|x-y|^{-n+2} & \((n\geq3)\),\\
+      \log\frac{|x-y|}{R} & \((n=2)\)
+    \end{dcases*}
+  \end{equation}
+  とおけば\(w\)は\(\xi\)のbarrierであるから，\(\xi\)はregularである．
+\end{proof}
+
+\clearpage
+
+\section{楕円型偏微分作用素の最大値原理}
+
+\(n\geq2\)とし，\(\Om\subset \mathbb{R}^n\)を領域とする． 本章では主に
+\begin{equation}
+  L=a^{ij}(x)D_{ij}+b^i(x)D_i+c(x),\quad a^{ij}=a^{ji}
+\end{equation}
+という形の偏微分作用素について論ずる．ここに，\(x=(x_1,\ldots,x_n)\in \Om\)である． また，\(A(x)\coloneq(a^{ij}(x))_{ij}\)とすると，各\(x\in\Om\)に対して\(A(x)\)は対称行列である．
+
+\subsection{弱最大値原理}
+
+\begin{screen}
+  \begin{definition}
+    \begin{enumerate}[(i)]
+      \item \(L\)が楕円型（elliptic）であるとは，任意の\(x\in\Om\)に対して，二階微分の係数行列\((a^{ij}(x))_{ij}\)が正定値であることをいう；すなわち，ある\(\lambda(x)>0\)が存在して，\[a^{ij}(x)\xi_i\xi_j\geq \lambda(x)|\xi|^2\ (\forall\xi\in\mathbb{R}^n)\]が成り立つことをいう．
+      \item \(L\)が狭義楕円型（strictly elliptic）であるとは，ある\(\lambda>0\)が存在して，任意の\(x\in \Om\)に対して\[a^{ij}(x)\xi_i\xi_j\geq \lambda|\xi|^2\ (\forall\xi\in\mathbb{R}^n)\]が成り立つことをいう．
+      \item \(L\)が一様楕円型（uniformly elliptic）であるとは，任意の\(x\in \Om\)に対してある\(\lambda(x),\Lambda(x)>0\)が存在して，\(\Lambda(x)/\lambda(x)\)が\(x\)について有界かつ\[\lambda(x)|\xi|^2\leq a^{ij}(x)\xi_i\xi_j\leq \Lambda(x)|\xi|^2\ (\forall\xi\in\mathbb{R}^n)\]が成り立つことをいう．
+    \end{enumerate}
+  \end{definition}
+\end{screen}
+
+\begin{remark}
+  本章では，\(L\)が楕円型であるとき，\(b/\lambda\)が有界であることも仮定する．この仮定を用いているときはそれを宣言することとし，宣言していない場合はこの仮定を用いずとも議論が回るものと考える．
+\end{remark}
+
+\begin{screen}
+  \begin{theorem}[弱最大値原理]\label{thm:weak-max-principle}
+    \(L\)は楕円型かつ\(c\equiv0\inn\Om\)を満たすとする．\(u\in C^2(\Om)\cap C^0(\Ombar)\)が\(-Lu\leq 0\inn\Om\)を満たすならば，
+    \[
+    \sup_\Om u=\sup_{\pOm}u.
+    \]
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{itemize}
+    \item \(-Lu<0\inn\Om\)の場合を示す．もし\(u\)が\(x_0\in\Om\)で最大値をとったとすると，\(Du(x_0)=\bm0\)かつ\(D^2u(x_0)=(D_{ij}u(x_0))_{ij}\)は非正定値であるが，\(x_0\)における\(L\)の楕円性から
+  \begin{equation}
+    0<Lu=\tr[A(x_0)D^2u(x_0)]\leq 0
+  \end{equation}
+  となり矛盾である．よって，この場合は特に強最大値原理が成り立つ（ので弱最大値原理も直ちに従う）．ただし，最後のtraceの評価についてだが，適当な正則行列\(P\)によって
+  \begin{equation}
+    P^{-1}AP=\diag[\lambda_1,\ldots,\lambda_n],\quad \lambda_i>0\ (i=1,\ldots,n)
+  \end{equation}
+  となるため，\(D^2u(x_0)=B,\ P^{-1}BP=\tilde{B}=(b^{ij})_{ij}\)と書くことにすれば
+  \begin{equation}
+    \tr[AB]=\tr[\diag[\lambda_1,\ldots,\lambda_n]\tilde{B}]=\lambda_ib^{ii}\leq0
+  \end{equation}
+  となる（\(\tilde{B}\)は非正定値であることを用いた）．
+  \item 一般の場合，すなわち\(-Lu\leq 0\inn\Om\)の場合を示す．\(\varepsilon,\alpha>0\)を任意にとると，
+  \begin{equation}
+    -L(u+\varepsilon e^{\alpha x_1})=-Lu -\varepsilon (a^{11}\alpha^2+b^1\alpha)e^{x_1}.
+  \end{equation}
+  \(L\)の楕円性の定義において\(\xi =e_1\)とすれば，\(a^{11}>0\)を得る．よって，\(\alpha\)を十分大きくとれば\(a^{11}\alpha^2+b^1\alpha>0\)とできる．このとき\(-L(u+\varepsilon e^{\alpha x_1})<0\inn\Om\)であるから，先の結果より
+  \begin{equation}
+    \max_{\Ombar}(u+\varepsilon e^{\alpha x_1})=\max_{\pOm}(u+\varepsilon e^{\alpha x_1})
+  \end{equation}
+  となる．\(\varepsilon\to0\)として結論を得る．
+  \end{itemize}
+\end{proof}
+
+  \begin{cor}
+    \(L\)は楕円型かつ\(c\leq 0\inn\Om\)とする．\(u\in C^2(\Om)\cap C^0(\Ombar)\)に対して，
+    \begin{enumerate}[(i)]
+      \item \(-Lu\leq 0\inn\Om\)ならば，\(\sup_\Om u\leq \sup_{\pOm}u^+\)が成立する．
+      \item \(-Lu=0\inn\Om\)ならば，\(\sup_\Om |u|=\sup_{\pOm}|u|\)が成立する．
+    \end{enumerate}
+  \end{cor}
+
+  \begin{proof}
+    \begin{enumerate}[(i)]
+      \item \(L_0\coloneq a^{ij}D_{ij}+b^iD_i\)とする．\(-L_0u\leq cu\leq 0\inn \Om^+=\{u>0\}\)であるから，定理\ref*{thm:weak-max-principle}より
+    \begin{equation}
+      \sup_\Om u=\sup_{\Om^+}u=\sup_{\pOm^+}u\leq \sup_{\pOm}u^+.
+    \end{equation}
+    ただし，最後の評価は\(\pOm^+\subset \pOm\cup\{u=0\}\)による．
+    \item \(-u\)に(i)を適用することにより，
+    \begin{equation}
+      \sup_{\Om}(-u)\leq \sup_{\pOm} (-u)^+\leq \sup_{\pOm}u^-.
+    \end{equation}
+    従って，
+    \begin{equation}
+      |u|=\max\{u,-u\}\leq \max\{\sup_\Om u^+,\sup_\Om u^-\}\leq \max\{\sup_{\pOm}u^+,\sup_{\pOm}u^-\}\leq \sup_{\pOm}|u| 
+    \end{equation}
+    となるから\(\sup_\Om |u|\leq \sup_{\pOm}|u|\)を得る．\qedhere
+    \end{enumerate}
+  \end{proof}
+
+  \subsection{Hopfの境界点補題，強最大値原理}
+
+\begin{lemma}[Hopfの境界点補題]
+    \(L\)は一様楕円型，\(u\in C^2(\Om)\cap C^1(\Ombar)\)，\(x_0\in\pOm\)とし，\(\pOm\)は\(x_0\)においてinterior sphere condition\footnote{すなわち，ある球\(B_R(y)\subset \Om\)が存在して\(x_0\in \partial B_R(y)\)が成り立つとする．}を満たすとする．
+ \(-Lu\leq 0\inn\Om\)かつ\(u(x_0)>u(x)\ (x\in\Om)\)とし，次の(i),(ii),(iii)のうちのいずれかが成り立っているとする；
+    \begin{enumerate}[(i)]
+      \item \(c=0\inn\Om\)，
+      \item \(c\geq0\inn\Om\)かつ\(c/\lambda\)が有界，かつ\(u(x_0)\geq0\)，
+      \item \(c/\lambda\)が有界かつ\(u(x_0)=0\)．
+    \end{enumerate}
+    このとき，\(x_0\)における\(u\)の外向き法線微分は正である；
+    \begin{equation}
+      \frac{\partial u}{\partial \nu} (x_0)>0.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+  (i),(ii)のいずれかが成立している場合を考える．\(\alpha>\!\!>1,\ \varepsilon>0\)とし，
+  \begin{equation}
+    v(x)\coloneq u(x_0)-\varepsilon(e^{-\alpha R^2}-e^{-\alpha|x-y|^2})
+  \end{equation}
+  とする．\(Lv\)を計算すると，
+  \begin{align*}
+    Lv &= (-4\varepsilon\alpha^2a^{ij}(x_i-y_i)(x_j-y_j)+2\alpha\varepsilon a^{ii}+2\alpha\varepsilon b^i(x_i-y_i))e^{-\alpha|x-y|^2}-cv\\
+    &\leq -\varepsilon (4\alpha^2\lambda|x-y|^2-2\alpha n\Lambda -2\alpha\max_{i}|b_i||x-y|-c)e^{-\alpha|x-y|^2}-c\varepsilon e^{-\alpha R^2}\\
+    &\leq -\varepsilon \lambda\left(4\alpha^2|x-y|^2-2\alpha n\frac{\Lambda}{\lambda} -2\alpha\frac{\max_{i}|b_i|}{\lambda}|x-y|-\frac{c}{\lambda}\right)e^{-\alpha|x-y|^2}\\
+    &<0\inn B_R(y)\setminus B_{R/2}(y)
+  \end{align*}
+  となるように\(\alpha\)を十分大きく取れることが，\(\Lambda/\lambda,\ b/\lambda,\ c/\lambda\)の有界性からわかる．また，
+  \begin{itemize}
+    \item \(v(x)=u(x_0)\geq u\on \partial B_R(y)\),
+    \item \(v(x)=u(x_0)+\varepsilon(e^{-\alpha R^2}-e^{-\alpha R^2/4})\geq u\on \partial B_{R/2}(y)\)
+  \end{itemize}
+  となるように\(\varepsilon>0\)を十分小さく取れる．このとき\(w=u-v\)とおけば，
+  \begin{equation}
+    \begin{dcases}
+      -Lw\leq0  &\inn B_R(y)\setminus B_{R/2}(y)\\
+      w\leq 0 &\on \partial( B_R(y) \setminus B_{R/2}(y))
+    \end{dcases}
+  \end{equation}
+  が成立する．よって弱最大値原理から\(w(x)\leq w(x_0)=0\ (x\in B_R(y)\setminus B_{R/2}(y))\)が成立し，このとき
+  \begin{equation}
+    0\leq \frac{\partial w}{\partial \nu}(x_0)=\frac{\partial u}{\partial \nu}(x_0)-\frac{\partial v}{\partial \nu}(x_0)=\frac{\partial u}{\partial \nu}(x_0)-2\varepsilon\alpha Re^{-\alpha R^2}<\frac{\partial u}{\partial \nu}(x_0).
+  \end{equation}
+  (iii)の場合は，\(\tilde{L}\coloneq L-c^{+}\)とすると\(\tilde{L}\)は(ii)の仮定を満たし，\(u(x_0)=0\)と仮定より\(u<0\inn\Om\)であるから\(-\tilde{L}u=-Lu+c^+u\leq 0\inn\Om\)．また，\(\tilde{L}v<0\)も同様に計算できる．
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}[強最大値原理]
+    \(L\)は一様楕円型とし，\(u\in C^2(\Om)\)は\(-Lu\leq 0\inn\Om\)を満たすとする．
+    ある\(x_0\in\Om\)が存在して，
+    \begin{enumerate}[(i)]
+      \item \(c=0\)のとき，\(u(x_0)=\sup_\Om u\)ならば\(u\)は定数である．
+      \item \(c\geq 0\)かつ\(c/\lambda\)が有界のとき，\(u(x_0)=\sup_\Om u\geq0\)ならば\(u\)は定数である．
+      \item \(c/\lambda\)が有界のとき，\(u(x_0)=\sup_\Om u=0\)ならば\(u\)は定数である．
+    \end{enumerate}
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  
+\end{proof}
+
+\clearpage
+
+\section{Laplacian における Schauder 評価と正則性理論}
+
+本説では Laplacian における Schauder 評価について論ずる．これは典型的には
+
+\[
+f\in C^{0,\alpha},\ \Delta u=f \Longrightarrow u\in C^{2,\alpha}
+\]
+を主張する．
+
+\clearpage
+
+\section{楕円型偏微分作用素における Schauder 評価と正則性理論}
+
+\clearpage
+
+\section{De Giorgi--Nash--Moser の正則性理論}
+
+\clearpage
+
+\section{Cardelon--Zygmund の正則性理論}
+
+本節では Cardelon--Zygmund の正則性理論について論ずる．これは典型的には
+\[
+f\in L^p,\ Lu=f \Longrightarrow u\in W^{2,p}
+\]
+を主張し．Sobolev の埋め込み定理と合わせて良い正則性を得ることができる．
+
+
+
+
+
+
+
+
+\end{document}

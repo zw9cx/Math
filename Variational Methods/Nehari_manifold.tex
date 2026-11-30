@@ -1,0 +1,204 @@
+\documentclass{ltjsarticle}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{ascmac}
+\usepackage{latexsym}
+\usepackage{fancybox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usetikzlibrary{intersections,calc,arrows.meta}
+
+
+\theoremstyle{definition}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{補題}[section]
+\newtheorem{cor}{系}[section]
+\newtheorem{proposition}{命題}[section]
+\newtheorem{definition}{定義}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{excercize}{演習}[section]
+\newtheorem{problem}{問題}[section]
+\newtheorem{remark}{注意}[section]
+
+\newcommand{\inn}{~\text{in}\ }
+\newcommand{\on}{~\text{on}\ }
+\newcommand{\loc}{\text{loc}}
+\newcommand{\Om}{\Omega}
+\newcommand{\pOm}{\partial\Omega}
+\newcommand{\Ombar}{\overline{\Omega}}
+\newcommand{\ssubset}{\subset\subset}
+\newcommand{\tnorm}[1]{\left|\!\left|\!\left| #1 \right|\!\right|\!\right|}
+\let\div\relax
+\DeclareMathOperator{\div}{\mathrm{div}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+\usepackage[shortlabels]{enumitem}
+
+\DeclareMathOperator{\Ker}{\mathrm{Ker}}
+\DeclareMathOperator{\Image}{\mathrm{Im}}
+\DeclareMathOperator{\id}{\mathrm{id}}
+\DeclareMathOperator{\dist}{\mathrm{dist}}
+\DeclareMathOperator{\diam}{\mathrm{diam}}
+
+\begin{document}
+
+\title{Nehari manifold と nodal solution}
+\author{賣間優太}
+\date{\today}
+\maketitle
+
+\tableofcontents
+
+\begin{thebibliography}{99}
+  \bibitem[Willem]{Willem}
+  M. Willem, 
+  \newblock {\em Minimax Theorems},  Birkhäuser, 1996
+  \bibitem[Brezis]{Brezis}
+  H. Brezis,
+  \newblock {\em Functional Analysis, Sobolev Spaces and Partial Differential Equations}, Springer, 2001
+  \bibitem[GT]{GilbargTrudinger}
+  D. Gilbarg and N. S. Trudinger, 
+  \newblock {\em Eliptic Partial Differential Equations of Second Order}, Classics in Mathematics, Springer, 2001
+  \bibitem[増田]{masuda}
+  増田久弥，『非線型数学』，朝倉書店，1985
+\end{thebibliography}
+
+\clearpage
+
+\section{変分法とは？}
+
+変分法とは，エネルギー汎函数の臨界点（しばしば最小値）を見つけて微分方程式の解の存在を示す手法の一つである．汎函数の臨界点とは，その“微分”が\(0\)になる点のことであるが，ここで汎函数の微分に当たる概念として Fréchet 微分というものを定義しておく．以下\(X\)を Banach 空間とする． 
+
+
+  \begin{definition}
+    \(U\subset X\)を開集合とする．\(\varphi:U\to \mathbb{R}\)が\(u\in U\)において Fréchet 微分\(f\in X^*\)を持つとは，
+      \begin{equation}
+        \lim_{h\to 0}\frac{1}{\|h\|}(\varphi(u+h)-\varphi(u)-\langle f,h \rangle )=0
+      \end{equation}
+      が成立することをいう\footnote{ここでの\(h\to0\)とは，\(h\in X,\ \|h\|\to0\)のことを表す．}．この\(f\)を\(\varphi'(u)\)と書く．
+  \end{definition}
+
+
+簡単な方程式で，変分法によりPDEの（弱）解の存在を示す例を見てみよう；
+
+\begin{example}
+    \(\Om\subset \mathbb{R}^n\ (n\geq3)\)を有界領域，\(f\in L^2(\Om\))とする．Dirichlet 境界条件を課した Poisson 方程式
+    \begin{equation}\label{eq:Poisson}
+      \begin{dcases*}
+        -\Delta u=f & \inn\Om,\\
+        u=0 &\on \pOm
+      \end{dcases*}
+    \end{equation}
+    を考えよう．\(u\)が方程式\eqref{eq:Poisson}の弱解であるとは，
+    \begin{equation} \label{eq:Poisson-weak}
+      \begin{dcases*}
+        \int_\Om \nabla u\cdot\nabla v = \int_\Om fv & \((\forall v\in H_0^1(\Om))\),\\
+        u\in H_0^1(\Om)
+      \end{dcases*}
+    \end{equation}
+    を満たすことをいう．\(u\in H_0^1(\Om)=X\)が\eqref{eq:Poisson-weak}を満たすことは，\(u\)がエネルギー汎函数
+    \begin{equation}
+      \varphi(u)\coloneq \int_\Om \left(\frac{1}{2}|\nabla u|^2-fu \right)
+    \end{equation}
+    の臨界点であること，すなわち\(\varphi'(u)=0\)を満たすことと同値である（これは Fréchet 微分を計算することでわかる）．したがって，特に\(\varphi\)の\(X\)上の最小点\(u\)が存在すれば，それは\eqref{eq:Poisson-weak}を満たす．以下\(\varphi\)が最小値を持つことを示そう．
+    \begin{itemize}
+      \item \(\varphi\)は強圧的（coercive）であり，特に下に有界でもある；Poincaré の不等式
+      \begin{equation}
+        \|u\|_{H_0^1}\coloneq \|\nabla u\|_{L^2}\geq C\|u\|_{L^2}
+      \end{equation}
+      に注意して，
+      \begin{align*}
+        \varphi(u)&=\frac{1}{2}\|u\|_{H_0^1}^2-\int_\Om fu\\
+        &\geq \frac{1}{2}\|u\|_{H_0^1}^2-\|f\|_{L^2}\|u\|_{L^2}\\
+        &\geq \frac{1}{2}\|u\|_{H_0^1}^2-C^{-1}\|f\|_{L^2}\|u\|_{H_0^1}\\
+        &\geq \frac{1}{2}\|u\|_{H_0^1}^2-\left(\frac{1}{4}\|u\|_{H_0^1}^2+C^{-2}\|f\|_{L^2}^2\right)\\
+        &=\frac{1}{4}\|u\|_{H_0^1}^2-C^{-2}\|f\|_{L^2}^2.
+      \end{align*}
+      \item \((u_n)_n\subset X\)を，\(\varphi(u_n)\to\inf_X\varphi>-\infty\)となるようにとると，上の計算より\((u_n)_n\)は\(X\)内の有界列である．\(X\)はHilbert空間ゆえ，部分列を取り直して\(u_n\to\exists u\  \text{weakly in } X\)とできる．弱収束の定義より
+      \begin{equation}
+        \int_\Om fu_n\to \int_\Om fu
+      \end{equation}
+      を得るから，これと弱収束に関するノルムの下半連続性より，
+      \begin{align*}
+        \varphi(u)&=\frac{1}{2}\|u\|_{H_0^1}^2-\int_\Om fu\\
+        &\leq \liminf_{n\to\infty}\left(\frac{1}{2}\|u_n\|_{H_0^1}-\int_\Om fu_n\right) \\
+        &=\liminf_{n\to\infty}\varphi(u_n)\\
+        &=\inf_X \varphi
+      \end{align*}
+      となり，\(u\)が\(\varphi\)の最小点であることがわかる．こうして，\eqref{eq:Poisson}の弱解の存在が証明された．
+    \end{itemize}
+\end{example}
+
+上の例のように，エネルギー汎函数が下に有界（より強く，強圧的）である場合は近似列を取ることが容易であることがわかるだろう．ではエネルギーが下に有界でない場合はどうだろうか？その例として次の問題を考えよう；\(2<p<2^*=\frac{2n}{n-2}\)として，
+\begin{equation}\label{eq:unbdd}
+  \begin{dcases*}
+    -\Delta u =|u|^{p-2}u & \(\inn \Om\),\\
+    u=0  & \(\on\pOm\).
+  \end{dcases*}
+\end{equation}
+方程式\eqref{eq:unbdd}のエネルギー汎函数は，
+\begin{equation}
+  \varphi(u)=\int_\Om \left(\frac{1}{2}|\nabla u|^2-\frac{1}{p}|u|^p\right)
+\end{equation}
+と書ける．これは\(X\)上で下に有界ですらない；実際，\(u\in C_c^{\infty}(\Om),\ u\not\equiv0\)なる\(u\)を一つ固定すれば，\(t>0\)に対して
+\begin{equation}
+  \varphi(tu)=\frac{t^2}{2}\|u\|_{H_0^1}-\frac{t^p}{p}\|u\|_{L^p}^p\to -\infty \quad \text{as}\ t\to+\infty
+\end{equation}
+となる．そのため先程のような議論は使えないのだが，このような状況下で臨界点を捕まえる方法として\textbf{峠の補題}（+コンパクト性）がある；
+
+
+  \begin{theorem}[峠の補題 / Mountain pass theorem]
+    \(\varphi\in \mathcal{C}^{1}(X,\mathbb{R})\)とする．\(r>0\)と，\(\|e\|>r\)なる\(e\in X\)が存在して次を満たすとする；
+    \begin{equation}
+      \inf_{\|u\|=r}\varphi(u)>\varphi(0),\varphi(e).
+    \end{equation}
+    このとき，
+    \begin{align*}
+      c &\coloneq \inf_{\gamma\in \Gamma}\max_{t\in[0,1]}\varphi(\gamma(t)),\\
+      \Gamma &\coloneq \{\gamma\in \mathcal{C}([0,1],X)\ ;\ \gamma(0)=0,\ \gamma(1)=e\}
+    \end{align*}
+    とおけば，\(\varphi(u_n)\to c\)なる\((u_n)_n\subset X\)が存在する．
+  \end{theorem}
+
+
+峠の補題だけでは臨界点の存在は保証されないので，これが保証される条件のことをしばしば Palais--Smais condition と呼ぶ；
+
+
+  \begin{definition}
+    \(\varphi\in \mathcal{C}^1(X,\mathbb{R}) \)が，\(c\in \mathbb{R}\)において Palais--Smale condition \((\text{PS})_c\)を満たすとは，任意の点列\((u_n)_n\)であって，
+    \begin{equation}
+      \varphi(u_n)\to c,\quad \varphi'(u_n)\to 0
+    \end{equation}
+    を満たすものが収束部分列を持つことをいう．
+  \end{definition}
+
+  方程式\eqref{eq:unbdd}の弱解の存在を，峠の補題を用いて証明してみよう．
+
+  \begin{itemize}
+    \item \(\varphi\)が峠の補題の仮定を満たすことを証明しよう；
+    \item \(\varphi\)が Palais--Smale condition を満たすことを証明しよう；
+  \end{itemize}
+
+\section{Nehari manifold の構成}
+
+エネルギー汎函数が下に有界でない場合は，峠の補題を使って臨界点を構成できることを見た．峠の補題により得られる臨界点は，感覚的には鞍点のような点であるが，そういった臨界点を捕まえる問題を適切な最小化問題に翻訳することができるのが Nehari manifold である．
+
+簡単な観察から始めよう；\(\varphi\in \mathcal{C}^1(X,\mathbb{R})\)の臨界点\(u\)は
+
+\begin{definition}
+  
+\end{definition}
+
+
+
+\end{document}

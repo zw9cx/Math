@@ -1,0 +1,151 @@
+\documentclass{ltjsarticle}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{ascmac}
+\usepackage{latexsym}
+\usepackage{fancybox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usetikzlibrary{intersections,calc,arrows.meta}
+
+
+\theoremstyle{definition}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{補題}[section]
+\newtheorem{cor}{系}[section]
+\newtheorem{proposition}{命題}[section]
+\newtheorem{definition}{定義}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{excercize}{演習}[section]
+\newtheorem{problem}{問題}[section]
+\newtheorem{remark}{注意}[section]
+
+\newcommand{\inn}{~\text{in}\ }
+\newcommand{\on}{~\text{on}\ }
+\newcommand{\loc}{\text{loc}}
+\newcommand{\Om}{\Omega}
+\newcommand{\pOm}{\partial\Omega}
+\newcommand{\Ombar}{\overline{\Omega}}
+\newcommand{\ssubset}{\subset\subset}
+\let\div\relax
+\DeclareMathOperator{\div}{\mathrm{div}}
+
+
+
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Rm}{\operatorname{Rm}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+
+
+
+
+\renewcommand{\proofname}{\textbf{証明}}
+\usepackage[shortlabels]{enumitem}
+
+\DeclareMathOperator{\Ker}{\mathrm{Ker}}
+\DeclareMathOperator{\Image}{\mathrm{Im}}
+\DeclareMathOperator{\id}{\mathrm{id}}
+\DeclareMathOperator{\dist}{\mathrm{dist}}
+\DeclareMathOperator{\diam}{\mathrm{diam}}
+\DeclareMathOperator{\tr}{\mathrm{tr}}
+\DeclareMathOperator{\diag}{\mathrm{diag}}
+
+\allowdisplaybreaks
+
+\begin{document}
+
+\title{微分幾何　覚書}
+\author{}
+\date{\today}
+\maketitle
+\begin{abstract}
+  
+\end{abstract}
+
+\tableofcontents
+
+\begin{thebibliography}{99}
+  \bibitem[To]{Topping}
+  P. Topping,  
+  \newblock {\em Lectures on the Ricci flow}, 2006
+  \bibitem[Lee]{Lee}
+  J. M. Lee, 
+  \newblock {\em Introduction to Riemannian Manifolds}, Second Edition, Springer, 2018
+\end{thebibliography}
+
+\clearpage
+
+\section{テンソル計算}
+
+\((M,g)\)を Riemann 多様体，\(\nabla\)をその Levi--Civita 接続とする．
+
+\begin{screen}
+  \begin{definition}
+    \begin{itemize}
+      \item \(\Rm(X,Y,Z,W)=R(g(X,Y)Z,W)\)
+      \item \(\Ric (X,Y)=\tr\Rm(X,\cdot,Y,\cdot)\)
+      \item \(R=\tr\Ric\)
+      \item \(\delta :\Gamma(\otimes^k T^*M)\to \Gamma(\otimes ^{k-1}T^*M),\ \delta(T)=-\tr_{12}\nabla T\)
+      \item (gravitation tensor) \(T\in \Gamma(\Sym ^2 T^*M)\)に対し，\(G(T)=T-\frac{1}{2}(\tr T)g\)
+    \end{itemize}
+  \end{definition}
+\end{screen}
+
+\begin{screen}
+  \begin{proposition}
+    \begin{enumerate}[(1)]
+      \item \(\delta G(T)=\delta T+\frac{1}{2}d(\tr T),\)
+      \item \( \delta G(\Ric )=0.\)
+    \end{enumerate}
+  \end{proposition}
+\end{screen}
+
+\begin{proof}
+  \begin{enumerate}[(1)]
+    \item 第二項について確かめる；\(\tr T=f\)とおけば，
+    \begin{align*}
+      -\delta ((\tr T)g)_k &= (\tr _{12}(\nabla (fg))) _k\\
+      &= g^{ij}\nabla_i (fg_{jk})\\
+      &= g^{ij}g_{jk}\nabla _i f\\
+      &=\delta_k^i \partial _i f\\
+      &=\partial _k f
+    \end{align*}
+    であるから，\(\delta (fg)=-df\)．
+    \item  second Bianchi identity を思い出す；
+    \begin{align*}
+      (\delta (\Ric))_k &= -g^{ij}\nabla_i\Ric_{jk}\\
+      &= -g^{ij}\nabla _i g^{lm}R_{jlkm}\\
+      &=  -g^{ij}g^{lm}\nabla _i R_{kmjl}\\
+      &=-g^{ij}g^{lm}(-\nabla _k R_{mijl}-\nabla _m R_{ikjl})\\
+      &=g^{ij}g^{lm}(-\nabla _k R_{imjl}+\nabla _m R_{kilj})\\
+      &= g^{ij}(-\nabla_k g^{ml}R_{imjl})+g^{ml}\nabla _m g^{ij}R_{kilj}\\
+      &= -\nabla _k g^{ij} \Ric_{ij}+g^{ml}\nabla _m \Ric _{lk}\\
+      &=-\nabla _k R-(\delta (\Ric ))_k\\
+      &=-dR_k-(\delta (\Ric ))_k.
+    \end{align*}
+    したがって，
+    \begin{align*}
+      \delta G(\Ric)&=\delta (\Ric )+\frac{1}{2}d\tr \Ric\\
+      &= \delta (\Ric )+\frac{1}{2}dR\\
+      &=0.\qedhere
+    \end{align*}
+
+
+  \end{enumerate}
+\end{proof}
+
+
+\end{document}

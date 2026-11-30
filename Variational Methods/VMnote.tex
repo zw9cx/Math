@@ -1,0 +1,722 @@
+\documentclass{ltjsarticle}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{ascmac}
+\usepackage{latexsym}
+\usepackage{fancybox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usetikzlibrary{intersections,calc,arrows.meta}
+
+
+\theoremstyle{definition}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{補題}[section]
+\newtheorem{cor}{系}[section]
+\newtheorem{proposition}{命題}[section]
+\newtheorem{definition}{定義}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{excercize}{演習}[section]
+\newtheorem{problem}{問題}[section]
+\newtheorem{remark}{注意}[section]
+
+\newcommand{\inn}{~\text{in}\ }
+\newcommand{\on}{~\text{on}\ }
+\newcommand{\loc}{\text{loc}}
+\newcommand{\Om}{\Omega}
+\newcommand{\pOm}{\partial\Omega}
+\newcommand{\Ombar}{\overline{\Omega}}
+\newcommand{\ssubset}{\subset\subset}
+\newcommand{\tnorm}[1]{\left|\!\left|\!\left| #1 \right|\!\right|\!\right|}
+\let\div\relax
+\DeclareMathOperator{\div}{\mathrm{div}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+\usepackage[shortlabels]{enumitem}
+
+\DeclareMathOperator{\Ker}{\mathrm{Ker}}
+\DeclareMathOperator{\Image}{\mathrm{Im}}
+\DeclareMathOperator{\id}{\mathrm{id}}
+\DeclareMathOperator{\dist}{\mathrm{dist}}
+\DeclareMathOperator{\diam}{\mathrm{diam}}
+
+
+
+\begin{document}
+
+\title{B4セミナーノート（前期）}
+\author{賣間優太}
+\date{\today}
+\maketitle
+
+\tableofcontents
+
+\begin{thebibliography}{99}
+  \bibitem[Willem]{Willem}
+  M. Willem, 
+  \newblock {\em Minimax Theorems},  Birkhäuser, 1996
+  \bibitem[Brezis]{Brezis}
+  H. Brezis,
+  \newblock {\em Functional Analysis, Sobolev Spaces and Partial Differential Equations}, Springer, 2001
+  \bibitem[GT]{GilbargTrudinger}
+  D. Gilbarg and N. S. Trudinger, 
+  \newblock {\em Eliptic Partial Differential Equations of Second Order}, Classics in Mathematics, Springer, 2001
+  \bibitem[増田]{masuda}
+  増田久弥，『非線型数学』，朝倉書店，1985
+\end{thebibliography}
+
+\clearpage
+
+
+
+\section{汎函数の微分}
+
+まず，汎函数（functional）の微分を定義し，その基本事項について述べる．
+
+\(X\)をBanach空間とし，\(U\)を\(X\)の開集合とする．\(X\)のノルムを\(\|\cdot\|_X\)あるいは単に\(\|\cdot\|\)と記す．
+
+\begin{screen}
+  \begin{definition}\(\varphi:U\to \mathbb{R}\)とする．
+    \begin{enumerate}[(1)]
+      \item \(\varphi\)が\(u\in U\)においてGateaux微分\(f\in X^*\)を持つとは，任意の\(h\in X\)に対して
+      \begin{equation}
+        \lim_{t\to 0}\frac{1}{t}(\varphi(u+th)-\varphi(u)-\langle f,th \rangle )=0
+      \end{equation}
+      が成立することをいう．\(f\)は存在すれば一意であり，これを\(\varphi'(u)\)と定める．
+      \item \(\varphi\)が\(u\in U\)においてFréchet微分\(f\in X^*\)を持つとは，
+      \begin{equation}
+        \lim_{h\to 0}\frac{1}{\|h\|}(\varphi(u+h)-\varphi(u)-\langle f,h \rangle )=0
+      \end{equation}
+      が成立することをいう．
+      \item \(\mathcal{C}^1(U,\mathbb{R})\coloneq \{\varphi:U\to \mathbb{R}\mid \varphi\text{ は連続なFréchet微分 }\varphi':U\to X^*\text{ を持つ}\}\)．
+      \item \(X\)がHilbert空間のとき，\(\varphi\)の\(u\)における勾配\(\nabla\varphi(u)\in X\)を
+      \begin{equation}
+        \varphi'(u)=(\nabla\varphi(u),\cdot)\in X^*
+      \end{equation}
+      で定める\footnote{存在と一意性はRieszの表現定理から従う．}．
+    \end{enumerate}
+  \end{definition}
+\end{screen}
+
+\begin{remark}
+  \begin{enumerate}[(1)]
+    \item 定義から明らかに，
+    \begin{equation}
+      \langle \varphi'(u),h \rangle =\lim_{t\to0}\frac{\varphi(u+th)-\varphi(u)}{t}
+    \end{equation}
+    が成立する．
+    \item 定義から明らかにGateaux微分はFréchet微分だが，Gateaux微分でもFréchet微分でない例がある；\(X=\mathbb{R}^2,\ U=X\)として
+    \begin{equation}
+      \varphi(x,y)=
+      \begin{dcases*}
+        \frac{x^3y}{x^4+y^2} & \((x,y)\neq (0,0)\),\\
+        0 & \((x,y)=(0,0)\)
+      \end{dcases*}
+    \end{equation}
+    とすれば，\(\varphi\)は\((0,0)\)においてGateaux微分\(0\)を持つが，これはFréchet微分にはならない．\(y=x^2\)に沿って\((x,y)\to (0,0)\)とする極限を考えよ．
+  \end{enumerate}
+\end{remark}
+
+Gateaux微分がFréchet微分にもなる場合がある；
+
+\begin{screen}
+  \begin{proposition}\label{prop:Gateaux-Fréchet}
+    \(\varphi:U\to \mathbb{R}\)が\(U\)上連続なGateaux微分\(\varphi':U\to X^*\)を持つならば，\(\varphi\in \mathcal{C}^1(U,\mathbb{R})\)．
+  \end{proposition}
+\end{screen}
+
+\begin{proof}
+  \(u\in U\)を任意にとり，\(\varphi'(u)\)が\(u\)における\(\varphi\)のFréchet微分であることを示せば十分である． \(u+th\in U\ (\forall t\in[0,1])\)となるように\(\|h\|\)が十分小さい\(h\)をとる．
+  \begin{equation}
+    \frac{d}{dt}\varphi(u+th)=\lim_{s\to 0}\frac{1}{s}(\varphi(u+(t+s)h)-\varphi(u+th))=\langle \varphi'(u+th), h \rangle 
+  \end{equation}
+  であるから，
+  \begin{align*}
+  \left|\varphi(u+h)-\varphi(u)-\langle \varphi'(u),h \rangle \right|
+  &=\left|\int_0^1\frac{d}{dt}\varphi(u+th)dt-\langle \varphi'(u),h \rangle \right|\\
+  &=\left|\int_0^1 \langle \varphi'(u+th), h \rangle dt-\langle \varphi'(u),h \rangle\right| \\
+  &=\left|\int_0^1 \langle \varphi'(u+th)-\varphi'(u), h \rangle dt\right|\\
+  &\leq \int_0^1|\langle \varphi'(u+th)-\varphi'(u), h \rangle|dt\\
+  &\leq (\sup_{t\in[0,1]}\|\varphi'(u+th)-\varphi'(u)\|_{X^*})\|h\|_X
+  \end{align*}
+  よって，\(\varphi'\)の連続性から
+  \begin{equation}
+    \frac{1}{\|h\|_X}\left|\varphi(u+h)-\varphi(u)-\langle \varphi'(u),h \rangle \right|\leq \sup_{t\in[0,1]}\|\varphi'(u+th)-\varphi'(u)\|_{X^*}\to 0\ (h\to0)
+  \end{equation}
+  となり結論が従う．
+\end{proof}
+
+\begin{screen}
+  \begin{definition}
+    \(\varphi\in \mathcal{C}^1(U,\mathbb{R})\)とする．
+    \begin{enumerate}[(1)]
+      \item \(\varphi\)が\(u\in U\)において二階Gateaux微分\(L\in \mathcal{L}(X,X^*)\)を持つとは，任意の\(h,v\in X\)に対して
+      \begin{equation}
+        \lim_{t\to 0}\frac{1}{t}\langle\varphi'(u+th)-\varphi'(u)-Lth,v \rangle=0
+      \end{equation}
+      が成立することをいう．\(L\)は存在すれば一意であり，これを\(\varphi''(u)\)と定める．
+      \item \(\varphi\)が\(u\in U\)において二階Fréchet微分\(L\in \mathcal{L}(X,X^*)\)を持つとは，
+      \begin{equation}
+        \lim_{h\to 0}\frac{1}{\|h\|}(\varphi'(u+h)-\varphi'(u)-Lh)=0
+      \end{equation}
+      が成立することをいう．
+      \item \(\mathcal{C}^2(U,\mathbb{R})\coloneq \{\varphi\in \mathcal{C}^1(U,\mathbb{R})\mid \varphi\text{ は連続な二階Fréchet微分 }\varphi':U\to X^*\text{ を持つ}\}\)．
+    \end{enumerate}
+  \end{definition}
+\end{screen}
+
+\begin{remark}
+  \begin{enumerate}[(1)]
+    \item 定義から明らかに，
+    \begin{equation}
+      \langle \varphi''(u)h,v \rangle =\lim_{t\to0}\frac{1}{t}\langle \varphi'(u+th)-\varphi'(u),v \rangle 
+    \end{equation}
+    が成立する．
+    \item 定義から明らかに二階Fréchet微分は二階Gateaux微分である．逆に関しては次の命題がある（証明は省略）．
+  \end{enumerate}
+\end{remark}
+
+\begin{screen}
+  \begin{proposition}\label{prop:second-Gateaux-Fréchet}
+    \(\varphi\in \mathcal{C}^1(U,\mathbb{R})\)が連続な二階Gateaux微分\(\varphi'':U\to \mathcal{L}(X,X^*)
+  \)を持つならば\(\varphi\in \mathcal{C}^2(U,\mathbb{R})\)．
+  \end{proposition}
+\end{screen}
+
+上で定義した意味で微分可能である汎函数の例を挙げる．
+
+\begin{screen}
+  \begin{proposition}\label{prop:L^p-norm-differentiable}
+    \(\Om\subset \mathbb{R}^N\)を開集合とし，\(2<p<\infty\)とする．\(\varphi,\psi\)を
+    \begin{equation}
+      \varphi(u)=\int_\Om |u|^p,\quad \psi(u)=\int_\Om(u^+)^p
+    \end{equation}
+    で定めると\(\varphi,\psi\in \mathcal{C}^2(L^p(\Om),\mathbb{R})\)であり，
+    \begin{equation}
+      \langle \varphi'(u),h \rangle =p\int_\Om |u|^{p-2}uh,\quad \langle \psi'(u),h \rangle =p\int_\Om (u^+)^{p-1}h
+    \end{equation}
+    が成立する．
+  \end{proposition}
+\end{screen}
+
+\begin{proof}
+  命題\ref{prop:Gateaux-Fréchet}，命題\ref{prop:second-Gateaux-Fréchet}より，以下の4つを順に示せば十分である；
+  \begin{itemize}
+    \item Gateaux微分の存在，
+    \item Gateaux微分の連続性，
+    \item 二階Gateaux微分の存在，
+    \item 二階Gateaux微分の連続性．
+  \end{itemize}
+  \paragraph{Gateaux微分の存在}
+
+  \paragraph{Gateaux微分の連続性}
+
+  \paragraph{二階Gateaux微分の存在}
+
+  \paragraph{二階Gateaux微分の連続性}
+
+\end{proof}
+
+\section{\(-\Delta\)の第一固有値とRayleigh商}
+
+本節では，有界領域\(\Om\subset \mathbb{R}^N\ (N\geq 3)\)における\(-\Delta\)の第一固有値と，Poincaréの不等式の最良定数の関係について述べる．次の三つの定理の証明は\cite{Brezis}や\cite{GilbargTrudinger}を参照せよ．
+
+
+\begin{screen}
+  \begin{theorem}[Rellichの埋め込み定理]\label{thm:Rellich-imbedding}
+    次の埋め込みはコンパクトである；
+    \begin{equation}
+      H_0^1(\Om)\subset L^p(\Om),\quad 1\leq p<2^*\left(=\frac{2N}{N-2}\right).
+    \end{equation}
+  \end{theorem}
+\end{screen}
+
+
+
+\begin{screen}
+  \begin{theorem}[Poincaréの不等式]\label{thm:Poincaré-inequality}
+    ある定数\(C=C(N,\Om)>0\)が存在して次の不等式が成立する；
+    \begin{equation}
+      \|u\|_{L^2}\leq C\|\nabla u\|_{L^2}\ (u\in H_0^1(\Om)).
+    \end{equation}
+  \end{theorem}
+\end{screen}
+
+\begin{screen}
+  \begin{theorem}\label{thm:eigenfunctions-Laplacian}
+    \(L^2(\Om)\)の完全正規直交系\((e_n)_n\)と正数列\((\lambda_n)_n\)であって次を満たすものが存在する；
+    \begin{enumerate}[(i)]
+      \item \(0<\lambda_1\leq\lambda_2\leq\cdots,\ \lambda_n\to+\infty,\)
+      \item \(e_n\in H_0^1(\Om)\cap C^{\infty}(\Om),\ -\Delta e_n=\lambda_ne_n\inn\Om.\)
+    \end{enumerate}
+    \(\lambda_n\)を\(\Om\)における\(-\Delta\)の第\(n\)固有値といい，\(e_n\)を\(\Om\)における\(-\Delta\)の第\(n\)固有関数と呼ぶ．
+  \end{theorem}
+\end{screen}
+
+定理\ref{thm:Rellich-imbedding}，定理\ref{thm:Poincaré-inequality}から次が直ちに従う；
+
+\begin{screen}
+  \begin{theorem}
+    \begin{equation}\label{eq:Rayleigh-quotient}
+      \lambda_1(\Om)\coloneq\inf_{u\in H_0^1(\Om)}\frac{\int_\Om |\nabla u|^2}{\int_\Om |u|^2}=\inf_{u\in H_0^1(\Om)}\frac{\|\nabla u\|_{L^2}^2}{\|u\|_{L^2}^2}=\inf_{\substack{u\in H_0^1(\Om) \\ \|u\|_{L^2}=1}}\|\nabla u\|_{L^2}^2
+    \end{equation}
+    とするとき，下限を達成する\(u\in H_0^1(\Om)\)が存在する．\(R(u)\coloneq \|\nabla u\|_{L^2}^2/\|u\|_{L^2}^2\)を\(u\)のRayleigh商という．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \((u_n)_n\subset H_0^1(\Om)\)を，
+  \begin{equation}
+    \|u_n\|_{L^2}=1,\ \|\nabla u_n\|_{L^2}\to \lambda_1(\Om)\quad (n\to\infty)
+  \end{equation}
+
+を満たすようとる．このとき\((u_n)_n\)は\(H_0^1(\Om)\)における有界列である．\(H_0^1(\Om)\)はHilbert空間ゆえ反射的だから，必要ならば部分列を取り直すことで
+\begin{equation}
+  u_n\rightharpoonup \exists u\ \text{ weakly in }H_0^1(\Om)
+\end{equation}
+であるとしてよい．埋め込み\(H_0^1(\Om)\hookrightarrow L^2(\Om)\)はコンパクトゆえ，
+\begin{equation}
+  u_n\to u\ \text{ strongly in } L^2(\Om)
+\end{equation}
+となる．ゆえに
+  \begin{equation}
+    \|u\|_{L^2}=\lim_{n\to\infty}\|u_n\|_{L^2}=1
+  \end{equation}
+  を得る．これと弱位相に関するノルムの下半連続性から
+  \begin{equation}
+    \lambda_1(\Om)\leq \|\nabla u\|_{L^2}^2\leq \liminf_{n\to\infty}\|\nabla u_n\|_{L^2}^2=\lambda_1(\Om)
+  \end{equation}
+  を得る．よって\(\|\nabla u\|_{L^2}=\lambda_1(\Om)\)であるから，この\(u\)が下限を達成する．
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}\label{thm:first-eigenvalue-Rayleigh}
+    \(\lambda_1=\lambda_1(\Om)\)である．すなわち，\(-\Delta\)の第1固有値はRayleigh商の下限に等しく，Poincaréの不等式（定理\ref{thm:Poincaré-inequality}）の最良定数は\(1/\sqrt{\lambda_1}\)で与えられる．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  式\eqref{eq:Rayleigh-quotient}の下限を達成する\(u\in H_0^1(\Om),\ \|u\|_{L^2}=1\)をとる．\(\lambda_1(\Om)\)が\(-\Delta\)の固有値であることを示す．\(v\in H_0^1(\Om)\)を任意にとる．\(\varepsilon>0\)を十分小さくとることで，\(t\in (-\varepsilon,\varepsilon)\)上で\(R(u+tv)\)はwell-definedとなる．\(u\)は\(R\)の最小化元であるから，
+  \begin{equation}
+    \left.\frac{d}{dt}\right|_{t=0}R(u+tv)=0
+  \end{equation}
+  でなければならない．この式を計算する（\(\|\nabla u\|_{L^2}^2=\lambda_1(\Om)\)に注意）；
+  \begin{align*}
+    \left.\frac{d}{dt}\right|_{t=0}R(u+tv)
+    &=\left.\frac{d}{dt}\right|_{t=0}\frac{\|\nabla u\|_{L^2}^2+2t(\nabla u, \nabla v)_{L^2}+t^2\|\nabla v\|^2}{\|u\|_{L^2}^2+2t(u,v)_{L^2}+t^2\|v\|_{L^2}^2}\\
+    &=2(\nabla u,\nabla v)_{L^2}\cdot 1-\lambda_1(\Om)\cdot 2(u,v)_{L^2}\\
+    &=2\left(\int_\Om \nabla u\cdot \nabla v-\lambda_1(\Om)\int_\Om uv\right).
+  \end{align*}
+最後の式が\(0\)であることから
+\begin{equation} 
+  \int_\Om \nabla u\cdot \nabla v=\lambda_1(\Om)\int_\Om uv \quad(\forall v\in H_0^1(\Om))
+\end{equation}
+が従うが，これは弱い意味で
+\begin{equation}
+  -\Delta u= \lambda_1(\Om)u 
+\end{equation}
+であることを示している．よって\(\lambda_1(\Om)\)は\(-\Delta\)の固有値である．一方で，\(-\Delta\)の固有値\(\lambda\)に対して，固有関数を\(\tilde{u}\in H_0^1(\Om)\)とすれば，テスト関数として\(\tilde{u}\)自身をとることで
+\begin{equation} 
+  \int_\Om |\nabla \tilde{u}|^2=\lambda\int_\Om |\tilde{u}|^2 
+\end{equation}
+を得る．このとき
+\begin{equation}
+  R(\tilde{u})=\lambda\geq \lambda_1(\Om)
+\end{equation}
+であるから\(\lambda_1(\Om)\)は\(-\Delta\)の最小の固有値，すなわち\(\lambda_1(\Om)=\lambda_1\)が従う．
+\end{proof}
+
+今後，\(\lambda_1(\Om)=\lambda_1\)はなんの断りもなしに用いることにする．
+
+\paragraph{余談：第一固有値の単純性}
+
+本論からは逸れるが\footnote{そもそもこの節が本論から逸れている．}，上で定義した\(-\Delta\)の第1固有値\(\lambda_1\)は単純であること，すなわち\(\lambda_1\)に関する固有空間の次元は\(1\)であることを示そう．
+
+\begin{lemma}\label{lem:eigenfunction-strictly-positive}
+    \(u\in H_0^1(\Om)\)は\(-\Delta u=\lambda_1u\)を満たすとする．このとき，\(u>0\ \text{ throughout in }\Om,\ u<0\ \text{ throughout in }\Om,\ u\equiv0\inn\Om\)のいずれかが成立する．
+\end{lemma}
+
+\begin{proof}
+  正則性の議論により\(u\in C^{\infty}(\Om)\)となる\textcolor{red}{(もう少し真面目に書きたい)}．定理\ref{thm:first-eigenvalue-Rayleigh}の議論により\(u\)は\(R\)の最小化元であることがわかる．一方で，\(\|\nabla|u|\|_{L^2}=\|\nabla u\|_{L^2},\ \||u|\|_{L^2}=\|u\|_{L^2}\)であるから，\(v=|u|\)も\(R\)の最小化元である．ゆえに\(v\)も\(\lambda_1\)の固有関数となり，再び正則性の議論から\(v\in C^\infty(\Om)\)となる．\(v\geq0\inn\Om\)であるから，
+  \begin{equation}
+    -\Delta v= \lambda_1v\geq0\inn\Om
+  \end{equation}
+  が従い，\(v\)は\(\Om\)上優調和である．ある\(x\in \Om\)で\(v(x)=0\)となるとすると，最大値原理から\(v\equiv0\inn\Om\)となり，このとき\(u\equiv0\inn\Om\)となる．そうでないときは\(|u|>0\ \text{ throughout in }\Om\)が従うから，\(u\)の連続性と合わせて結論を得る．
+\end{proof}
+
+
+
+\begin{screen}
+  \begin{theorem}
+    \(-\Delta\)の第1固有値\(\lambda_1\)は単純である．すなわち，\(\lambda_1\)に関する任意の固有関数\(u,v\)に対して，ある\(\alpha\in \mathbb{R}\)が存在して\(u=\alpha v\)となる．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \(\lambda_1\)の固有関数\(u,v\)を任意にとる．\(\alpha\in \mathbb{R}\)を
+  \begin{equation}
+    \int_\Om (u-\alpha v)=0
+  \end{equation}
+  を満たすように定める．\(w\coloneq u-\alpha v\)とおけば，
+  \begin{equation}
+    -\Delta w=\lambda_1 w,\quad \int_\Om w=0
+  \end{equation}
+  が成立する．\(w\equiv0\)でないとすると，補題\ref{lem:eigenfunction-strictly-positive}より\(w>0\ \text{ throughout in }\Om\)または\(w<0\ \text{ throughout in }\Om\)のどちらか一方が成立しなければならないが，これは矛盾である．よって\(w\equiv0\)，すなわち\(u=\alpha v\)を得る．
+\end{proof}
+
+
+
+
+\section{峠の補題}
+
+変分法によるPDEの解析において有用な補題が峠の補題(Mountain pass theorem)であり，本節ではその証明を述べる．まず，峠の補題を証明するための補題としてQuantitative deformation lemmaを証明する．\(\varphi :X\to \mathbb{R}\)に対し，\(\varphi^d\coloneq\varphi^{-1}((-\infty,d])\)とする．
+
+\begin{lemma}[Quantitative deformation lemma]\label{lem:Quantitative-deformation}
+    \(X\)をHilbert空間とする．\(\varphi\in \mathcal{C}^2(X,\mathbb{R}),\ c\in \mathbb{R},\ \varepsilon>0\)は
+    \begin{equation}
+      \forall u\in \varphi^{-1}([c-2\varepsilon,c+2\varepsilon]),\ \|\varphi'(u)\|_{X^*}\geq2\varepsilon
+    \end{equation}
+    を満たすとする．このとき，ある\(\eta\in \mathcal{C}(X,X)\)が存在して次の(i),(ii)を満たす；
+    \begin{enumerate}[(i)]
+      \item \(\eta(u)=u\ (\forall u\notin \varphi^{-1}([c-2\varepsilon,c+2\varepsilon]))\),
+      \item \(\eta(\varphi^{c+\varepsilon})\subset \varphi^{c-\varepsilon}\)．
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \(A\coloneq\varphi^{-1}([c-2\varepsilon,c+2\varepsilon]),\ B\coloneq\varphi^{-1}([c-\varepsilon,c+\varepsilon])\)とおき，
+  \begin{equation}
+    \psi(u)\coloneq\frac{\dist(u,X\setminus A)}{\dist(u,X\setminus A)+\dist(u,B)}\qquad (u\in X)
+  \end{equation}
+  とおく．\(B=\overline{B}\subsetneq A^\circ\)より\(\dist(u,X\setminus A)+\dist(u,B)\neq 0\)であるから\(\psi:X\to \mathbb{R}\)はwell-definedである．\(\psi\)は局所Lipschitz連続であり，\(\psi=0\on X\setminus A,\ \psi=1\on B,\ 0\leq \psi\leq 1\on X\)が成立する．よって，\(f:X\to X\)を
+  \begin{equation}
+    f(u)\coloneq
+    \begin{dcases*}
+      -\frac{\psi(u)}{\|\nabla\varphi(u)\|^2}\nabla\varphi(u) & \(u\in A\),\\
+      0 & \(u\in X\setminus A\)
+    \end{dcases*}
+  \end{equation}
+  で定めると\footnote{仮定より\(\|\nabla\varphi(u)\|_X=\|\varphi'(u)\|_{X^*}\geq 2\varepsilon>0\on A\)であるから\(f\)はwell-defined．}\(f\)も局所Lipschitz連続となる．特に\(\|f(u)\|_{X}\leq (2\varepsilon)^{-1}\ (u\in X)\)であるから，任意の\(u\in X\)に対して，初期値問題
+  \begin{equation}\label{eq:Cauchy-problem}
+    \begin{dcases*}
+      \frac{d}{dt}\sigma(t,u)=f(\sigma(t,u)),\\
+      \sigma(0,u)=u
+    \end{dcases*}
+  \end{equation}
+  は\([0,\infty)\)上のただ一つの大域解\(\sigma:[0,\infty)\times X\to X\)を持ち，さらにこれは\([0,\infty)\times X\)上連続である\footnote{Banach空間値の関数であるが，Riemann積分が同様に定義でき，微積分学の基本定理や三角不等式などが成立する．よって一般的な常微分方程式論と同様にして大域解の存在およびパラメータ\(u\)に関する連続性を示すことができる．}．この\(\sigma\)を用いて，\(\eta\in \mathcal{C}(X,X)\)を\(\eta(u)=\sigma(2\varepsilon,u)\)で定義する．\(\eta\)が条件(i),(ii)を満たすことを示す．
+  \begin{enumerate}[(i)]
+    \item \(u\notin A\)を任意にとると，\(\sigma(0,u)=u\in X\setminus A\)であるから\eqref{eq:Cauchy-problem}の解は\(\sigma(t,u)\equiv u\)となる．特に\(\eta(u)=\sigma(2\varepsilon,u)=u\)．
+    \item 連鎖律より，
+    \begin{align*}
+      \frac{d}{dt}\varphi(\sigma(t,u))
+      &=(\nabla\varphi(\sigma(t,u)),\frac{d}{dt}\sigma(t,u))\\
+      &=(\nabla\varphi(\sigma(t,u)),f(\sigma(t,u)))\\
+      &=-\psi(\sigma(t,u))\leq0
+    \end{align*}
+    が成立するから\(\varphi(\sigma(\cdot,u))\)は単調非増加．\(u\in\varphi^{c+\varepsilon}\ (\text{ i.e. }\varphi(\sigma(0,u))=\varphi(u)\leq c+\varepsilon)\)を任意にとる．示すべきは\(\eta(u)\in\varphi^{c-\varepsilon}(\text{ i.e. }\varphi(\eta(u))=\varphi(\sigma(2\varepsilon,u))\leq c-\varepsilon)\)である．ある\(t\in [0,2\varepsilon]\)が存在して\(\varphi(\sigma(t,u))\leq c-\varepsilon\)となる場合は\(\varphi(\sigma(\cdot,u))\)の単調性からよい．そうでないとする．このとき，任意の\(t\in[0,2\varepsilon]\)に対して，\(\varphi(\sigma(t,u))\leq c-\varepsilon\)すなわち\(\sigma(t,u)\in \varphi^{-1}([c-\varepsilon,c+\varepsilon])=B\)が成立する．従って\(\psi(\sigma(t,u))=1\ (\forall t\in [0,2\varepsilon])\)であるから，
+    \begin{align*}
+      \varphi(2\varepsilon,u)&=\varphi(0,u)+\int_0^{2\varepsilon}\frac{d}{dt}\varphi(\sigma(t,u))dt\\
+      &=\varphi(u)-\int_0^{2\varepsilon}\psi(\sigma(t,u))dt\\
+      &\leq c+\varepsilon-2\varepsilon=c-\varepsilon.
+    \end{align*}
+    よって\(\varphi(\eta(u))=\varphi(\sigma(2\varepsilon,u))\leq c-\varepsilon\)であるから結論が従う．\qedhere
+  \end{enumerate}
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}[峠の補題/Mountain pass theorem]\label{thm:Mountain-pass}
+    \(X\)をHilbert空間とする．\(\varphi\in \mathcal{C}^2(X,\mathbb{R}),\ e\in X,\ r>0\)は次を満たすとする；
+    \begin{itemize}
+      \item \(\|e\|>r\)，
+      \item \(b\coloneq \inf_{\|u\|=r}\varphi(u)>\varphi(0), \varphi(e)\)．
+    \end{itemize}
+    このとき，任意の\(\varepsilon>0\)に対してある\(u\in X\)が存在して次の(i),(ii)を満たす；
+      \begin{enumerate}[(i)]
+        \item \(c-2\varepsilon\leq \varphi(u)\leq c+2\varepsilon\)，
+        \item \(\|\varphi'(u)\|_{X^*}<2\varepsilon\)．
+      \end{enumerate}
+      ここに，
+      \(
+        c \coloneq \inf_{\gamma\in \Gamma}\max_{t\in [0,1]}\varphi(\gamma(t)),\ 
+        \Gamma\coloneq \{\gamma\in \mathcal{C}([0,1],X)\mid \gamma(0)=0,\ \gamma(1)=e\}．
+      \)
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  背理法による．すなわち，ある\(\varepsilon>0\)が存在して，任意の\(u\in X\)に対して
+  \begin{equation}
+    u\in \varphi^{-1}([c-2\varepsilon,c+2\varepsilon])\Longrightarrow\|\varphi'(u)\|_{X^*}\geq2\varepsilon
+  \end{equation}
+  が成立すると仮定して矛盾を導く．
+  \begin{itemize}
+    \item まず，中間値の定理より，任意の\(\gamma\in \Gamma\)に対してある\(t\in[0,1]\)が存在して\(\|\gamma(t)\|=r\)が成立するから，特に
+    \begin{equation}
+      b=\inf_{\|u\|=r}\varphi(u)\leq \max_{t\in[0,1]}\varphi(\gamma(t))
+    \end{equation}
+    が成立する．\(\gamma\in\Gamma\)に関する下限をとることで\(b\leq c\)を得る．
+    \item 必要ならば\(\varepsilon\)を十分小さくとり直すことで，\(c-2\varepsilon>\varphi(0),\varphi(e)\)が成立するとしてよい．このとき\(0,e\notin\varphi^{-1}([c-2\varepsilon,c+2\varepsilon])\)であることに注意せよ．
+    \item \(\varphi,\ c,\ \varepsilon\)は補題\ref{lem:Quantitative-deformation}の仮定を満たすので，ある\(\eta\in \mathcal{C}(X,X)\)が存在して次を満たす；
+    \begin{enumerate}[(i)]
+      \item \(\eta(u)=u\ (\forall u\notin \varphi^{-1}([c-2\varepsilon,c+2\varepsilon]))\),
+      \item \(\eta(\varphi^{c+\varepsilon})\subset \varphi^{c-\varepsilon}\)．
+    \end{enumerate}
+    \item \(c\)の定義から，ある\(\gamma\in\Gamma\)が存在して
+    \begin{equation}
+      c\leq \max_{t\in[0,1]}\varphi(\gamma(t))\leq c+\varepsilon
+    \end{equation}
+    が成立する．ここで，\(\beta\coloneq\eta\circ\gamma\)とすると，\(0,e\notin\varphi^{-1}([c-2\varepsilon,c+2\varepsilon])\)であったから
+    \begin{align*}
+      \beta(0)&=\eta(\gamma(0))=\eta(0)=0,\\
+      \beta(e)&=\eta(\gamma(e))=\eta(e)=e
+    \end{align*}
+    が成立する．ゆえに\(\beta\in\Gamma\)である．一方で，各\(t\in[0,1]\)に対して\(\gamma(t)\in\varphi^{c+\varepsilon}\)であるから，\(\beta(t)=\eta(\gamma(t))\in \varphi^{c-\varepsilon}\)が成立する．よって，
+    \begin{equation}
+      c\leq \max_{t\in[0,1]}\varphi(\beta(t))\leq c-\varepsilon
+    \end{equation}
+    となるがこれは矛盾である．以上より結論が従う．\qedhere
+  \end{itemize}
+\end{proof}
+
+峠の補題は，汎函数\(\varphi\)の臨界点(\(\varphi'(u)=0\)となる\(u\)のこと)の存在を必ずしも保証しない．臨界点を捕まえるためには何らかのコンパクト性を要求する必要がある；
+
+\begin{screen}
+  \begin{definition}[Palais Smale condition]\label{def:Palais-Smale}
+    \(X\)をBanach空間とする．\(\varphi\in \mathcal{C}^1(X,\mathbb{R})\)が\(c\in \mathbb{R}\)においてPalais Smale condition \((PS)_c\)を満たすとは，任意の点列\((u_n)_n\)であって
+    \begin{equation}
+      \varphi(u_n)\to c, \ \varphi'(u_n)\to 0
+    \end{equation}
+    を満たすものが収束部分列を持つことをいう．
+  \end{definition}
+\end{screen}
+
+\(\varphi\)の連続性から次の事実が直ちに従う；
+
+\begin{screen}
+  \begin{theorem}
+    峠の補題(定理\ref{thm:Mountain-pass})の仮定のもと，\(\varphi\)が\((PS)_c\)を満たすならば\(c\)は\(\varphi\)の臨界値である．
+  \end{theorem}
+\end{screen}
+
+
+\begin{example}
+  定理\ref{thm:Mountain-pass}の仮定のみでは，\(c\)が\(\varphi\)の臨界値であることは保証されない．\(\varphi\in \mathcal{C}^\infty(\mathbb{R}^2,\mathbb{R})\)を
+  \begin{equation}
+    \varphi(x,y)=x^2+(1-x)^3y^2
+  \end{equation}
+  で定めると，
+  \begin{equation}
+    \varphi(0,0)=\varphi(2,2)=0,\quad \inf_{\|(x,y)\|=1}\varphi(x,y)>0
+  \end{equation}
+  が成立するから定理\ref{thm:Mountain-pass}の仮定を満たす．しかし，
+  \begin{equation}
+    \frac{\partial \varphi}{\partial x}=2x-3(1-x)^2y^2,\quad \frac{\partial \varphi}{\partial y}=2y(1-x)^2
+  \end{equation}
+  であるから，\(\varphi\)の臨界点は\((0,0)\)のみ，よって臨界値は\(0\)のみであるから\(c>0\)は臨界値ではない\footnote{Geogebraなどで\(\varphi\)のグラフを見てみると面白い．}．
+\end{example}
+
+\section{半線型Dirhiclet問題（劣臨界）}
+
+峠の補題の応用例として，半線型楕円型偏微分方程式のDirichilet問題について論ずる．
+
+\(N\geq 3\)とし，\(\Om\subset \mathbb{R}^N\)を有界領域とする．\(2<p<2^*(=\frac{2N}{N-2}),\ \lambda\in \mathbb{R}\)とし，方程式
+
+\begin{equation}\label{eq:semilinear-subcritical-1}
+  \begin{cases}
+    -\Delta u+\lambda u=|u|^{p-2}u,\\
+    u\geq 0,\ u\in H_0^1(\Om)
+    \tag{\(\mathcal{P}_1\)}
+  \end{cases}
+\end{equation}
+
+について考える．
+
+\begin{screen}
+  \begin{theorem}\label{thm:semilinear-subcritical-1}
+    \eqref{eq:semilinear-subcritical-1}が非自明な解\(u\)を持つことと，\(\lambda>-\lambda_1(\Om)\)は同値である．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+\paragraph{必要性の証明}
+
+\eqref{eq:semilinear-subcritical-1}の非自明解\(u\in H_0^1(\Om)\)をとる．\(u\geq0\)に注意すれば，
+\begin{equation}\label{eq:weak-formulation-1}
+  \int_\Om \nabla u\cdot\nabla v+\lambda\int_\Om uv=\int_\Om u^{p-1}v\quad(\forall v\in H_0^1(\Om))
+\end{equation}
+
+が成立する．\(e_1\in H_0^1(\Om)\)を，\(-\Delta\)の第一固有関数であって\(e_1>0\)なるものとする．このとき\(e_1\)は\(-\Delta e_1=\lambda_1e_1\)，すなわち
+\begin{equation}
+\int_\Om \nabla e_1\cdot\nabla v=\lambda\int_\Om e_1v\quad(\forall v\in H_0^1(\Om))
+\end{equation}
+  が成立する．式\eqref{eq:weak-formulation-1}において\(v=e_1\)とすれば，
+\begin{equation}
+  \lambda\int_\Om ue_1=\int_\Om(u^{p-1}e_1-\nabla u\cdot\nabla e_1)>-\lambda_1\int_\Om ue_1
+\end{equation}
+を得る．\(\int ue_1>0\)であるから\(\lambda>\-\lambda_1\)を得る．
+
+\paragraph{十分性の証明}
+
+\(\lambda>-\lambda_1\)とし．\(c_1\coloneq 1+\min(0,\lambda/\lambda_1)(>0)\)と定める．\(\lambda<0\)のとき，\(u\in H_0^1(\Om)\)に対して，Poincaréの不等式より
+\begin{align}\label{eq:tnorm-nondegenerate}
+  c_1\|\nabla u\|_{L^2}^2
+  &=\|\nabla u\|_{L^2}^2+\frac{\lambda}{\lambda_1}\|\nabla u\|_{L^2}^2\notag\\
+  &\leq \|\nabla u\|_{L^2}^2+\lambda\|u\|_{L^2}^2
+\end{align}
+が成立する．よって特に
+\begin{equation}
+  \tnorm{u}\coloneq \|\nabla u\|_{L^2}^2+\lambda\|u\|_{L^2}^2\quad(u\in H_0^1(\Om))
+\end{equation}
+と定義すれば，\(\tnorm{\cdot}\)は\(H_0^1(\Om)\)のノルムとなり\footnote{非自明であることは非負性と非退化性であるが，これは先の評価から従う（\(\lambda>0\)のときは明らかである）}，特に\(H_0^1(\Om)\)のノルム\(\|u\|_{H_0^1(\Om)}=\|\nabla u\|_{L^2}^2\)と同値なノルムとなる．ここで，\(u\in H_0^1(\Om)\)に対して
+\begin{equation}
+  \varphi(u)\coloneq \int_\Om\left(\frac{1}{2}(|\nabla u|^2+\lambda|u|^2)-\frac{1}{p}(u^+)^p\right)=\frac{1}{2}\tnorm{u}^2-\frac{1}{p}\|u^+\|_{L^p}^p
+\end{equation}
+と定めると，命題\ref{prop:L^p-norm-differentiable}と定理\ref{thm:Poincaré-inequality}より\(\varphi\in \mathcal{C}^2(H_0^1(\Om),\mathbb{R})\)である\footnote{Hilbert空間\(X\)上のノルム\(\|\cdot\|\)に対して，\(\|\cdot\|^2\in \mathcal{C}^2(X,\mathbb{R})\)であることも用いている．}．\(\varphi\)が峠の補題（定理\ref{thm:Mountain-pass}）の仮定を満たすこと示す．すなわち，
+\(r>0,\ e\in H_0^1(\Om)\)であって，
+  \begin{itemize}
+      \item \(\tnorm{e}>r\)，
+      \item \(\inf_{\tnorm{u}=r}\varphi(u)>\varphi(0), \varphi(e)\)
+    \end{itemize}
+を満たすものが存在することを示す．まず，
+\begin{align*}
+  \|u\|_{L^p}^2&\leq \exists C\|u\|_{H_0^1}^2\qquad(\ \because\text{Rellichの埋め込み定理})\\
+&=C(\|u\|_{L^2}^2+\|\nabla u\|_{L^2}^2)\\
+&\leq C\left(\frac{1}{\lambda_1}\|\nabla u\|_{L^2}^2+\|\nabla u\|_{L^2}^2\right)\qquad(\ \because\text{Poincaréの不等式})\\
+&\leq C_2^2\tnorm{u}^2\qquad(\ \because\text{ \eqref{eq:tnorm-nondegenerate}の評価})
+\end{align*}
+が成立する．ここに，
+\begin{equation}
+  C_2=\frac{C^{1/2}}{C_1^{1/2}}\left(\frac{1}{\lambda_1}+1\right)^{1/2}>0.
+\end{equation}
+従って，
+\begin{align*}
+  \varphi(u)&=\frac{1}{2}\tnorm{u}^2-\frac{1}{p}\|u^+\|_{L^p}^p\\
+  &\geq \frac{1}{2}\tnorm{u}^2-\frac{1}{p}\tnorm{u}^p\\
+  &\geq \frac{1}{2}\tnorm{u}^2-\frac{C_2^p}{p}\tnorm{u}^p
+\end{align*}
+が成立する．\(p>2\)より，ある\(r>0\)が存在して，
+\begin{equation}
+  \inf_{\tnorm{u}=r}\varphi(u)\geq \frac{1}{2}r^2-\frac{C_2^p}{p}r^p>0(=\varphi(0))
+\end{equation}
+が成立する．また，\(u\in H_0^1(\Om),\ u\ge 0\inn\Om\)と\(t\geq 0\)に対して，
+\begin{equation}
+  \varphi(tu)=\frac{t^2}{2}\tnorm{u}^2-\frac{t^p}{p}\|u\|_{L^p}^p\to -\infty\quad(t\to\infty)
+\end{equation}
+が成立するから，十分大きな\(t>0\)に対して\(e=tu\)とおけば，\(\tnorm{e}>r\)かつ\(\varphi(e)\leq0\)を満たす．よって\(\varphi\)は峠の補題の仮定を満たす．コンパクト性（Palais Smale condition）は次の補題で確かめることにすると，\(\varphi\)の正の臨界値\(c\)と，臨界点\(u\in H_0^1(\Om)\setminus\{0\}\)がとれる．このとき\(\langle \varphi'(u),v \rangle =0\ (\forall v\in H_0^1(\Om))\)，すなわち
+\begin{equation}
+  \int_\Om \left(\nabla u\cdot\nabla v+\lambda uv-(u^+)^{p-1}v\right)=0\quad(\forall v\in H_0^1(\Om))
+\end{equation}
+が成立する．テスト関数として\(v=u^-\)を取れば，
+\begin{align*}
+  0&=\int_\Om \left(\nabla u\cdot\nabla u^-+\lambda uu^--(u^+)^{p-1}u^-\right)\\
+  &=-\int_\Om \left(|\nabla u^-|^2+\lambda|u^-|^2\right)\\
+  &=-\tnorm{u^-}^2
+\end{align*}
+を得る．これは\(u^-=0\)を示している．よって\(u\geq 0\)であり，弱い意味で
+\begin{equation}
+  -\Delta u+\lambda u=|u|^{p-2}u,
+\end{equation}
+すなわち\(u\)は\eqref{eq:semilinear-subcritical-1}の非自明解であることが示された．
+\end{proof}
+
+\begin{lemma}
+    \(\varphi\)は定理\ref{thm:semilinear-subcritical-1}の証明におけるものとする．\(\lambda>-\lambda_1\)ならば，任意の点列\((u_n)_n\subset H_0^1(\Om)\)であって
+    \begin{equation}
+      d\coloneq \sup_n\varphi(u_n)<\infty,\quad \varphi'(u_n)\to 0
+    \end{equation}
+    を満たすものは収束部分列を持つ．
+\end{lemma}
+
+\begin{proof}
+  \begin{itemize}
+    \item \((\tnorm{u_n})_n\)は有界であることを示す．\(n\)は十分大きいとする．\(\|\varphi'(u_n)\|_{H^{-1}}<1\)\footnote{\((H_0^1(\Om),\tnorm{\cdot})\)に関する双対ノルムである．}が成立するから，
+  \begin{equation}
+    \left|\frac{1}{p}\langle \varphi'(u_n),u_n \rangle \right|\leq \frac{1}{p}\|\varphi'(u_n)\|_{H^{-1}}\tnorm{u_n}\leq \tnorm{u_n}.
+  \end{equation}
+  一方で，
+  \begin{equation}
+    \langle \varphi'(u_n),u_n \rangle =\tnorm{u_n}^2-\|u_n^+\|_{L^p}^p
+  \end{equation}
+  であるから，
+  \begin{align*}
+    d+\tnorm{u_n}&\geq \varphi(u_n)-\frac{1}{p}\langle \varphi'(u_n),u_n \rangle \\
+    &=\frac{1}{2}\tnorm{u_n}^2-\frac{1}{p}\|u_n^+\|_{L^p}^p-\frac{1}{p}(\tnorm{u_n}^2-\|u_n^+\|_{L^p}^p)\\
+    &=\left(\frac{1}{2}-\frac{1}{p}\right)\tnorm{u_n}^2.
+  \end{align*}
+  よって \((\tnorm{u_n})_n\)は有界である．
+  \item \(H_0^1(\Om)\)はHilbert空間であるから，部分列を取り直すことで\(u_n\rightharpoonup\exists u\ \textrm{weakly in }H_0^1\)とできる．Rellichの定理より\(H_0^1\hookrightarrow L^p\)はコンパクト埋め込みであるから，\(u_n\to u\ \textrm{strongly in }L^p\)となる．
+
+  \end{itemize}
+\end{proof}
+
+\section{半線型Dirhiclet問題（臨界）}
+
+\(N\geq 4\)とし，\(\Om\subset \mathbb{R}^N\)を有界領域とする．方程式
+
+\begin{equation}\label{eq:semilinear-critical-1}
+  \begin{cases}
+    -\Delta u+\lambda u=|u|^{2^*-2}u,\\
+    u\geq 0,\ u\in H_0^1(\Om)
+    \tag{\(\mathcal{P}_2\)}
+  \end{cases}
+\end{equation}
+
+について考えよう．前節との本質的な違いであり困難でもあるのは，埋め込み\(H_0^1\hookrightarrow L^{2^*}\)が連続であるがコンパクトでないことである．連続であることはGagliardo--Nirenberg--Sobolevの不等式より従う．コンパクトでないことを示そう．\(u\in C_c^\infty(\Om)\setminus\{0\}\)を固定し，\(\varepsilon>0\)に対して
+
+\begin{equation}
+  u_\varepsilon(x)\coloneq \varepsilon^{-N/2^*}u(x/\varepsilon)
+\end{equation}
+
+と定める．すると次を得る；
+
+\begin{equation}
+  \|u_\varepsilon\|_{L^{2^*}}=\|u\|_{L^{2^*}},\ \|\nabla u_\varepsilon\|_{L^2}=\|\nabla u\|_{L^2},\ \|u_\varepsilon\|_{L^2}=\varepsilon\|u\|_{L^2}.
+\end{equation}
+
+さて，埋め込み\(H_0^1\hookrightarrow L^{2^*}\)がコンパクトであったとすると，\(H_0^1\hookrightarrow L^2\)はコンパクト埋め込みであるから，必要ならば\(H_0^1\)内で弱収束部分列を取り直すことで\((u_\varepsilon)\)は\(L^2\)で強収束するが，上の三つ目の式より\(u_\varepsilon\to0\inn L^2\)となるしかない．このとき，必要ならば部分列を取り直すことで\(u_\varepsilon\to0 \ \text{a.e.}\)となるが，これは矛盾である．
+
+\section{Nehari manifold}
+
+エネルギー汎函数が下に有界でない場合は，峠の補題を使って臨界点を構成できることを見た．峠の補題により得られる臨界点は，感覚的には鞍点のような点であるが，そういった臨界点を捕まえる問題を適切な最小化問題に翻訳することができるのが Nehari manifold である．
+
+簡単な観察から始めよう；\(\varphi\in \mathcal{C}^1(X,\mathbb{R}), \ \varphi'(0)=0\)としよう．\(\varphi\)の臨界点\(u\)は\(\langle \varphi'(u),u \rangle =0\)を満たす．よって，\(\varphi\)の非自明な臨界点は（あるとすれば）\(\{u\in X\setminus\{0\}\mid\langle\varphi'(u),u\rangle=0\}\)という集合の中に全てあるはずである．
+
+\begin{definition}
+  \begin{enumerate}[(1)]
+    \item  \(\mathcal{N}\coloneq\{u\in X\setminus\{0\}\mid \langle\varphi'(u),u\rangle=0\}\)を\(\varphi\)の Nehari manifold という．
+    \item \(\varphi\)の臨界点\(u\neq0\)が
+    \[\varphi(u)=\inf_{\mathcal{N}}\varphi\]
+    を満たすとき，\(u\)を ground state という．ground state は，\(\varphi\)の非自明な臨界点の中でエネルギーが最小のものある．
+  \end{enumerate}
+\end{definition}
+
+一般に，部分多様体上の最小化元が全体での臨界点になっているとは限らないので，ground state の存在は非自明である．
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}

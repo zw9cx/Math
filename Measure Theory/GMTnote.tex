@@ -1,0 +1,451 @@
+\documentclass{ltjsarticle}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{ascmac}
+\usepackage{latexsym}
+\usepackage{fancybox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usetikzlibrary{intersections,calc,arrows.meta}
+
+
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{補題}[section]
+\newtheorem{cor}{系}[section]
+\newtheorem{proposition}{命題}[section]
+\newtheorem{definition}{定義}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{excercize}{演習}[section]
+\newtheorem{problem}{問題}[section]
+\newtheorem{remark}{注意}[section]
+
+\renewcommand{\proofname}{\textbf{証明}}
+\usepackage[shortlabels]{enumitem}
+
+\DeclareMathOperator{\Ker}{\mathrm{Ker}}
+\DeclareMathOperator{\Image}{\mathrm{Im}}
+\DeclareMathOperator{\id}{\mathrm{id}}
+\DeclareMathOperator{\Hom}{\mathrm{Hom}}
+\DeclareMathOperator{\Supp}{\mathrm{Supp}}
+\DeclareMathOperator{\dist}{\mathrm{dist}}
+\DeclareMathOperator{\diam}{\mathrm{diam}}
+
+
+
+\begin{document}
+
+\title{幾何学的測度論　覚書}
+\author{賣間優太}
+\date{\today}
+\maketitle
+
+\begin{abstract}
+  
+\end{abstract}
+
+\tableofcontents
+
+\begin{thebibliography}{99}
+  \bibitem[EG]{EvansGariepy}
+  L.C.Evans and R.F.Gariepy, 
+  \newblock {\em Measure Theory and Fine Properties of Functions}, Textbooks in Mathematics, CRC Press, Revised edition, 2014
+  
+\end{thebibliography}
+
+\begin{remark}
+  \begin{itemize}
+    \item 「〜〜なる〇〇がとれる」などと言及した際には，〇〇という量を実際に取っていることを暗に示しているとする．
+  \end{itemize}
+\end{remark}
+
+
+
+\section{Hausdorff測度}
+
+\subsection{定義と基本的な性質}
+
+\begin{screen}
+  \begin{definition}
+    $A\subseteq \mathbb{R}^n,\ 0\leq s<\infty,\ 0<\delta\leq \infty$とする．
+    \begin{enumerate}[(1)]
+      \item 
+    \begin{equation*}
+      \mathcal{H}_\delta^s(A)\coloneq\inf\left\{ \sum_{j=1}^\infty \alpha(s)\left(\frac{\diam C_j}{2}\right)^s\mid A\subseteq \bigcup_{j=1}^\infty C_j, \ \diam C_j\leq \delta\right\}
+    \end{equation*}
+    と定める．ただし，
+    \begin{equation*}
+      \alpha(s)\coloneq \frac{\pi^{\frac{s}{2}}}{\Gamma(\frac{s}{2}+1)}.
+    \end{equation*}
+       \item 
+       \begin{equation*}
+        \mathcal{H}^s(A)\coloneq \lim_{\delta\to0}\mathcal{H}_\delta^s(A)=\sup_{\delta>0}\mathcal{H}_\delta^s(A)
+       \end{equation*}
+       と定め，これを$A$の$s$次元Hausdorff測度という．\footnote{(1)の下限をとる集合は，$\delta>0$が小さくなるにつれて小さくなるから$\mathcal{H}_\delta^s(A)$は$\delta\to0$のとき単調増加する．}
+    \end{enumerate}
+  \end{definition}
+\end{screen}
+
+
+
+\begin{screen}
+  \begin{theorem}
+    \(\mathcal{H}^s\)は\(\mathbb{R}^n\)上の測度であり，Borel regularである．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{enumerate}[\cdot]
+    \item \underline{Claim1} \(\mathcal{H}^s_\delta\)が測度であることを示す．\(\mathcal{H}^s_\delta(\emptyset)=0\)は明らかであるから，\(A_k\subset \mathbb{R}^n,\ k=1,2,\ldots\)に対して
+    \[\mathcal{H}^s_\delta\left(\bigcup_{k}A_k\right)\leq \sum_{k}\mathcal{H}^s_\delta(A_k)\]
+    が成立することを示せば十分である．各\(k\)に対して，\(A_k\subset \bigcup_{j}C_j^k,\ \diam C_j^k\leq\delta\)なる族\((C_j^k)_j\)を任意にとる．このとき
+    \[
+    \bigcup_k A_k\subset \bigcup_{j,k}C_j^k 
+    \]
+    が成立する．ゆえに
+    \begin{align*}
+      \mathcal{H}_\delta^s\left(\bigcup_{k}A_k\right)
+      &\leq \sum_{j,k} \alpha(s)\left(\frac{\diam C_j^k}{2}\right)^s\\
+      &= \sum_k\sum_j\alpha(s)\left(\frac{\diam C_j^k}{2}\right)^s
+    \end{align*}
+    であるから，各\((C_j^k)_j\)における下限をとれば
+    \footnote{真面目にやる．\(\varepsilon>0\)を任意にとる．各\(k\)に対して\(\sum_j\alpha(s)\left(\frac{\diam C_j^k}{2}\right)^s\leq \mathcal{H}_\delta^s(A_k)+\frac{\varepsilon}{2^k}\)なる\((C_j^k)_j\)をとれば，\((\text{最右辺})\leq \sum_k \left(\mathcal{H}_\delta^s(A_k)+\frac{\varepsilon}{2^k}\right)=\sum_{k}\mathcal{H}^s_\delta(A_k)+\varepsilon\)が成立する．}
+    所望の不等式を得る．
+    \item \underline{Claim2} \(\mathcal{H}^s\)が測度であることを示す．\(A_k\subset \mathbb{R}^n,\ k=1,2,\ldots\)に対して，Claim1より
+    \begin{align*}
+      \mathcal{H}^s_\delta \left(\bigcup_k A_k\right)
+      &\leq \sum_k \mathcal{H}_\delta^s(A_k)\\
+      &\leq \sum_k \mathcal{H}^s(A_k)
+    \end{align*}
+    が成立するから，\(\delta\downarrow0\)として
+    \[\mathcal{H}^s\left(\bigcup_kA_k\right)\leq \sum_{k}\mathcal{H}^s(A_k)\]
+    を得る．
+    \item \underline{Claim3} \(\mathcal{H}^s\)がBorelであることを示す．補題\ref{lem:Cc}による．\(A,B\subset \mathbb{R}^n,\ \dist(A,B)>0\)とする．\(\delta>0\)を十分小さくとる（のちに都合のいい値に定める）．\(A\cup B\subset \bigcup_j C_j,\ \diam C_j\leq \delta\)なる族\((C_j)_j\)を任意にとり，
+    \begin{align*}
+      \mathscr{A}&\coloneq\{C_j\mid C_j\cap A\neq \emptyset\},\\
+      \mathscr{B}&\coloneq\{C_j\mid C_j\cap B\neq \emptyset\}
+    \end{align*}
+    とおく．\(0<\delta<\frac{1}{4}\dist(A,B)\)とすれば，\(C_i\in \mathscr{A},\ C_j\in \mathscr{B}\)に対して\(C_i\cap C_j=\emptyset\)が成立する
+    \footnote{真面目にやる．\(x\in C_i\cap C_j\)とする．\(a\in C_i\cap A,\ b\in C_j\cap B\)をとれば，\(\dist(A,B)\leq |a-b|\leq |a-x|+|x-b|\leq \diam C_i+\diam C_j\leq 2\delta<\frac{1}{2}\dist(A,B)\)となり矛盾．}
+    から，
+    \[
+    \mathcal{H}_\delta^s(A\cup B)\leq \sum_{C_j\in \mathscr{A}}\alpha(s)\left(\frac{\diam C_j}{2}\right)^s+\sum_{C_j\in \mathscr{B}}\alpha(s)\left(\frac{\diam C_j}{2}\right)^s
+    \]
+    が成立する\footnote{\(\mathscr{A}\cup \mathscr{B}\)に属する\(C_j\)たちは\(A\cup B\)の被覆になっている．}．一方で，
+    \[
+    \sum_j \alpha(s)\left(\frac{\diam C_j}{2}\right)^s \geq \sum_{C_j\in \mathscr{A}}\alpha(s)\left(\frac{\diam C_j}{2}\right)^s+\sum_{C_j\in \mathscr{B}}\alpha(s)\left(\frac{\diam C_j}{2}\right)^s \geq \mathcal{H}_\delta^s(A)+\mathcal{H}_\delta^s(B)
+    \]
+    であるから，\((C_j)_j\)における下限をとれば
+    \[
+    \mathcal{H}_\delta^s(A\cup B)\geq \mathcal{H}_\delta^s(A)+\mathcal{H}_\delta^s(B)
+    \]
+    を得る．これと，\(\mathcal{H}^s(A\cup B)\geq \mathcal{H}_\delta^s(A\cup B)\)を組み合わせて，\(\delta\downarrow0\)とすれば\(\mathcal{H}^s(A\cup B)\geq \mathcal{H}^s(A)+\mathcal{H}^s(B)\)を得る．逆向きの不等号は\(\mathcal{H}^s\)の劣加法性より直ちに従う．
+    \item \underline{Claim4} \(\mathcal{H}^s\)がBorel regularであること，すなわち，任意の\(A\subseteq \mathbb{R}^n\)に対してあるBorel集合\(B\subset \mathbb{R}^n  \)が存在して， \(A\subseteq B\)かつ\(\mathcal{H}^s(A)=\mathcal{H}^s(B)\)が成立することを示す．\(\mathcal{H}^s(A)=\infty\)のときは明らかであるから以下\(\mathcal{H}(A)<\infty\)とする．一般に\(C\subset \mathbb{R}^n\)に対して\(\diam C=\diam\overline{C}\)が成立するから，
+    \begin{equation*}
+      \mathcal{H}_\delta^s(A)=\inf\left\{ \sum_{j=1}^\infty \alpha(s)\left(\frac{\diam C_j}{2}\right)^s\mid A\subseteq \bigcup_{j=1}^\infty C_j, \ \diam C_j\leq \delta,\ C_j:\text{closed}\right\}
+    \end{equation*}
+    が成り立つことに注意する．
+    \(A\subset \mathbb{R}^n\)を任意にとる．各\(k\in \mathbb{N}\)に対し，
+    \[
+    A\subset \bigcup_j C_j^k,\ \diam C_j^k\leq \frac{1}{k},\ \sum_j\alpha(s)\left(\frac{\diam C_j^k}{2}\right)^s \leq \mathcal{H}_{\frac{1}{k}}^s(A)+\frac{1}{k}
+    \]
+    なる閉集合の族\((C_j^k)_j\)をとる．\(A_k=\bigcup_j C_j^k,\ B=\bigcap_k A_k\)とおくと\(B\)は\(A\)を含むBorel集合であり，
+    \begin{align*}
+      \mathcal{H}^s_{\frac{1}{k}}(B)
+      &\leq \mathcal{H}^s_{\frac{1}{k}}(A_k)\\
+      &\leq \sum_j\alpha(s)\left(\frac{\diam C_j^k}{2}\right)^s\\ 
+      &\leq \mathcal{H}_{\frac{1}{k}}^s(A)+\frac{1}{k}
+    \end{align*}
+    が成立する．この両辺において\(k\to\infty\)とすれば\(\mathcal{H}^s(B)\leq \mathcal{H}^s(A)\)を得る．逆向きの不等号は包含関係に関する\(\mathcal{H}^s\)の単調性から直ちに従う．\qedhere
+  \end{enumerate}
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}
+    \begin{enumerate}[(i)]
+      \item \(\mathcal{H}^0\)は数え上げ測度である．
+      \item \(A\subset \mathbb{R}^1\)に対して\(\mathcal{H}^1(A)=\mathcal{L}^1(A)\)である．
+      \item \(s>n\)ならば，\(A\subset \mathbb{R}^n\)に対して\(\mathcal{H}^s(A)=0\)である．
+      \item \(A\subset \mathbb{R}^n,\ \lambda>0\)に対して\(\mathcal{H}^s(\lambda A)=\lambda^s \mathcal{H}^s(A)\)である．
+      \item \(L:\mathbb{R}^n\to \mathbb{R}^n\)をaffine変換としたとき，\(\mathcal{H}^s(L(A))=\mathcal{H}^s(A)\ (A\subset \mathbb{R}^n)\)である．
+    \end{enumerate}
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{enumerate}[(i)]
+    \item \(\alpha(0)=\pi^0/\Gamma(1)=1\)であるから，次の等式において\(\delta\downarrow0\)とせよ；
+    \begin{align*}
+      \mathcal{H}^0_\delta(A)
+      &=\inf\left\{\sum_{j=1}^\infty \left(\frac{\diam C_j}{2}\right)^0\mid A\subset \bigcup_j C_j,\ \diam C_j\leq \delta \right\}=\# A.
+    \end{align*}
+    \item 定義から次が直ちに従う；
+    \begin{align*}
+      \mathcal{L}^1(A)&=\inf\left\{ \sum_{j=1}^\infty \alpha(s)\left(\frac{\diam C_j}{2}\right)^s\mid A\subseteq \bigcup_{j=1}^\infty C_j\right\}\\
+      &\leq \inf\left\{ \sum_{j=1}^\infty \alpha(s)\left(\frac{\diam C_j}{2}\right)^s\mid A\subseteq \bigcup_{j=1}^\infty C_j, \ \diam C_j\leq \delta\right\}\\
+      &=\mathcal{H}^1_\delta(A)\\
+      &\leq \mathcal{H}^1(A).
+    \end{align*}
+    \(\mathcal{L}^1(A)\geq \mathcal{H}^1(A)\)を示す．\(\delta>0\)を任意にとる．\(A\subset \mathbb{R}^n\)に対し，\(A\subset \bigcup_j C_j,\ \diam C_j\leq\delta\)なる族\((C_j)_j\)をとる．\(k\in \mathbb{Z}\)
+    \textcolor{pink}{証明書いて！}
+  \end{enumerate}
+\end{proof}
+
+\begin{lemma}
+    \(s,t\geq0\)とする．
+    \begin{enumerate}[(i)]
+      \item \(\mathcal{H}^s(A)<\infty,\ t>s\)ならば\(\mathcal{H}^t(A)=0\)である．
+      \item \(\mathcal{H}^t(A)>0,\ t>s\)ならば\(\mathcal{H}^s(A)=\infty\)である．
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (ii)は(i)より直ちに従う．実際，(ii)の状況で\(\mathcal{H}^s(A)<\infty\)とすると(i)より\(\mathcal{H}^t(A)=0\)となり矛盾．よって(i)のみ示せばよい．
+
+  族\((C_j)_j\)を，
+  \[
+  A\subset \bigcup_j C_j,\ \diam C_j\leq \delta,\ \sum_j \alpha(s)\left(\frac{\diam C_j}{2}\right)^s\leq \mathcal{H}_\delta^s(A)+1
+  \]
+  となるようにとる．このとき，
+  \begin{align*}
+    \mathcal{H}^t_\delta(A)&\leq \sum_j\alpha(t)\left(\frac{\diam C_j}{2}\right)^t\\
+    &\leq \frac{\alpha(t)}{\alpha(s)}\sum_j \alpha(s)\left(\frac{\diam C_j}{2}\right)^s\left(\frac{\diam C_j}{2}\right)^{t-s}\\
+    &\leq \frac{\alpha(t)}{\alpha(s)}(\mathcal{H}^s_\delta(A)+1)(\delta/2)^{t-s}\\
+    &\leq \frac{\alpha(t)}{\alpha(s)}(\mathcal{H}^s(A)+1)(\delta/2)^{t-s}
+  \end{align*}
+  であるから，\(\mathcal{H}^s(A)<\infty\)に注意して\(\delta\downarrow0\)とすれば結論を得る．
+\end{proof}
+
+\begin{screen}
+  \begin{definition}
+    \(A\subset \mathbb{R}^n\)に対して，\(A\)のHausdorff次元を
+    \[\mathcal{H}_{\dim}(A)\coloneq \inf\{s\mid \mathcal{H}^s(A)=0\}\]
+    で定める．
+  \end{definition}
+\end{screen}
+
+\begin{remark}
+  
+\end{remark}
+
+\subsection{Isodiametric inequality,\ \(\mathcal{H}^n=\mathcal{L}^n\)}
+
+本節ではSteiner symmetrizationを導入してIsodiametric inequalityを示したのち，\(\mathbb{R}^n\)上で\(\mathcal{H}^n=\mathcal{L}^n\)となることを示す．
+
+\begin{lemma}
+    \(f:\mathbb{R}^n\to[0,\infty]\)を\(\mathcal{L}^n\)-可測関数とする．このとき，\(f\)のグラフの下側の領域
+    \[
+    A\coloneq\{(x,y)\in \mathbb{R}^n\times\mathbb{R}\mid 0\leq y\leq f(x) \}
+    \]
+    は\(\mathcal{L}^{n+1}\)-可測集合である．
+\end{lemma}
+
+\begin{proof}
+  \(g(x,y)=f(x)-y\)とおくとこれは\(\mathcal{L}^{n+1}\)-可測であるから，\(A=\{y\geq0\}\cup\{g(x,y)\geq 0\}\)は\(\mathcal{L}^{n+1}\)-可測である．
+\end{proof}
+
+Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\in \mathbb{R}^n,\ |a|=1\)とする．\(b\)を通る\(a\)方向の直線を
+\[L_b^a\coloneq\{b+ta\mid t\in \mathbb{R}\}\]
+と書く．また，原点を通り\(a\)に直交する平面を
+\[P_a\coloneq \{x\in \mathbb{R}^n\mid x\cdot a=0\}\]
+と書く．
+
+\begin{screen}
+  \begin{definition}[Steiner symmetrization]
+    \(A\subset \mathbb{R}^n,\ a\in \mathbb{R}^n,\ |a|=1\)とする．\(A\)の\(P_a\)におけるSteiner symmetrization\ \(S_a(A)\)を次で定義する；
+    \[
+    S_a(A)\coloneq \bigcup_{b\in P_a,
+    A\cap L_b^a\neq\emptyset}\left\{b+ta\mid |t|\leq \frac{1}{2}\mathcal{H}^1(A\cap L_b^a)\right\}.
+    \]
+  \end{definition}
+\end{screen}
+
+\(S_a(A)\)は定義から明らかに\(P_a\)に関して対称な図形である．次の定理により，Steiner symmetrizationは，Lebesgue測度を保ちながらある平面に関して対称な図形を作る操作といえる．
+
+\begin{screen}
+  \begin{theorem}
+    \(A\subset \mathbb{R}^n\)とする．
+    \begin{enumerate}[(i)]
+      \item \(\diam S_a(A)\leq \diam A\).
+      \item \(A\)が\(\mathcal{L}^n\)-可測ならば\(S_a(A)\)も\(\mathcal{L}^n\)-可測で，このとき
+      \[\mathcal{L}^n(A)=\mathcal{L}^n(S_a(A)).\]
+    \end{enumerate}
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{enumerate}[(i)]
+    \item \(\diam A=\infty\)のときは明らかである．\(\diam A<\infty\)とする．\(A\)が閉集合の場合に証明すれば十分である\footnote{実際，閉集合に対して主張が証明できたとすると，一般の\(A\subset \mathbb{R}^n\)に対して\(\diam S_a(A)\leq \diam S_a(\overline{A})\leq \diam \overline{A}=\diam A\)となる．Steiner symmetrizationは包含に関して単調増加であることに注意されたい．}．このとき適当な\(x\in A\)に対して\(A\subset B(x,\diam A)\)であり，球はSteiner symmetrizationによって不変であるから\(S_a(A)\)は有界で，特に\(\diam S_a(A)<\infty\)である．\(\varepsilon>0\)を任意にとる．\(x,y\in S_a(A)\)であって，
+    \[\diam S_a(A)\leq |x-y|+\varepsilon\]
+    なるものをとる．\textcolor{red}{図を書くべき．}
+    \begin{align*}
+      r\coloneq \inf\{t\mid b+ta\in A\}
+    \end{align*}
+  \end{enumerate}
+  \textcolor{pink}{証明書いて！}
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}[Isodiametric inequality]
+    \(A\subset \mathbb{R}^n\)に対して次の不等式が成り立つ；
+    \[
+    \mathcal{L}^n(A)\leq\alpha(n)\left(\frac{\diam A}{2}\right)^n.
+    \]
+  \end{theorem}
+\end{screen}
+
+\begin{remark}
+  この不等式は形式的には「直径を固定したときに面積最大の図形は球体である」ことを主張している．\(A\)が直径\(\diam A\)の球に含まれている図形の場合はこの不等式は明らかに成立するが，そうでない図形（正三角形など）に対しても成立することが興味深い点である．\textcolor{red}{等号成立条件に関してはよくわかっていない．のちの証明を見るとわかるように，Steiner symmetrizationによる直径の評価の等号条件を吟味しないといけないが，それは何だろうか...．2026/1/18追記：Minkowski対称化とBrunn--Mikowskiの不等式を使うとなんか示せそう．}
+\end{remark}
+
+\begin{proof}
+  \textcolor{pink}{証明書いて！}
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}
+    \(A\subset \mathbb{R}^n\)に対して，\(\mathcal{H}^n(A)=\mathcal{L}^n(A)\)が成立する．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \textcolor{pink}{証明書いて！}
+\end{proof}
+
+\subsection{Density}
+
+\begin{screen}
+  \begin{theorem}[Density of points not in \(E\)]
+    \(E\subset \mathbb{R}^n\)は\(\mathcal{H}^s\)-可測で，\(\mathcal{H}^s(E)<\infty\)とすると，
+    \[
+    \limsup_{r\downarrow0}\frac{\mathcal{H}^s(B(x,r)\cap E)}{\alpha(s)r^s}=0\quad \mathcal{H}^s\text{-a.e.}\ x\in E.
+    \]
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \textcolor{pink}{証明書いて！}
+\end{proof}
+
+\begin{screen}
+  \begin{theorem}
+    \(E\subset \mathbb{R}^n\)は\(\mathcal{H}^s\)-可測で，\(\mathcal{H}^s(E)<\infty\)とすると，
+    \[
+    \frac{1}{2^s}\leq \limsup_{r\downarrow0}\frac{\mathcal{H}^s(B(x,r)\cap E)}{\alpha(s)r^s}\leq1 \quad \mathcal{H}^s\text{-a.e.}\ x\in E.
+    \]
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \textcolor{pink}{証明書いて！}
+\end{proof}
+
+\appendix
+
+
+\section{一般的な測度論}
+
+\begin{remark}
+  \begin{itemize}
+    \item ここでは，測度といったら外測度のことを指す；すなわち，$\mu :X\to [0,\infty]$が$X$上の測度であるとは，次が成り立つことをいう；
+    \begin{enumerate}[(i)]
+      \item \(\mu(\emptyset)=0\),
+      \item \(A\subseteq\bigcup_{n=1}^\infty A_n\)のとき，
+      \(
+      \mu(A)\leq \sum_{n=1}^\infty \mu(A_n).
+      \)
+    \end{enumerate}
+    \item \( \mathbb{R}^n\)上の測度\(\mu\)がBorel regularであるとは，次が成り立つことをいう；
+    \begin{enumerate}[(i)]
+      \item \(\mu\)はBorelである（Borel集合は可測である）．
+      \item 任意の\(A\subseteq \mathbb{R}^n\)に対してあるBorel集合\(B\subset \mathbb{R}^n  \)が存在して， \(A\subseteq B\)かつ\(\mu(A)=\mu(B)\)が成立する．
+     \end{enumerate}
+    \end{itemize}
+\end{remark}
+
+\begin{lemma}\cite[Theorem 1.9]{EvansGariepy}\label{lem:Cc}(Caratheodory's criterion)
+
+    \(\mu\)を\( \mathbb{R}^n\)上の測度とする．任意の\(A,B\subseteq \mathbb{R}^n\)で\(\dist(A,B)>0\)なるものに対して
+    \[\mu(A\cup B)=\mu(A)+\mu(B)\]
+    が成立することと\(\mu\)がBorelであることは同値である．
+\end{lemma}
+
+\begin{proof}
+  \begin{itemize}[\cdot]
+    \item (\(\Longrightarrow\)) 示すべきは，任意の閉集合\(C\subset \mathbb{R}^n\)に対して
+    \begin{equation*}
+      \mu(A)\geq \mu(A\cap C)+\mu(A-C) \quad(\forall A\subset \mathbb{R}^n)
+    \end{equation*}
+    が成り立つこと
+    である．\(\mu(A)=\infty\)のときにこれは明らかに成立するから，以下\(\mu(A)<\infty\)とする．\(n=1,2,\ldots\)に対して
+    \[
+    C_n\coloneq \left\{x\in \mathbb{R}^n\mid \dist(x,C)\leq \frac{1}{n} \right\}
+    \]
+    とおく．明らかに\(C\subset C_n\)である．このとき\(\dist(A\cap C, A-C_n)\geq \frac{1}{n}>0\)であるから\footnote{\(\dist(A\cap C, A-C_n)\le \frac{1}{n}\)だとすると，\(x\in A\cap C,\ y\in A-C_n\)であって\(|x-y|<\frac{1}{n}\)なるものが存在するが，このとき\(y\in C_n\)となり矛盾．}，仮定より
+    \[
+    \mu(A\cap C)+\mu(A-C_n)=\mu((A\cap C)\cup (A-C_n))\leq \mu(A)
+    \]
+    が成立する．ここで\(\mu(A-C_n)\to \mu(A-C)\ (n\to\infty)\)を示せば証明が完了するのでこれを示す．
+    \[
+    D_n\coloneq \left\{x\in A\mid \frac{1}{n+1}<\dist(x,C)\leq \frac{1}{n}\right\}
+    \]
+    とおくと，\(C\)は閉集合であるから
+    \[
+    A-C_n\subset A-C=(A-C_n)\cup \bigcup_{k\geq n}D_k
+    \]
+    が成立する
+    \footnote{等号について，“\(\supset \)”は明らかである．\(x\in A-C\)とすると，\(C\)は閉集合であるから\(\dist(x,C)>0\)であり，その値に応じて\(x\in A-C_n\)または\(x\in D_k\)が成立するから“\(\subset \)”が従う．}．
+    ゆえに測度の単調性と劣加法性から
+    \[
+    \mu(A-C_n)\leq \mu(A-C)\leq \mu(A-C_n)+\sum_{k=n}^\infty\mu(D_k)
+    \]
+    が成立するから
+    \[
+    |\mu(A-C)-\mu(A-C_n)|\leq \sum_{k=n}^\infty\mu(D_k)
+    \]
+    となる．ここで，\(D_n\)の定義から，\(|i-j|\geq2\)ならば\(\dist(D_i,D_j)>0\)であるから，仮定の式をを繰り返し用いることで，
+    \begin{align*}
+      \sum_{k=1}^m \mu(D_{2k})&=\mu\left(\bigcup_{k=1}^m D_{2k}\right)\leq \mu(A),\\
+      \sum_{k=1}^m \mu(D_{2k-1})&=\mu\left(\bigcup_{k=1}^m D_{2k-1}\right)\leq \mu(A)
+    \end{align*}
+    を得る．
+    \[\sum_{k=1}^\infty\mu(D_k)=\lim_{m\to\infty}\sum_{k=1}^{2m}\mu(D_k)\leq 2\mu(A)<\infty\]
+    であるから\(\sum_{k=n}^\infty\mu(D_k)\to 0\ (n\to\infty)\)．したがって\(\mu(A-C_n)\to \mu(A-C)\ (n\to\infty)\)が示されたので結論が従う．
+    \item (\(\Longleftarrow\)) \(A,B\subset \mathbb{R}^n,\ \delta=\dist(A,B)>0\)なるものを任意にとる．このとき\(A\cap B=\emptyset\)であることに注意せよ．
+    \[C\coloneq\left\{x\in \mathbb{R}^n\mid \dist(x,A)<\frac{\delta}{2} \right\}\]
+    とおけば\(C\)は開集合であるから特にBorel集合である．\((A\cup B)\cap C=A,\ (A\cup B)-C=B\)であるから，\(A\cup B\)に対して可測性の式を用いれば所望の等式を得る．\qedhere
+  \end{itemize}
+\end{proof}
+
+
+
+\section{被覆定理}
+
+\begin{screen}
+  \begin{theorem}[Vitaliの被覆定理]
+    
+  \end{theorem}
+\end{screen}
+
+
+
+
+
+
+    
+  
+
+
+
+
+\end{document}

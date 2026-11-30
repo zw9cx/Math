@@ -1,0 +1,127 @@
+\documentclass{ltjsarticle}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{ascmac}
+\usepackage{latexsym}
+\usepackage{fancybox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usetikzlibrary{intersections,calc,arrows.meta}
+
+
+\theoremstyle{definition}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{補題}[section]
+\newtheorem{cor}{系}[section]
+\newtheorem{proposition}{命題}[section]
+\newtheorem{definition}{定義}[section]
+\newtheorem{example}{例}[section]
+\newtheorem{excercize}{演習}[section]
+\newtheorem{problem}{問題}[section]
+\newtheorem{remark}{注意}[section]
+
+\newcommand{\inn}{~\text{in}\ }
+\newcommand{\on}{~\text{on}\ }
+\newcommand{\loc}{\text{loc}}
+\newcommand{\Om}{\Omega}
+\newcommand{\pOm}{\partial\Omega}
+\newcommand{\Ombar}{\overline{\Omega}}
+\newcommand{\ssubset}{\subset\subset}
+\let\div\relax
+\DeclareMathOperator{\div}{\mathrm{div}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+\usepackage[shortlabels]{enumitem}
+
+\DeclareMathOperator{\Ker}{\mathrm{Ker}}
+\DeclareMathOperator{\Image}{\mathrm{Im}}
+\DeclareMathOperator{\id}{\mathrm{id}}
+\DeclareMathOperator{\dist}{\mathrm{dist}}
+\DeclareMathOperator{\diam}{\mathrm{diam}}
+\DeclareMathOperator{\tr}{\mathrm{tr}}
+\DeclareMathOperator{\diag}{\mathrm{diag}}
+
+\allowdisplaybreaks
+
+
+
+\begin{document}
+
+
+
+\title{自由境界の正則性理論}
+\author{}
+\date{\today}
+\maketitle
+\begin{abstract}
+  
+\end{abstract}
+
+\tableofcontents
+
+\begin{thebibliography}{99}
+  \bibitem[DS]{De Silva}
+  D. De Silva,  
+  \newblock {\em Free boundary regularity for a problem with right hand side}, arXiv:0912.2057v1, 2009
+\end{thebibliography}
+
+\clearpage
+
+\section{右辺付き}
+
+本章では，\cite{De Silva}の内容についてまとめる．\(\Om\subset \mathbb{R}^n\)を有界領域とする．次の一相自由境界問題
+
+\begin{equation}\label{eq:DS-Omega}
+  \begin{dcases*}
+    \sum_{i,j}a_{ij}(x)u_{ij}=f & \(\inn \Om^+(u)\coloneq\{x\in\Om\mid u(x)>0\}\),\\
+    |\nabla u|=g & \(\on F(u)\coloneq\partial \Om^+(u)\cap \Om\)
+  \end{dcases*}
+\end{equation}
+
+を考えよう．ここに，\(a_{ij}\in C^{0,\beta}(\Om),\ f\in C^0(\Om)\cap L^\infty(\Om),\ g\in C^{0,\beta}(\Om),\ g\geq 0\)である．
+
+\(\Om^+(u)\)を正相（positive phase），\(F(u)\)を自由境界（free boundary）という．主定理は以下の通りである（定義などはのちに述べる）；
+
+\begin{screen}
+  \begin{theorem}[Flatness implies \(C^{1,\alpha}\)]
+    \(u\)を\(\Om=B_1\)における方程式\eqref{eq:DS-Omega}の粘性解とし，\(0\in F(u),\ g(0)=1,\ a_{ij}(0)=\delta_{ij}\)とする．もし，ある universal constant \(\overline{\varepsilon}>0\)が存在して，\(u\)のグラフが\(B_1\)において\(\overline{\varepsilon}\)- flat，すなわち
+    \[(x_n-\overline{\varepsilon})^+\leq u(x)\leq (x_n+\overline{\varepsilon})^+\quad x\in B_1
+    \]
+    かつ
+    \[[a_{ij}]_{0,\beta;B_1}\leq \overline{\varepsilon},\ \|f\|_{\infty}\leq\overline{\varepsilon},\ [g]_{0,\beta;B_1}\leq\overline{\varepsilon}
+    \]
+    であるならば，\(F(u)\)は\(B_{1/2}\)において\(C^{1,\alpha}\)である．
+  \end{theorem}
+\end{screen}
+
+\begin{screen}
+    \begin{theorem}[Lipschitz implies \(C^{1,\alpha}\)]
+      \(u\)を\eqref{eq:DS-Omega}の粘性解とし，\(0\in F(u),\ g(0)>0\)とする．もし\(F(u)\)が\(0\)のある近傍で Lipschitz 関数のグラフとなるならば，\(F(u)\)は\(0\)の（より小さい）近傍で\(C^{1,\alpha}\)である．
+    \end{theorem}
+  \end{screen}
+
+
+
+\subsection{粘性解の定義や例}
+
+\subsection{Harnack 型不等式}
+
+\subsection{平坦性の改善}
+
+\subsection{定理1.1,1.2の証明}
+
+
+
+
+\end{document}
