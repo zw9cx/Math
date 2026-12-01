@@ -604,7 +604,7 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
       A\subset\bigcup_i Q_i,\quad \diam Q_i<\delta,\quad
       \sum_{i=1}^\infty\mathcal L^n(Q_i)\leq\mathcal L^n(A)+\varepsilon
     \]
-    なるものをとる．各\(Q_i\)に対して，\cite[Theorem 1.26]{EvansGariepy}よりcountable disjoint closed balls \((B_k^i)_k\)であって，
+    なるものをとる．各\(Q_i\)に対して，定理\ref{thm:gmt-ball-packing}（\cite[Theorem 1.26]{EvansGariepy}）よりcountable disjoint closed balls \((B_k^i)_k\)であって，
     \[
       B_k^i\subset Q_i^\circ,\quad\diam B_k^i\leq\delta,\quad
       \mathcal L^n\left(Q_i-\bigcup_{k=1}^\infty B_k^i\right)
@@ -659,6 +659,477 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
 
 \begin{proof}
   \textcolor{pink}{証明書いて！}
+\end{proof}
+
+
+\section{Lipschitz functionsと微分可能性}
+
+\subsection{Lipschitz functions, Rademacher's theorem}
+
+この節では，Lipschitz連続な関数はほとんどいたるところ微分可能であることを示す．
+
+\begin{screen}
+  \begin{definition}
+    \(A\subset\mathbb R^n,\ f:A\to\mathbb R^m\)とする．
+    \begin{enumerate}[(i)]
+      \item \(f\)がLipschitz連続であるとは，ある\(C>0\)が存在して，
+      \[
+        |f(x)-f(y)|\leq C|x-y|\quad(x,y\in A)
+      \]
+      が成り立つことをいう．
+      \item (i)を満たす\(C\)の下限を\(\mathrm{Lip}(f)\)と書く．すなわち，
+      \[
+        \mathrm{Lip}(f)\coloneq\sup\left\{\frac{|f(x)-f(y)|}{|x-y|}
+        \mid x,y\in A,\ x\neq y\right\}.
+      \]
+      \item \(f\)がlocally Lipschitz連続であるとは，任意のcompact set \(K\subset A\)に対してある\(C_K>0\)が存在して，
+      \[
+        |f(x)-f(y)|\leq C_K|x-y|\quad(x,y\in K)
+      \]
+      が成り立つことをいう．
+    \end{enumerate}
+  \end{definition}
+\end{screen}
+
+\begin{screen}
+  \begin{theorem}\label{thm:gmt-lip-extension}
+    \(A\subset\mathbb R^n,\ f:A\to\mathbb R^m\)をLipschitz連続な写像とする．このとき，Lipschitz連続な写像\(\overline f:\mathbb R^n\to\mathbb R^m\)であって，
+    \begin{enumerate}[(i)]
+      \item \(\overline f|_A=f\),
+      \item \(\mathrm{Lip}(\overline f)\leq\sqrt m\,\mathrm{Lip}(f)\)
+    \end{enumerate}
+    を満たすものが存在する．
+  \end{theorem}
+\end{screen}
+
+Lipschitz continuityを保ちながら定義域を\(\mathbb R^n\)全体に拡張できる，という定理である．
+
+\begin{proof}
+  \begin{enumerate}[1.]
+    \item \(m=1\)の場合を示す．このとき，\(x\in\mathbb R^n\)に対して
+    \[
+      \overline f(x)\coloneq\inf_{a\in A}\{f(a)+\mathrm{Lip}(f)|x-a|\}
+    \]
+    とおけば，これが所望の\(\overline f\)となる．
+    {\color{blue}\(A=\emptyset\)の場合は零写像をとればよいので，以下\(A\neq\emptyset\)とする．\(a_0\in A\)を固定して\(L=\mathrm{Lip}(f)\)とおくと，
+    \[
+      f(a_0)-L|x-a_0|\leq f(a)+L|x-a|\quad(a\in A)
+    \]
+    が成立する．また\(a=a_0\)とすれば上からも有限な値で抑えられるので，\(\overline f(x)\in\mathbb R\)である．}
+    \begin{enumerate}[(i)]
+      \item \(b\in A\)ならば\(\overline f(b)=f(b)\)を示す．\(f\)は\(A\)上Lipschitz連続であるから，任意の\(a\in A\)に対して
+      \[
+        |f(b)-f(a)|\leq\mathrm{Lip}(f)|b-a|
+      \]
+      が成立する．ゆえに\(f(b)\leq f(a)+\mathrm{Lip}(f)|b-a|\)であり，\(a\)についてinfをとれば\(f(b)\leq\overline f(b)\)を得る．逆に，
+      \[
+        \overline f(b)\leq f(b)+\mathrm{Lip}(f)|b-b|=f(b)
+      \]
+      であるから，\(f(b)=\overline f(b)\)を得る．
+      \item \(x,y\in\mathbb R^n\)に対して，\(|\overline f(x)-\overline f(y)|\leq\mathrm{Lip}(f)|x-y|\)を示す．
+      \begin{align*}
+        \overline f(x)
+        &=\inf_{a\in A}\{f(a)+\mathrm{Lip}(f)|x-a|\}\\
+        &\leq\inf_{a\in A}\{f(a)+\mathrm{Lip}(f)(|y-a|+|x-y|)\}\\
+        &=\mathrm{Lip}(f)|x-y|
+          +\inf_{a\in A}\{f(a)+\mathrm{Lip}(f)|y-a|\}\\
+        &=\mathrm{Lip}(f)|x-y|+\overline f(y).
+      \end{align*}
+      ここで，\(|x-y|\)は\(a\)に依存しないことを用いた．\(x,y\)を入れ替えて，\(\overline f(y)\leq\mathrm{Lip}(f)|x-y|+\overline f(x)\)も成立するから，
+      \[
+        |\overline f(x)-\overline f(y)|\leq\mathrm{Lip}(f)|x-y|
+      \]
+      を得る．
+    \end{enumerate}
+    \item 一般に\(f:A\to\mathbb R^m\)の場合は，\(f=(f^1,\ldots,f^m)\)とおき，各\(f^i\)に対して1.で得た拡張\(\overline{f^i}\)を用いて
+    \[
+      \overline f\coloneq(\overline{f^1},\ldots,\overline{f^m})
+    \]
+    とおけばよい．\(\overline f|_A=f\)は明らかである．(ii)に関しては，\(\mathrm{Lip}(f^i)\leq\mathrm{Lip}(f)\)であるから，
+    \begin{align*}
+      |\overline f(x)-\overline f(y)|^2
+      &=\sum_{i=1}^m|\overline{f^i}(x)-\overline{f^i}(y)|^2\\
+      &\leq\sum_{i=1}^m\mathrm{Lip}(f)^2|x-y|^2\\
+      &=m\mathrm{Lip}(f)^2|x-y|^2
+    \end{align*}
+    より従う．
+  \end{enumerate}
+\end{proof}
+
+\begin{remark}
+  Federer, \emph{Geometric Measure Theory} (Sec.\ 2.10.43)によると，\(\mathrm{Lip}(\overline f)=\mathrm{Lip}(f)\)となるように拡張できるらしい．
+  {\color{blue}これはEuclid空間におけるKirszbraunの拡張定理である．}
+\end{remark}
+
+\begin{screen}
+  \begin{definition}
+    \(f:\mathbb R^n\to\mathbb R^m\)が\(x\in\mathbb R^n\)でdifferentiableであるとは，linear map \(L:\mathbb R^n\to\mathbb R^m\)であって，
+    \begin{equation}\label{eq:gmt-diff}
+      \lim_{y\to x}\frac{|f(y)-f(x)-L(y-x)|}{|x-y|}=0
+    \end{equation}
+    を満たすものが存在することをいう．同値な表現として，
+    \[
+      f(y)=f(x)+L(y-x)+o(|y-x|)\quad\text{as }y\to x
+    \]
+    がある．ここで\(o\)はLandauの記号である．
+  \end{definition}
+\end{screen}
+
+上の定義において，\(L\)は存在すれば一意であるから，この\(L\)を\(Df(x)\)と書く．
+実際，\(L,L'\)が\eqref{eq:gmt-diff}を満たすとすると，
+\begin{align*}
+  \frac{|L(y-x)-L'(y-x)|}{|x-y|}
+  &\leq\frac{|f(y)-f(x)-L(y-x)|}{|x-y|}\\
+  &\quad+\frac{|f(y)-f(x)-L'(y-x)|}{|x-y|}
+  \longrightarrow0\quad(y\to x).
+\end{align*}
+\(z\in\mathbb R^n-\{0\}\)を固定し，\(y=x+\varepsilon z\ (\varepsilon>0)\)とする．\(L,L'\)はlinearであるから，
+\[
+  \frac{|L(y-x)-L'(y-x)|}{|x-y|}
+  =\frac{\varepsilon|(L-L')(z)|}{\varepsilon|z|}
+  =\frac{|(L-L')(z)|}{|z|}\longrightarrow0
+  \quad(\varepsilon\downarrow0).
+\]
+ゆえに\((L-L')(z)=0\)であり，\(z\)は任意だったから\(L=L'\)である．
+
+\begin{screen}
+  \begin{theorem}[Rademacher's theorem]\label{thm:gmt-rademacher}
+    \(f:\mathbb R^n\to\mathbb R^m\)がlocally Lipschitz連続ならば，\(f\)は\(\mathcal L^n\)-a.e.\ でdifferentiableである．
+  \end{theorem}
+\end{screen}
+
+\begin{proof}
+  \begin{enumerate}[1.]
+    \item 次を仮定してよい；\(m=1,\ f\)はLipschitz連続．
+
+    \(m=1\)の場合に主張が示されたとする．一般の\(m\)に対して\(f=(f^1,\ldots,f^m)\)とおく．すべての\(i\)について\(Df^i(x)\)が存在するような\(x\in\mathbb R^n\)に対して，
+    \[
+      L(h)\coloneq(Df^1(x)h,\ldots,Df^m(x)h)
+    \]
+    とおけば，このような\(x\)は\(\mathcal L^n\)-a.e.\ にとれ，
+    \begin{align*}
+      \frac{|f(y)-f(x)-L(y-x)|^2}{|x-y|^2}
+      &=\sum_{i=1}^m
+        \frac{|f^i(y)-f^i(x)-Df^i(x)(y-x)|^2}{|x-y|^2}\\
+      &\longrightarrow0\quad(y\to x)
+    \end{align*}
+    となる．よって\(f\)は\(\mathcal L^n\)-a.e.\ でdifferentiableである．
+
+    また，\(f\)がLipschitz連続の場合に示されたとする．一般のlocally Lipschitz連続な\(f\)に対して，\(f|_{\overline B(0,N)}\)はLipschitz連続であるから，定理\ref{thm:gmt-lip-extension}より，Lipschitz連続な\(\overline f_N:\mathbb R^n\to\mathbb R^m\)であって\(\overline f_N|_{\overline B(0,N)}=f|_{\overline B(0,N)}\)なるものがとれる．
+    \(\overline f_N\)は\(\mathcal L^n\)-a.e.\ でdifferentiableだから，\(f\)は\(\mathcal L^n\)-a.e.\ \(x\in B(0,N)\)でdifferentiableである．
+    ゆえに\(E\coloneq\{x\in\mathbb R^n\mid f\text{ is not differentiable at }x\}\)とおけば，
+    \[
+      \mathcal L^n(E)\leq\sum_{N=1}^\infty\mathcal L^n(E\cap B(0,N))=0.
+    \]
+    よって，以下\(m=1\)かつ\(f\)はLipschitz連続としてよい．
+
+    \item \(v\in\mathbb R^n,\ |v|=1\)に対して，極限が存在するとき，
+    \[
+      D_v f(x)\coloneq\lim_{t\to0}\frac{f(x+tv)-f(x)}{t}
+    \]
+    とおく（\(v\)方向の方向微分）．
+
+    \underline{Claim1} 各\(v\in\partial B(0,1)\)に対して，\(D_v f(x)\)は\(\mathcal L^n\)-a.e.\ \(x\in\mathbb R^n\)で定義できる．
+    {\color{blue}ここでは方向\(v\)を固定している．例外集合は\(v\)に依存し得るので，この段階でa.e.\ の点におけるすべての方向微分の存在を結論づけてはいけない．}
+
+    例外集合の測度が\(0\)であることを示す．
+    \begin{align*}
+      \overline D_v f(x)&\coloneq\limsup_{t\to0}\frac{f(x+tv)-f(x)}{t},\\
+      \underline D_v f(x)&\coloneq\liminf_{t\to0}\frac{f(x+tv)-f(x)}{t}
+    \end{align*}
+    とおく．これらは有限な値をとり，
+    \begin{align*}
+      \overline D_v f(x)
+      &=\lim_{k\to\infty}\sup_{\substack{0<|t|<1/k\\t\in\mathbb Q}}
+        \frac{f(x+tv)-f(x)}{t},\\
+      \underline D_v f(x)
+      &=\lim_{k\to\infty}\inf_{\substack{0<|t|<1/k\\t\in\mathbb Q}}
+        \frac{f(x+tv)-f(x)}{t}
+    \end{align*}
+    が成立する．実際，差分商は\(t\neq0\)で連続であるから，\(\mathbb Q\)の稠密性によりsup，infを有理数に制限してよい．また，右辺は可算族のBorel可測関数のsup，inf及び極限であるからBorel可測である．よって，
+    \[
+      A_v\coloneq\{x\in\mathbb R^n\mid D_v f(x)\text{ does not exist}\}
+      =\{x\mid \underline D_v f(x)<\overline D_v f(x)\}
+    \]
+    はBorel集合である．
+
+    \(x,v\in\mathbb R^n,\ |v|=1\)を固定し，\(\phi:\mathbb R\to\mathbb R\)を
+    \[
+      \phi(t)\coloneq f(x+tv)\quad(t\in\mathbb R)
+    \]
+    で定める．\(f\)はLipschitz連続だから\(\phi\)もLipschitz連続であり，ゆえに絶対連続である．よって\(\phi\)は\(\mathcal L^1\)-a.e.\ でdifferentiableである．
+    {\color{blue}ここで用いているのは1変数の絶対連続関数の微分可能性定理である．Lipschitz連続性から絶対連続性が従うことは，互いに素な区間の有限族に対して\(\sum_i|\phi(b_i)-\phi(a_i)|\leq\mathrm{Lip}(f)\sum_i|b_i-a_i|\)となることからわかる．}
+    \(L\)を\(v\)方向の任意の直線とすれば，直線の等距離なパラメータ表示と\(\mathcal H^1=\mathcal L^1\) on \(\mathbb R\)より，
+    \[
+      \mathcal H^1(A_v\cap L)=0
+    \]
+    である．
+    \begin{center}
+    \begin{tikzpicture}[scale=.85]
+      \draw[fill=gray!10] (-1.6,0) .. controls (-2,1.2) and (-.9,1.8) .. (.1,1.4)
+      .. controls (1.5,1.6) and (2,0) .. (1.1,-.6)
+      .. controls (0,-1.1) and (-1.4,-.8) .. (-1.6,0);
+      \node at (-1.3,1.6) {$A_v$};
+      \draw[->] (-1.5,-1.25)--(1.5,2) node[above] {$L$};
+      \draw[very thick,gray] (-.7,-.38)--(.85,1.3);
+      \node[right] at (.2,.5) {$A_v\cap L$};
+      \draw[->] (2.5,.4)--(3.7,.4);
+      \node at (3.1,.8) {\small 等距離写像};
+      \draw[->] (4,-.2)--(7,-.2) node[right] {$t$};
+      \draw[very thick,gray] (4.6,-.2)--(6.2,-.2);
+    \end{tikzpicture}
+    \end{center}
+    {\color{blue}図の太線は切断が取り得る位置を模式的に示したものであり，切断が線分を含むという意味ではない．}
+    Fubiniの定理により，\(P_v=v^\perp,\ L_b^v=\{b+tv\mid t\in\mathbb R\}\)とおけば，
+    \[
+      \mathcal L^n(A_v)=\int_{P_v}\mathcal H^1(A_v\cap L_b^v)\,d\mathcal L^{n-1}(b)=0.
+    \]
+    {\color{blue}ここで\(P_v\)上の\(\mathcal L^{n-1}\)は等距離写像で\(\mathbb R^{n-1}\)と同一視して定めた測度である．積分領域を\(\mathbb R^n\)全体にしてはいけない．}
+    以上よりClaim1が示された．
+
+    \item \(D_{e_i}f\)を単に\(f_{x_i}\)と書くことにする．Claim1より，
+    \[
+      \operatorname{grad} f(x)\coloneq(f_{x_1}(x),\ldots,f_{x_n}(x))
+    \]
+    が\(\mathcal L^n\)-a.e.\ \(x\in\mathbb R^n\)で存在する．
+
+    \underline{Claim2} 各\(v\in\partial B(0,1)\)に対して，
+    \[
+      D_v f(x)=v\cdot\operatorname{grad} f(x)
+      \quad\text{for }\mathcal L^n\text{-a.e. }x.
+    \]
+    \(v=(v_1,\ldots,v_n),\ \zeta\in C_c^\infty(\mathbb R^n)\)とする．変数変換により
+    \[
+      \int_{\mathbb R^n}\frac{f(x+tv)-f(x)}t\zeta(x)\,dx
+      =-\int_{\mathbb R^n}f(x)\frac{\zeta(x)-\zeta(x-tv)}t\,dx
+    \]
+    が成立する．\(t=1/k\ (k\in\mathbb N)\)とおく．
+    \[
+      \left|\frac{f(x+v/k)-f(x)}{1/k}\right|
+      \leq\mathrm{Lip}(f)|v|=\mathrm{Lip}(f)
+    \]
+    と\(\zeta\in C_c^\infty(\mathbb R^n)\)であることに注意して\(k\to\infty\)とすれば，DCTより
+    \begin{equation}\label{eq:gmt-directional-weak}
+      \int_{\mathbb R^n}D_v f(x)\zeta(x)\,dx
+      =-\int_{\mathbb R^n}f(x)D_v\zeta(x)\,dx
+    \end{equation}
+    を得る．
+    {\color{blue}右辺の差分商も\(\|D\zeta\|_\infty\)で一様に抑えられ，そのsupportは\(k\geq1\)に対して固定されたcompact setに含まれる．\(f\)はその集合上有界であるから，右辺にもDCTが適用できる．}
+    続けて変形すると，
+    \begin{align*}
+      \int_{\mathbb R^n}D_v f(x)\zeta(x)\,dx
+      &=-\sum_{i=1}^n v_i\int_{\mathbb R^n} f(x)\zeta_{x_i}(x)\,dx\\
+      &=\sum_{i=1}^n v_i\int_{\mathbb R^n}f_{x_i}(x)\zeta(x)\,dx\\
+      &=\int_{\mathbb R^n}(v\cdot\operatorname{grad} f(x))\zeta(x)\,dx.
+    \end{align*}
+    ここで，第1の等号では滑らかな関数に対して\(D_v\zeta=v\cdot\operatorname{grad}\zeta\)であること，第2の等号では\(v=e_i\)として\eqref{eq:gmt-directional-weak}を用いた．
+    ゆえに，
+    \[
+      \int_{\mathbb R^n}(D_v f-v\cdot\operatorname{grad}f)\zeta\,dx=0
+      \quad(\forall\zeta\in C_c^\infty(\mathbb R^n)).
+    \]
+    また，
+    \[
+      |D_v f(x)|\leq\mathrm{Lip}(f),\qquad
+      |v\cdot\operatorname{grad}f(x)|\leq
+      |\operatorname{grad}f(x)|\leq\sqrt n\,\mathrm{Lip}(f)
+    \]
+    であるから，\(D_v f-v\cdot\operatorname{grad}f\in L^\infty\subset L^1_{\mathrm{loc}}\)である．変分法の基本補題より所望の等式を得る．
+
+    \item \(\partial B(0,1)\)のcountable dense subset \(\{v_k\}_{k=1}^\infty\)を一つとる．
+    各\(k=1,2,\ldots\)に対して，
+    \[
+      A_k\coloneq\{x\in\mathbb R^n\mid D_{v_k}f(x),\
+      \operatorname{grad}f(x)\text{ が存在し，}
+      D_{v_k}f(x)=v_k\cdot\operatorname{grad}f(x)\}
+    \]
+    と定める．このときClaim2より\(\mathcal L^n(\mathbb R^n-A_k)=0\)である．
+    \(A\coloneq\bigcap_{k=1}^\infty A_k\)とおけば，可算劣加法性から
+    \[
+      \mathcal L^n(\mathbb R^n-A)=0.
+    \]
+
+    \item \underline{Claim3} \(f\)は各\(x\in A\)でdifferentiableである．
+
+    \(x\in A\)を任意にとる．\(v\in\partial B(0,1),\ t\in\mathbb R-\{0\}\)に対して
+    \[
+      Q(x,v,t)\coloneq\frac{f(x+tv)-f(x)}t-v\cdot\operatorname{grad}f(x)
+    \]
+    と定める．\(Q\)は\(v\)についてLipschitz連続である．実際，\(v,v'\in\partial B(0,1)\)に対して，
+    \begin{align*}
+      |Q(x,v,t)-Q(x,v',t)|
+      &\leq\left|\frac{f(x+tv)-f(x+tv')}t\right|
+        +|(v-v')\cdot\operatorname{grad}f(x)|\\
+      &\leq\mathrm{Lip}(f)|v-v'|+
+        |\operatorname{grad}f(x)||v-v'|\\
+      &\leq(\sqrt n+1)\mathrm{Lip}(f)|v-v'|
+    \end{align*}
+    が成立する．
+
+    \(\varepsilon>0\)を固定する．
+    {\color{blue}\(\mathrm{Lip}(f)=0\)の場合は\(f\)が定数関数であるから明らかなので，以下\(\mathrm{Lip}(f)>0\)とする．}
+    \(N=N(\varepsilon)\in\mathbb N\)を，次を満たすようにとる；
+    \[
+      \forall v\in\partial B(0,1),\ \exists k\in\{1,\ldots,N\},
+      \quad |v-v_k|\leq\frac{\varepsilon}{2(\sqrt n+1)\mathrm{Lip}(f)}.
+    \]
+    実際，\(\rho\coloneq\varepsilon/(2(\sqrt n+1)\mathrm{Lip}(f))\)とおくと，稠密性から\(\{B(v_k,\rho)\}_{k=1}^\infty\)は\(\partial B(0,1)\)のopen coverである．\(\partial B(0,1)\)のcompact性から有限部分被覆がとれ，その添字の最大値を\(N\)とすればよい．
+    各\(k=1,\ldots,N\)に対して，\(x\in A\)だから\(\lim_{t\to0}Q(x,v_k,t)=0\)である．
+    よってある\(\delta>0\)が存在して，
+    \[
+      |Q(x,v_k,t)|<\frac{\varepsilon}2
+      \quad(0<|t|<\delta,\ k=1,\ldots,N)
+    \]
+    が成立する．ここで有限個の\(v_k\)に抑えたことが効いている（\(\delta\)は\(k\)について一様）．
+    よって任意の\(v\in\partial B(0,1)\)に対し，先の条件を満たす\(k\in\{1,\ldots,N\}\)をとれば，
+    \begin{align*}
+      |Q(x,v,t)|
+      &\leq|Q(x,v_k,t)|+|Q(x,v,t)-Q(x,v_k,t)|\\
+      &<\frac{\varepsilon}2+\frac{\varepsilon}2=\varepsilon
+      \quad(0<|t|<\delta)
+    \end{align*}
+    が成立する．この\(\delta\)は\(v\in\partial B(0,1)\)について一様にとれていることに注意されたい．すなわち，
+    \[
+      \lim_{t\to0}\sup_{|v|=1}|Q(x,v,t)|=0.
+    \]
+
+    \(y\in\mathbb R^n,\ y\neq x\)を任意にとり，\(v\coloneq(y-x)/|y-x|,\ t\coloneq|y-x|\)とすれば，\(y=x+tv\)であり，
+    \begin{align*}
+      f(y)-f(x)-\operatorname{grad}f(x)\cdot(y-x)
+      &=f(x+tv)-f(x)-tv\cdot\operatorname{grad}f(x)\\
+      &=tQ(x,v,t)\\
+      &=o(t)\quad(t\to0)\\
+      &=o(|y-x|)\quad(y\to x).
+    \end{align*}
+    \(v\)は\(y\)に依存しているが，\(\delta\)の一様性から\(v\)が動いても\(Q(x,v,t)\to0\)となる．これは\(f\)が\(x\)でdifferentiableであり，\(Df(x)h=\operatorname{grad}f(x)\cdot h\)であることを示している．
+    4.と合わせて結論を得る．
+  \end{enumerate}
+\end{proof}
+
+\begin{remark}
+  \cite[Chapter 6]{EvansGariepy}では，この定理の別証明及び一般化を扱う．
+\end{remark}
+
+\begin{screen}
+  \begin{theorem}\label{thm:gmt-zero-set}
+    \begin{enumerate}[(i)]
+      \item \(f:\mathbb R^n\to\mathbb R^m\)をlocally Lipschitz連続とし，\(Z\coloneq\{x\in\mathbb R^n\mid f(x)=0\}\)とおく．このとき，
+      \[
+        Df(x)=0\quad\text{for }\mathcal L^n\text{-a.e. }x\in Z.
+      \]
+      \item \(f,g:\mathbb R^n\to\mathbb R^n\)をlocally Lipschitz連続とし，\(Y\coloneq\{x\in\mathbb R^n\mid g(f(x))=x\}\)とおく．このとき，
+      \[
+        Dg(f(x))Df(x)=I\quad\text{for }\mathcal L^n\text{-a.e. }x\in Y.
+      \]
+    \end{enumerate}
+  \end{theorem}
+\end{screen}
+
+\begin{remark}
+  (i)について，例えばhyperplaneが零点集合となっている状況をイメージすると，微分が消えていないように見えるが，そもそもhyperplaneの\(\mathcal L^n\)-測度は\(0\)である．測度的に厚みのある部分では微分が消えている，という主張である．
+\end{remark}
+
+\begin{proof}
+  \begin{enumerate}[(i)]
+    \item \(m=1\)としてよい．一般の場合は\(f=(f^1,\ldots,f^m)\)とおいて先の定理の証明と同様の議論をすればよい．
+    \(f\)は連続だから\(Z\)は可測である．Lebesgueの密度定理（\cite[Theorem 1.35]{EvansGariepy}）とRademacher's theoremから，\(\mathcal L^n\)-a.e.\ \(x\in Z\)に対して\(Df(x)\)が存在し，かつ
+    \begin{equation}\label{eq:gmt-density-one}
+      \lim_{r\downarrow0}\frac{\mathcal L^n(Z\cap B(x,r))}
+      {\mathcal L^n(B(x,r))}=1
+    \end{equation}
+    が成立する．このような\(x\in Z\)を固定し，\(Df(x)=0\)を示す．
+
+    \(a\coloneq\operatorname{grad}f(x)\neq0\)として矛盾を導く．
+    \[
+      S\coloneq\left\{v\in\partial B(0,1)\mid a\cdot v\geq\frac12|a|\right\}
+    \]
+    とおく．\(v\in S,\ t>0\)として\(y=x+tv\)とおくと，\(f(x)=0\)であるから，
+    \begin{align*}
+      f(y)&=a\cdot(y-x)+o(|y-x|)\quad(y\to x),\\
+      f(x+tv)&=t a\cdot v+o(t)\geq\frac{t|a|}{2}+o(t)\quad(t\downarrow0).
+    \end{align*}
+    {\color{blue}ここで微分可能性の定義から，余項\(o(t)/t\to0\)は\(|v|=1\)について一様である．}
+    ゆえに\(t_0>0\)が存在して，
+    \[
+      f(x+tv)>0\quad(0<t<t_0,\ v\in S)
+    \]
+    となる．これは\eqref{eq:gmt-density-one}に矛盾する．実際，
+    \[
+      C\coloneq\{x+tv\mid v\in S,\ 0<t<t_0\}
+    \]
+    とおくと，\(0<r<t_0\)に対して\(C\cap B(x,r)\subset B(x,r)-Z\)である．
+    \begin{center}
+    \begin{tikzpicture}[scale=1.05]
+      \draw (0,0) circle (1.65);
+      \fill[gray!25] (0,0)--(-30:1.65) arc (-30:90:1.65)--cycle;
+      \draw[thick] (0,0)--(-30:1.65) arc (-30:90:1.65)--cycle;
+      \draw[->,thick] (0,0)--(30:2.45) node[right] {$a$};
+      \fill (0,0) circle (1.5pt) node[below left] {$x$};
+      \node at (.65,.35) {$C$};
+      \node[right] at (1.7,-.8) {$x+rS$};
+      \node[left] at (-1.65,0) {$B(x,r)$};
+    \end{tikzpicture}
+    \end{center}
+    \(\sigma\)を単位球面上のsurface measureとすると，極座標変換により，
+    \begin{align*}
+      \mathcal L^n(C\cap B(x,r))
+      &=\int_S\int_0^r t^{n-1}\,dt\,d\sigma(v)\\
+      &=\frac{r^n}{n}\sigma(S)
+      =\frac{\sigma(S)}{n\alpha(n)}\mathcal L^n(B(x,r)).
+    \end{align*}
+    \(c\coloneq\sigma(S)/(n\alpha(n))>0\)である（\(\sigma(S)>0\)）．
+    よって\(Z\)は可測だから，
+    \begin{align*}
+      1&=\frac{\mathcal L^n(Z\cap B(x,r))}{\mathcal L^n(B(x,r))}
+      +\frac{\mathcal L^n(B(x,r)-Z)}{\mathcal L^n(B(x,r))}\\
+      &\geq\frac{\mathcal L^n(Z\cap B(x,r))}{\mathcal L^n(B(x,r))}
+      +\frac{\mathcal L^n(C\cap B(x,r))}{\mathcal L^n(B(x,r))}\\
+      &=\frac{\mathcal L^n(Z\cap B(x,r))}{\mathcal L^n(B(x,r))}+c.
+    \end{align*}
+    \(r\downarrow0\)とすれば，\eqref{eq:gmt-density-one}より\(1\geq1+c>1\)となり矛盾．
+
+    \item \(A\coloneq\{x\in\mathbb R^n\mid Df(x)\text{ exists}\},\
+    B\coloneq\{x\in\mathbb R^n\mid Dg(x)\text{ exists}\}\)とし，
+    \[
+      X\coloneq Y\cap A\cap f^{-1}(B)
+    \]
+    とおくと，\(Y-X\subset(\mathbb R^n-A)\cup g(\mathbb R^n-B)\)である．
+    実際，\(x\in Y-X\)に対して\(x\in A\)ならば\(f(x)\in\mathbb R^n-B\)であり，\(x=g(f(x))\in g(\mathbb R^n-B)\)となるからである．
+    \(\mathcal L^n(\mathbb R^n-A)=0,\ \mathcal L^n(g(\mathbb R^n-B))=0\)であるから，\(\mathcal L^n(Y-X)=0\)である．
+
+    {\color{blue}後者の等式について補足する．Lipschitz連続な写像\(h\)に対するHausdorff測度の評価
+    \[
+      \mathcal H^s(h(E))\leq\mathrm{Lip}(h)^s\mathcal H^s(E)
+      \quad(s>0)
+    \]
+    は，被覆の各元\(C_j\)について\(\diam h(C_j)\leq\mathrm{Lip}(h)\diam C_j\)となることから従う（\(\mathrm{Lip}(h)=0\)の場合は別に明らか）．\(g\)はlocally Lipschitz連続なので，\(E_N=(\mathbb R^n-B)\cap\overline B(0,N)\)に対してこの評価を\(g|_{\overline B(0,N)}\)に適用し，
+    \[
+      \mathcal L^n(g(E_N))=\mathcal H^n(g(E_N))
+      \leq\mathrm{Lip}(g|_{\overline B(0,N)})^n\mathcal H^n(E_N)=0
+    \]
+    を得る．可算劣加法性より\(\mathcal L^n(g(\mathbb R^n-B))=0\)である．}
+
+    \(x\in X\)とする．特に\(f(x)\in B\)だから，\(Dg(f(x))\)と\(Df(x)\)が存在し，ゆえにchain ruleから
+    \[
+      D(g\circ f)(x)=Dg(f(x))Df(x)
+    \]
+    が成立する．
+    {\color{blue}念のためchain ruleを確認する．\(h=y-x\)とし，
+    \(a=f(x+h)-f(x)=Df(x)h+o(|h|)\)とおくと，\(a=O(|h|)\)である．
+    よって
+    \begin{align*}
+      g(f(x+h))
+      &=g(f(x)+a)\\
+      &=g(f(x))+Dg(f(x))a+o(|a|)\\
+      &=g(f(x))+Dg(f(x))Df(x)h+o(|h|).
+    \end{align*}
+    これが所望の等式を与える．}
+    このとき，\((g\circ f)(x)-x=0\) on \(Y\)であり，\(g\circ f-\id\)はlocally Lipschitz連続であることに注意すれば，(i)より
+    \[
+      D(g\circ f-\id)(x)=0\quad\text{for }\mathcal L^n\text{-a.e. }x\in Y.
+    \]
+    \(D\id=I\)より，\(D(g\circ f)=I\) \(\mathcal L^n\)-a.e.\ on \(Y\)である．\(\mathcal L^n(Y-X)=0\)と合わせて結論を得る．
+  \end{enumerate}
 \end{proof}
 
 \appendix
@@ -743,10 +1214,73 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
 \section{被覆定理}
 
 \begin{screen}
-  \begin{theorem}[Vitaliの被覆定理]
-    
+  \begin{theorem}[Vitali covering lemma]\label{thm:gmt-vitali}
+    \(\mathscr F\)を\(\mathbb R^n\)におけるnondegenerate closed balls（半径が正の閉球）の族とし，
+    \[
+      \sup_{B\in\mathscr F}\diam B<\infty
+    \]
+    と仮定する．このとき，countable disjoint ballsの族\(\mathscr G\subset\mathscr F\)であって，
+    \[
+      \bigcup_{B\in\mathscr F}B\subset\bigcup_{B\in\mathscr G}5B
+    \]
+    を満たすものが存在する．ただし，\(5B\)は\(B\)と同じ中心を持ち半径が5倍の閉球を表す．
   \end{theorem}
 \end{screen}
+
+\begin{proof}
+  \begin{enumerate}[1.]
+    \item {\color{blue}\(\mathscr F=\emptyset\)の場合は明らかなので，以下\(\mathscr F\neq\emptyset\)とする．}
+    \(D\coloneq\sup_{B\in\mathscr F}\diam B\)とおく．\(j=1,2,\ldots\)に対して，
+    \[
+      \mathscr F_j\coloneq\left\{B\in\mathscr F\mid
+      \frac D{2^j}<\diam B\leq\frac D{2^{j-1}}\right\}
+    \]
+    とおき，\(\mathscr G_j\subset\mathscr F_j\)を以下の要領で定める；
+    \begin{enumerate}[(i)]
+      \item \(\mathscr G_1\)を，\(\mathscr F_1\)の部分集合でdisjointなもののうち極大なものの一つとする．（Zornの補題による．）
+      \item \(\mathscr G_1,\ldots,\mathscr G_{k-1}\)まで定まったら，
+      \[
+        \left\{B\in\mathscr F_k\mid B\cap B'=\emptyset\
+        \left(\forall B'\in\bigcup_{j=1}^{k-1}\mathscr G_j\right)\right\}
+      \]
+      の部分集合でdisjointなもののうち極大なものを\(\mathscr G_k\)と定める．
+      \item \(\displaystyle\mathscr G\coloneq\bigcup_{k=1}^\infty\mathscr G_k\)と定める．
+    \end{enumerate}
+    \(\mathscr G\subset\mathscr F\)はdisjoint ballsの族である．
+    {\color{blue}Zornの補題の適用に際しては，互いに素な部分族全体を包含関係で順序づける．任意のchainの和集合は再び互いに素な部分族であり，そのchainの上界となる．また，各球の内部に有理点を一つずつ選べば，互いに素であることから異なる球には異なる有理点が対応する．\(\mathbb Q^n\)は可算なので\(\mathscr G\)も可算である．}
+
+    \item \underline{Claim} 任意の\(B\in\mathscr F\)に対して，ある\(B'\in\mathscr G\)が存在して，\(B\cap B'\neq\emptyset\)かつ\(B\subset5B'\)となる．
+
+    \(B\in\mathscr F\)を任意にとる．nondegenerateであることから\(B\in\mathscr F_j\)なる\(j\)がとれる．このとき，ある\(B'\in\bigcup_{k=1}^j\mathscr G_k\)が存在して\(B\cap B'\neq\emptyset\)となる．実際，そうでなければ\(B\)を\(\mathscr G_j\)に加えることができるので，\(\mathscr G_j\)の極大性に矛盾する．
+    このとき，
+    \[
+      \diam B'>\frac D{2^j},\qquad \diam B\leq\frac D{2^{j-1}}
+    \]
+    だから，\(\diam B\leq2\diam B'\)である．これは\(B\subset5B'\)を意味する．実際，\(B'=\overline B(x,r)\)として\(y\in B\)を任意にとると，適当な\(z\in B\cap B'\)をとれば，
+    \begin{align*}
+      |x-y|&\leq|x-z|+|z-y|\\
+      &\leq r+\diam B\\
+      &\leq r+2\diam B'=5r.
+    \end{align*}
+    \begin{center}
+    \begin{tikzpicture}[scale=.95]
+      \draw (0,0) circle (2.5);
+      \node at (2.1,1.8) {$5B'$};
+      \draw[fill=gray!10] (0,0) circle (.5);
+      \draw[fill=gray!10,fill opacity=.5] (-.5,-.65) circle (.9);
+      \node[right] at (.55,.45) {$B'$};
+      \node[left] at (-1.3,-.8) {$B$};
+      \fill (0,0) circle (1.5pt) node[right] {$x$};
+      \fill (-.3,-.3) circle (1.5pt) node[left] {$z$};
+      \fill (-.7,-1.35) circle (1.5pt) node[right] {$y$};
+      \draw[dashed] (0,0)--(-.3,-.3)--(-.7,-1.35);
+    \end{tikzpicture}
+    \end{center}
+    よってClaimが示されたので結論を得る．
+  \end{enumerate}
+\end{proof}
+
+
 
 
 
@@ -797,5 +1331,90 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
   \end{tikzpicture}
   \end{center}
 \end{remark}
+
+
+\begin{screen}
+  \begin{theorem}\label{thm:gmt-ball-packing}
+    \(U\subset\mathbb R^n\)を開集合とし，\(\delta>0\)とする．このとき，\(U\)に含まれるcountable disjoint closed ballsの族\(\mathscr G\)であって，
+    \[
+      \diam B<\delta\quad(\forall B\in\mathscr G),\qquad
+      \mathcal L^n\left(U-\bigcup_{B\in\mathscr G}B\right)=0
+    \]
+    を満たすものが存在する．
+  \end{theorem}
+\end{screen}
+
+これは\(\mathcal H^n=\mathcal L^n\)の証明で用いた\cite[Theorem 1.26]{EvansGariepy}である．
+
+\begin{proof}
+  \begin{enumerate}[1.]
+    \item \(1-1/5^n<\theta<1\)を固定する．まず\(\mathcal L^n(U)<\infty\)を仮定する．
+
+    \item \underline{Claim} \(U\)に含まれるfinite disjoint closed ballsの族\(\{B_i\}_{i=1}^{M_1}\)であって，\(\diam B_i<\delta\)かつ
+    \begin{equation}\label{eq:gmt-ball-finite}
+      \mathcal L^n\left(U-\bigcup_{i=1}^{M_1} B_i\right)
+      \leq\theta\mathcal L^n(U)
+    \end{equation}
+    を満たすものが存在する．
+
+    {\color{blue}\(U=\emptyset\)の場合には空族でよい．以下\(U\neq\emptyset\)とすると，開集合であるから\(\mathcal L^n(U)>0\)である．}
+    \[
+      \mathscr F_1\coloneq\{B\subset U\mid B:\text{nondegenerate closed ball},\
+      \diam B<\delta\}
+    \]
+    とおくと，\(\mathscr F_1\neq\emptyset\)である．Vitali covering lemmaより，countable disjoint ballsの族\(\mathscr G_1\subset\mathscr F_1\)であって，
+    \[
+      U=\bigcup_{B\in\mathscr F_1}B\subset\bigcup_{B\in\mathscr G_1}5B
+    \]
+    を満たすものが存在する．ゆえに，
+    \begin{align*}
+      \mathcal L^n(U)
+      &\leq\sum_{B\in\mathscr G_1}\mathcal L^n(5B)\\
+      &=5^n\sum_{B\in\mathscr G_1}\mathcal L^n(B)\\
+      &=5^n\mathcal L^n\left(\bigcup_{B\in\mathscr G_1}B\right).
+    \end{align*}
+    最後の等号は\(\mathscr G_1\)がdisjointであることによる．よって，
+    \begin{align*}
+      \mathcal L^n\left(U-\bigcup_{B\in\mathscr G_1}B\right)
+      &=\mathcal L^n(U)-\mathcal L^n\left(\bigcup_{B\in\mathscr G_1}B\right)\\
+      &\leq(1-1/5^n)\mathcal L^n(U).
+    \end{align*}
+    \(1-1/5^n<\theta\)であるから，\(\mathscr G_1\)の元に適当に添字をつけ，測度の下からの連続性に注意して\(M_1\)を十分大きくとれば\eqref{eq:gmt-ball-finite}が成立する．
+
+    \item \(U-\bigcup_{i=1}^{M_1}B_i\)はopenだから，これに対して新たにdisjoint closed balls \(B_{M_1+1},\ldots,B_{M_2}\)をその開集合に含まれるようにとって，
+    \begin{align*}
+      \mathcal L^n\left(U-\bigcup_{i=1}^{M_2}B_i\right)
+      &\leq\theta\mathcal L^n\left(U-\bigcup_{i=1}^{M_1}B_i\right)\\
+      &\leq\theta^2\mathcal L^n(U)
+    \end{align*}
+    とできる．これを繰り返して，各\(k=1,2,\ldots\)に対して\(M_k\in\mathbb N\)と球の族がとれて，
+    \[
+      \mathcal L^n\left(U-\bigcup_{i=1}^{M_k}B_i\right)\leq\theta^k\mathcal L^n(U)
+    \]
+    となる．{\color{blue}途中で残りの開集合が空になった場合は，そこで操作を止めればよい．}
+    ゆえに所望の球の族として
+    \[
+      \mathscr G=\bigcup_{k=0}^\infty\{B_i\mid M_k<i\leq M_{k+1}\}\quad(M_0=0)
+    \]
+    をとればよい．実際，任意の\(k\)に対して残りの集合の測度は\(\theta^k\mathcal L^n(U)\)以下であり，\(\theta<1,\ \mathcal L^n(U)<\infty\)に注意すれば結論が従う．
+
+    \item \(\mathcal L^n(U)=\infty\)の場合を考える．
+    {\color{blue}有限測度の場合の結果を適用するため，各部分集合は開集合となるようにとる必要がある．}
+    \(U_0\coloneq U\cap B(0,1)\)とし，\(m=1,2,\ldots\)に対して
+    \[
+      U_m\coloneq\{x\in U\mid m<|x|<m+1\}
+    \]
+    とおく．これらは互いに素な開集合であり，\(\mathcal L^n(U_m)<\infty\)であるから，\(U_m\)に対して主張を満たす球の族\(\mathscr G_m\)がとれる．
+    {\color{blue}また，\(U-\bigcup_{m=0}^\infty U_m\subset\bigcup_{m=1}^\infty\partial B(0,m)\)はLebesgue零集合である．}
+    \(\mathscr G\coloneq\bigcup_{m=0}^\infty\mathscr G_m\)はcountable disjoint closed ballsの族であり，
+    \begin{align*}
+      \mathcal L^n\left(U-\bigcup_{B\in\mathscr G}B\right)
+      &\leq\mathcal L^n\left(U-\bigcup_{m=0}^\infty U_m\right)
+        +\sum_{m=0}^\infty\mathcal L^n\left(U_m-\bigcup_{B\in\mathscr G_m}B\right)\\
+      &=0
+    \end{align*}
+    となる．
+  \end{enumerate}
+\end{proof}
 
 \end{document}
