@@ -1,0 +1,271 @@
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,mathrsfs,bm,amsthm,ascmac,xcolor}
+\allowdisplaybreaks
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}[section]
+\renewcommand{\proofname}{\textbf{証明}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\dt}{\frac{\partial}{\partial t}}
+\newenvironment{detail}{\par\begingroup\color{blue}}{\par\endgroup}
+\newenvironment{addition}{\par\begingroup\color{red}}{\par\endgroup}
+\begin{document}
+\section*{Topping, Lectures on the Ricci Flow --- Proposition 2.3.11}
+\begin{addition}
+以下，$g=g(t)$，$h=\partial_t g$ とし，$T\in\Gamma(\operatorname{Sym}^2T^*M)$ は $t$ に依らないものとする．また，$G(S)=S-\frac12(\tr S)g$，$\delta S=-\tr_{12}\nabla S$ とする．内積，trace，musical isomorphism はすべて $g(t)$ に関するものである．青字は補足ノート，赤字は転記時の補完・訂正を表す．
+\end{addition}
+\begin{screen}
+\textbf{Proposition 2.3.11.}
+\[
+(\dt\delta G(T))(Z)
+=-T((\delta G(h))^\#,Z)
++\ip{h}{\nabla T(\cdot,\cdot,Z)-\tfrac12\nabla_Z T}.
+\]
+\end{screen}
+\begin{proof}
+まず，以下の3つの恒等式を示す．$Z$ は $t$ に依らない vector field とする．
+
+\noindent\textbf{(1)} $S\in\Gamma(\operatorname{Sym}^2T^*M)$ に対して，
+\begin{equation}\label{eq:one}
+(\delta S)(Z)=\delta(S(\cdot,Z))+\frac12\ip{S}{\Lie_Zg}.
+\end{equation}
+$S=S_{ij}\,dx^i\otimes dx^j$，$Z=Z^k\partial_k$，$\alpha=S(\cdot,Z)$ とおけば，$\alpha_i=S_{ik}Z^k$ である．LHS は
+\[
+(\delta S)(Z)=-g^{ij}(\nabla_iS_{jk})Z^k.
+\]
+一方で，RHS は
+\begin{align*}
+&\delta\alpha+\frac12\ip{S}{\Lie_Zg}\\
+&=-g^{ij}\nabla_i\alpha_j+\frac12g^{kp}g^{lq}S_{kl}(\Lie_Zg)_{pq}\\
+&=-g^{ij}\bigl((\nabla_i S_{jk})Z^k+S_{jk}\nabla_iZ^k\bigr)
+ +\frac12g^{kp}g^{lq}S_{kl}(\Lie_Zg)_{pq}\\
+&=\mathrm{LHS}-g^{ij}S_{jk}\nabla_iZ^k
+ +\frac12g^{kp}g^{lq}S_{kl}(\Lie_Zg)_{pq}.
+\end{align*}
+ここで，
+\begin{align*}
+(\Lie_Zg)_{ij}&=g(\nabla_{\partial_i}Z,\partial_j)+g(\partial_i,\nabla_{\partial_j}Z)\\
+&=g_{mj}\nabla_iZ^m+g_{im}\nabla_jZ^m.
+\end{align*}
+したがって，$S$ の対称性に注意すれば，
+\begin{align*}
+&g^{kp}g^{lq}S_{kl}(\Lie_Zg)_{pq}\\
+&=g^{kp}g^{lq}S_{kl}(g_{mq}\nabla_pZ^m+g_{pm}\nabla_qZ^m)\\
+&=g^{kp}S_{kl}\nabla_pZ^l+g^{lq}S_{kl}\nabla_qZ^k\\
+&=2g^{kp}S_{kl}\nabla_pZ^l=2g^{ij}S_{jk}\nabla_iZ^k.
+\end{align*}
+これより \eqref{eq:one} を得る．
+
+\noindent\textbf{(2)}
+\begin{equation}\label{eq:two}
+\dt(\Lie_Zg)(X,Y)=h(\nabla_XZ,Y)+h(X,\nabla_YZ)+(\nabla_Zh)(X,Y).
+\end{equation}
+実際，$X,Y$ も $t$ に依らないものとして，
+\[
+(\Lie_Zg)(X,Y)=\ip{\nabla_XZ}{Y}+\ip{X}{\nabla_YZ}.
+\]
+Prop. 2.3.1 の
+\[
+\ip{(\partial_t\nabla)_XY}{Z}
+=\frac12\bigl((\nabla_Xh)(Y,Z)+(\nabla_Yh)(X,Z)-(\nabla_Zh)(X,Y)\bigr)
+\]
+を思い出しながら，
+\begin{align*}
+\dt(\Lie_Zg)(X,Y)
+&=h(\nabla_XZ,Y)+h(X,\nabla_YZ)\\
+&\quad+\ip{(\partial_t\nabla)_XZ}{Y}+\ip{(\partial_t\nabla)_YZ}{X}\\
+&=h(\nabla_XZ,Y)+h(X,\nabla_YZ)\\
+&\quad+\frac12\bigl((\nabla_Zh)(X,Y)+(\nabla_Xh)(Z,Y)-(\nabla_Yh)(X,Z)\bigr)\\
+&\quad+\frac12\bigl((\nabla_Zh)(Y,X)+(\nabla_Yh)(Z,X)-(\nabla_Xh)(Y,Z)\bigr)\\
+&=h(\nabla_XZ,Y)+h(X,\nabla_YZ)+(\nabla_Zh)(X,Y).
+\end{align*}
+ただし，$\nabla_Xh$ も symmetric であることを用いた．これは
+\[
+(\nabla_Xh)(Y,Z)=X(h(Y,Z))-h(\nabla_XY,Z)-h(Y,\nabla_XZ)
+\]
+を見れば明らか．
+
+\noindent\textbf{(3)}
+\begin{equation}\label{eq:three}
+\dt G(T)=\frac12\ip{h}{T}g-\frac12(\tr T)h.
+\end{equation}
+$T$ は independent of $t$ であることに注意して，
+\begin{align*}
+\dt G(T)&=\dt\left(T-\frac12(\tr T)g\right)\\
+&=-\frac12\partial_t(\tr T)g-\frac12(\tr T)h\\
+&=\frac12\ip{h}{T}g-\frac12(\tr T)h.
+\end{align*}
+ただし，$\partial_t(\tr T)=-\ip{h}{T}+\tr(\partial_t T)=-\ip{h}{T}$ を用いた．
+
+\medskip
+\eqref{eq:one} において $S=G(T)$ とすれば，$Z$ が independent of $t$ であることに注意して，
+\begin{equation}\label{eq:split}
+(\dt\delta G(T))(Z)=\underbrace{\dt\delta(G(T)(\cdot,Z))}_{I}
++\underbrace{\frac12\dt\ip{G(T)}{\Lie_Zg}}_{II}.
+\end{equation}
+\noindent\textbf{First term.}
+Prop. 2.3.10 より，
+\begin{align*}
+I&=\delta\bigl(\partial_t(G(T)(\cdot,Z))\bigr)
+ +\ip{h}{\nabla(G(T)(\cdot,Z))}\\
+&\quad-\ip{\delta G(h)}{G(T)(\cdot,Z)}\\
+&=\delta\left(\left(\frac12\ip{h}{T}g-\frac12(\tr T)h\right)(\cdot,Z)\right)\\
+&\quad+\ip{h}{(\nabla G(T))(\cdot,\cdot,Z)}+\ip{h}{G(T)(\cdot,\nabla_{\cdot}Z)}\\
+&\quad-\ip{\delta G(h)}{T(\cdot,Z)-\frac12(\tr T)g(\cdot,Z)}.
+\end{align*}
+\begin{detail}
+ここで，1-form $\alpha$ に対して $\delta(f\alpha)=f\delta\alpha-\ip{df}{\alpha}$ である．$\alpha=g(\cdot,Z)$，$f=\ip{h}{T}$ とすれば，
+\begin{align*}
+\delta(\ip{h}{T}g(\cdot,Z))
+&=\ip{h}{T}\delta(g(\cdot,Z))-\ip{d\ip{h}{T}}{g(\cdot,Z)}\\
+&=\ip{h}{T}\delta(g(\cdot,Z))-Z\ip{h}{T}.
+\end{align*}
+ただし，$\ip{df}{g(\cdot,Z)}=g^{ij}(\partial_i f)g_{jk}Z^k=(\partial_i f)Z^i=Zf$ による．同様に，
+\[
+\delta((\tr T)h(\cdot,Z))=(\tr T)\delta(h(\cdot,Z))-\ip{d(\tr T)}{h(\cdot,Z)}.
+\]
+また，$\nabla g=0$ より，
+\begin{align*}
+\nabla G(T)&=\nabla T-\frac12d(\tr T)\otimes g-\frac12(\tr T)\nabla g\\
+&=\nabla T-\frac12d(\tr T)\otimes g.
+\end{align*}
+さらに，
+\begin{align*}
+\ip{\delta G(h)}{g(\cdot,Z)}
+&=g^{ij}(\delta G(h))_i g_{jk}Z^k\\
+&=(\delta G(h))_iZ^i=(\delta G(h))(Z).
+\end{align*}
+\end{detail}
+以上より，
+\begin{align*}
+I&=-\frac12 Z\ip{h}{T}+\frac12\ip{h}{T}\delta(g(\cdot,Z))\\
+&\quad+\underbrace{h((d(\tr T/2))^\#,Z)}_{(a)}-\frac12(\tr T)\delta(h(\cdot,Z))\\
+&\quad+\ip{h}{\nabla T(\cdot,\cdot,Z)}
+-\underbrace{\ip{h}{\frac12d(\tr T)\otimes g(\cdot,Z)}}_{(b)}\\
+&\quad+\ip{h}{G(T)(\cdot,\nabla_{\cdot}Z)}\\
+&\quad-T((\delta G(h))^\#,Z)+\frac12(\tr T)(\delta G(h))(Z).
+\end{align*}
+\begin{detail}
+$(a)$ と $(b)$ を比較する．$f=\tr T/2$ とおけば，
+\begin{align*}
+(a)&=h_{ij}((df)^\#)^iZ^j=h_{ij}g^{ik}(\partial_kf)Z^j,\\
+(b)&=g^{ik}g^{jl}h_{ij}(df)_k(g(\cdot,Z))_l\\
+&=g^{ik}g^{jl}h_{ij}(\partial_kf)g_{lp}Z^p\\
+&=g^{ik}h_{ij}(\partial_kf)Z^j.
+\end{align*}
+したがって，$(a)=(b)$ である．
+
+また，$\delta g=0$ であるから，\eqref{eq:one} において $S=g,h$ とすれば，それぞれ
+\begin{align*}
+\delta(g(\cdot,Z))&=-\frac12\ip{g}{\Lie_Zg}=-\frac12\tr(\Lie_Zg),\\
+\delta(h(\cdot,Z))&=(\delta h)(Z)-\frac12\ip{h}{\Lie_Zg}.
+\end{align*}
+ここで，任意の covariant 2-tensor $A$ に対して
+\[
+\ip{A}{g}=g^{ik}g^{jl}A_{ij}g_{kl}=g^{ij}A_{ij}=\tr A.
+\]
+また，$\nabla g=0$ に注意すれば，任意の $f$ に対して
+\begin{align*}
+(\delta(fg))_k&=-g^{ij}\nabla_i(fg_{jk})\\
+&=-g^{ij}g_{jk}\partial_if-g^{ij}f\nabla_i g_{jk}\\
+&=-\delta^i_k\partial_if=-\partial_kf.
+\end{align*}
+したがって，$\delta(fg)=-df$，特に $f=\ip{h}{T}$ のとき $(\delta(fg))(Z)=-Z\ip{h}{T}$ である．また，
+\[
+\delta G(T)=\delta T+\frac12d(\tr T),\qquad
+(\delta G(h))(Z)=(\delta h)(Z)+\frac12Z(\tr h).
+\]
+\end{detail}
+\begin{addition}
+補足ノートには $(\delta((\tr h)g))(Z)=Z(\tr h)$ とあるが，$\delta=-\tr_{12}\nabla$ の convention の下では負号が必要である．また，metric compatibility より
+\[
+Z\ip{h}{T}=\ip{\nabla_Zh}{T}+\ip{h}{\nabla_ZT}.
+\]
+\end{addition}
+ゆえに，
+\begin{align*}
+I&=-\frac12\ip{\nabla_Zh}{T}-\frac12\ip{h}{\nabla_ZT}
+-\frac14\ip{h}{T}\tr(\Lie_Zg)\\
+&\quad-\frac12(\tr T)\left((\delta h)(Z)-\frac12\ip{h}{\Lie_Zg}\right)\\
+&\quad+\ip{h}{\nabla T(\cdot,\cdot,Z)}+\ip{h}{G(T)(\cdot,\nabla_{\cdot}Z)}\\
+&\quad-T((\delta G(h))^\#,Z)+\frac12(\tr T)(\delta h)(Z)
+ +\frac14(\tr T)Z(\tr h).
+\end{align*}
+ここで，$\nabla g=0$ より，
+\begin{align*}
+Z(\tr h)&=Z^k\partial_k(g^{ij}h_{ij})
+=Z^k\nabla_k(g^{ij}h_{ij})\\
+&=Z^kg^{ij}\nabla_k h_{ij}=g^{ij}(\nabla_Zh)_{ij}=\tr(\nabla_Zh).
+\end{align*}
+\begin{detail}
+成分で書けば，
+\begin{align*}
+\tr(\nabla_Zh)&=g^{ij}(\nabla_Zh)(\partial_i,\partial_j)\\
+&=g^{ij}\bigl(Z(h_{ij})-h(\nabla_Z\partial_i,\partial_j)-h(\partial_i,\nabla_Z\partial_j)\bigr)\\
+&=g^{ij}Z(h_{ij})-g^{ij}h_{lj}\Gamma^l_{ki}Z^k-g^{ij}h_{il}\Gamma^l_{kj}Z^k.
+\end{align*}
+また，
+\begin{align*}
+\ip{\nabla_Zh}{G(T)}&=\ip{\nabla_Zh}{T-\frac12(\tr T)g}\\
+&=\ip{\nabla_Zh}{T}-\frac12(\tr T)\tr(\nabla_Zh).
+\end{align*}
+\end{detail}
+\begin{addition}
+補足ノート末尾の $Z(\tr h)=-\tr(\nabla_Zh)$ は正しくは正符号である（本体の計算では正符号になっている）．
+\end{addition}
+したがって，
+\[
+-\frac12\ip{\nabla_Zh}{T}+\frac14(\tr T)Z(\tr h)
+=-\frac12\ip{\nabla_Zh}{G(T)}.
+\]
+これより，
+\begin{align}
+I&=\left(-T((\delta G(h))^\#,Z)+\ip{h}{\nabla T(\cdot,\cdot,Z)}-\frac12\ip{h}{\nabla_ZT}\right)\notag\\
+&\quad-\frac12\ip{\nabla_Zh}{G(T)}-\frac14\ip{h}{T}\tr(\Lie_Zg)\notag\\
+&\quad+\frac14(\tr T)\ip{h}{\Lie_Zg}+\ip{h}{G(T)(\cdot,\nabla_{\cdot}Z)}.\label{eq:first}
+\end{align}
+
+\noindent\textbf{Second term.}
+\begin{align*}
+II&=\frac12\ip{\partial_tG(T)}{\Lie_Zg}+\frac12\ip{G(T)}{\partial_t\Lie_Zg}\\
+&\quad-\ip{h}{G(T)(\cdot,\nabla_{\cdot}Z)}-\ip{G(T)}{h(\cdot,\nabla_{\cdot}Z)}.
+\end{align*}
+\begin{detail}
+上の等式における内積の時間微分を成分で確かめる．$A,B$ を symmetric covariant 2-tensors とすれば，
+\begin{align*}
+\dt\ip{A}{B}&=\dt(g^{ik}g^{jl}A_{ij}B_{kl})\\
+&=(\partial_tg^{ik})g^{jl}A_{ij}B_{kl}+g^{ik}(\partial_tg^{jl})A_{ij}B_{kl}\\
+&\quad+\ip{\partial_t A}{B}+\ip{A}{\partial_t B}\\
+&=-g^{ip}g^{kq}h_{pq}g^{jl}A_{ij}B_{kl}
+-g^{ik}g^{jp}g^{lq}h_{pq}A_{ij}B_{kl}\\
+&\quad+\ip{\partial_t A}{B}+\ip{A}{\partial_t B}.
+\end{align*}
+$B=\Lie_Zg$，$B_{kl}=g_{ml}\nabla_kZ^m+g_{km}\nabla_lZ^m$ を代入する．逆計量の微分から生じる2項は，
+\begin{align*}
+&-g^{ip}g^{kq}h_{pq}g^{jl}A_{ij}(g_{ml}\nabla_kZ^m+g_{km}\nabla_lZ^m)\\
+&\quad-g^{ik}g^{jp}g^{lq}h_{pq}A_{ij}(g_{ml}\nabla_kZ^m+g_{km}\nabla_lZ^m)\\
+&=-g^{ip}g^{kq}h_{pq}A_{ij}\nabla_kZ^j-g^{ip}g^{jl}h_{pq}A_{ij}\nabla_lZ^q\\
+&\quad-g^{ik}g^{jp}h_{pq}A_{ij}\nabla_kZ^q-g^{jp}g^{lq}h_{pq}A_{ij}\nabla_lZ^i\\
+&=-2g^{ip}g^{kq}h_{pq}A_{ij}\nabla_kZ^j-2g^{ip}g^{jl}h_{pq}A_{ij}\nabla_lZ^q\\
+&=-2\ip{A(\cdot,\nabla_{\cdot}Z)}{h}-2\ip{A}{h(\cdot,\nabla_{\cdot}Z)}.
+\end{align*}
+ただし，$A$ の対称性と dummy indices の付け替えを用いた．$A=G(T)$ とし，両辺を $2$ で割れば上の等式を得る．
+\end{detail}
+\begin{addition}
+以下では $h(\cdot,\nabla_{\cdot}Z)(X,Y)=h(X,\nabla_YZ)$ と解する．$G(T)$ は symmetric なので，\eqref{eq:two} の最初の2項は $G(T)$ との内積を取った後に等しくなる（tensor として $2h(\cdot,\nabla_{\cdot}Z)$ に等しいと主張しているわけではない）．
+\end{addition}
+\eqref{eq:two}, \eqref{eq:three} より，
+\begin{align*}
+II&=\frac12\ip{\frac12\ip{h}{T}g-\frac12(\tr T)h}{\Lie_Zg}\\
+&\quad+\frac12\ip{G(T)}{2h(\cdot,\nabla_{\cdot}Z)+\nabla_Zh}\\
+&\quad-\ip{h}{G(T)(\cdot,\nabla_{\cdot}Z)}-\ip{G(T)}{h(\cdot,\nabla_{\cdot}Z)}\\
+&=\frac14\ip{h}{T}\tr(\Lie_Zg)-\frac14(\tr T)\ip{h}{\Lie_Zg}\\
+&\quad+\frac12\ip{G(T)}{\nabla_Zh}-\ip{h}{G(T)(\cdot,\nabla_{\cdot}Z)}.
+\end{align*}
+これは \eqref{eq:first} の括弧以降の項をすべて打ち消す．First term と Second term を足せば，
+\[
+(\dt\delta G(T))(Z)=-T((\delta G(h))^\#,Z)+\ip{h}{\nabla T(\cdot,\cdot,Z)-\frac12\nabla_ZT}.
+\]
+\end{proof}
+\end{document}
