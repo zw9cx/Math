@@ -322,6 +322,342 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
   \textcolor{pink}{証明書いて！}
 \end{proof}
 
+
+% 2026/12/01 手書きノート pp.1--9 に基づく追記
+\subsubsection*{Isodiametric inequalityの証明の補足}
+
+本節のgoalは，\(\mathbb{R}^n\)上で\(\mathcal{H}^n=\mathcal{L}^n\)を示すことである．これが示されると，\(0<\mathcal{L}^n(A)<\infty\)なる\(A\subset\mathbb{R}^n\)に対して\(0<\mathcal{H}^n(A)<\infty\)であるから，\(\mathcal{H}_{\dim}(A)=n\)であることがわかる．
+
+\(\mathcal{L}^n\)は\(\mathcal{L}^1\)の直積測度をもとに定義されていたが，次のようにも書ける；
+\[
+\mathcal{L}^n(A)=\inf\left\{\sum_{i=1}^\infty\mathcal{L}^n(Q_i)\mid Q_i:\text{cubes},\ A\subset\bigcup_i Q_i\right\}.
+\]
+
+グラフの下側の領域の可測性に関する先の補題の図を与える．
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+  \fill[gray!15] (0,0)--(0,1) .. controls (1,2.3) and (2,1.1) .. (3,1.5)--(3,0)--cycle;
+  \draw[->] (-.3,0)--(3.6,0) node[right] {$x$};
+  \draw[->] (0,-.2)--(0,2.4) node[above] {$y$};
+  \draw[thick] (0,1) .. controls (1,2.3) and (2,1.1) .. (3,1.5) node[right] {$y=f(x)$};
+  \node at (1.5,.55) {$A$};
+\end{tikzpicture}
+\end{center}
+{\color{blue}補足：先の補題の証明中の集合の表示は，正確には\(A=\{y\geq0\}\cap\{g(x,y)\geq0\}\)である．また\(f\)がLebesgue可測ならば，\((x,y)\mapsto f(x)\)もLebesgue可測である（Borel可測な代表元との差は零集合と\(\mathbb R\)の直積上に限られる）．}
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+  \draw[->] (0,0) node[below] {$O$}--(.9,1.3) node[above] {$a$};
+  \draw (2,-.4)--(4,2.5) node[above] {$L_b^a$};
+  \fill (2.7,.615) circle (1.5pt) node[right] {$b$};
+  \draw[->] (2.7,.615)--(3.4,1.63) node[right] {$b+ta$};
+  \begin{scope}[xshift=6cm]
+    \draw (-1.5,0)--(1.5,0) node[right] {$P_a$};
+    \draw[->] (0,0) node[below] {$O$}--(0,1.5) node[above] {$a$};
+    \draw (0,.2)--(.2,.2)--(.2,0);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \filldraw[fill=gray!12] (-3,2.7) .. controls (-3,4) and (1,4.5) .. (1,3.4)
+    .. controls (1,2.7) and (-3,1.4) .. (-3,2.7);
+  \node at (-.9,4.3) {$A$};
+  \filldraw[fill=gray!12] (-3,0) .. controls (-2.8,1) and (.8,1) .. (1,0)
+    .. controls (.8,-1) and (-2.8,-1) .. (-3,0);
+  \node at (-.5,-1) {$S_a(A)$};
+  \draw (-3.5,0)--(2.8,0) node[right] {$P_a$};
+  \draw[->] (2,0) node[below] {$O$}--(2,1.2) node[above] {$a$};
+  \draw (2,.18)--(2.18,.18)--(2.18,0);
+  \draw[dashed] (-2,4.15)--(-2,-1.05);
+  \draw[dashed] (0,4.1)--(0,-1.05);
+  \fill (0,0) circle (1.5pt) node[below right] {$b$};
+\end{tikzpicture}
+\end{center}
+Steiner symmetrizationは，測度を保ち，直径を増大させることなく，ある平面に関して対称な図形を作る操作といえる．
+
+\paragraph{Steiner symmetrizationの性質の証明（完成版）}
+\begin{proof}
+  \begin{enumerate}[(i)]
+    \item \(\diam A=\infty\)のときは明らかなので，\(\diam A<\infty\)とする．\(S_a\)は包含に関して単調増加であるから，
+    \[
+      \diam S_a(A)\leq\diam S_a(\overline A)\leq\diam\overline A=\diam A
+    \]
+    に注意すれば，\(A\)が閉集合の場合に示せば十分である．
+    {\color{blue}また，\(A=\emptyset\)の場合は明らかであるから，以下\(A\neq\emptyset\)とする．\(A\subset\overline B(0,R)\)なる\(R>0\)をとれば，原点中心の球は\(S_a\)で不変なので\(S_a(A)\subset\overline B(0,R)\)である．したがって\(\diam S_a(A)<\infty\)である．}
+
+    \(\varepsilon>0\)を任意にとる．\(x,y\in S_a(A)\)であって
+    \[
+      \diam S_a(A)\leq |x-y|+\varepsilon
+    \]
+    なるものをとる．
+    \begin{center}
+    \begin{tikzpicture}[scale=.85]
+      \filldraw[fill=gray!10] (-3,3) .. controls (-3.3,4.6) and (1.8,4.5) .. (2,3.2)
+      .. controls (2.3,2.2) and (.5,2.1) .. (-.3,2.6)
+      .. controls (-1.4,2.9) and (-2.7,1.9) .. (-3,3);
+      \node at (2.2,4) {$A$};
+      \filldraw[fill=gray!10] (-3,0) .. controls (-2.7,1.3) and (1.7,1.3) .. (2,0)
+      .. controls (1.7,-1.3) and (-2.7,-1.3) .. (-3,0);
+      \draw (-3.5,0)--(3.7,0) node[right] {$P_a$};
+      \draw[->] (3.2,0) node[below] {$O$}--(3.2,1.15) node[above] {$a$};
+      \draw[dashed] (-2.2,-1.2)--(-2.2,4.5);
+      \draw[dashed] (1.2,-1.2)--(1.2,4.5);
+      \fill (-2.2,3.96) circle (1.5pt) node[left] {$b+sa$};
+      \fill (-2.2,2.55) circle (1.5pt) node[left] {$b+ra$};
+      \fill (1.2,3.95) circle (1.5pt) node[right] {$c+va$};
+      \fill (1.2,2.43) circle (1.5pt) node[right] {$c+ua$};
+      \fill (-2.2,0) circle (1.5pt) node[below left] {$b$};
+      \fill (1.2,0) circle (1.5pt) node[above right] {$c$};
+      \draw[thick] (-2.2,.6) node[left] {$x$}--(1.2,-.6) node[right] {$y$};
+      \node at (0,-1.2) {$S_a(A)$};
+    \end{tikzpicture}
+    \end{center}
+    \(b\coloneq x-(x\cdot a)a,\ c\coloneq y-(y\cdot a)a\)とおく．\(b,c\in P_a\)である．
+    \begin{align*}
+      r&\coloneq\inf\{t\mid b+ta\in A\},&
+      s&\coloneq\sup\{t\mid b+ta\in A\},\\
+      u&\coloneq\inf\{t\mid c+ta\in A\},&
+      v&\coloneq\sup\{t\mid c+ta\in A\}.
+    \end{align*}
+    必要ならば\(x,y\)を入れ替えることで，\(v-r\geq s-u\)としてよい．このとき，
+    \begin{align*}
+      v-r&\geq\frac12(v-r)+\frac12(s-u)\\
+      &=\frac12(s-r)+\frac12(v-u)\\
+      &\geq\frac12\mathcal H^1(A\cap L_b^a)+\frac12\mathcal H^1(A\cap L_c^a).
+    \end{align*}
+    {\color{blue}最後の不等式は一般には等号ではない．切断が区間とは限らず，例えば\(A\cap L_b^a\)が互いに離れた二つの線分ならば，その長さは\(s-r\)より小さい．}
+    一方で，\(x=b+(x\cdot a)a,\ y=c+(y\cdot a)a\in S_a(A)\)と\(S_a(A)\)の定義から，
+    \[
+      |x\cdot a|\leq\frac12\mathcal H^1(A\cap L_b^a),\quad
+      |y\cdot a|\leq\frac12\mathcal H^1(A\cap L_c^a)
+    \]
+    であるから，\(v-r\geq |x\cdot a|+|y\cdot a|\geq |x\cdot a-y\cdot a|\)を得る．
+    よって，{\color{blue}\(0<\varepsilon<\diam S_a(A)\)としてよいことに注意すれば（直径が\(0\)の場合は明らか），}
+    \begin{align*}
+      (\diam S_a(A)-\varepsilon)^2
+      &\leq |x-y|^2\\
+      &=|b-c|^2+|x\cdot a-y\cdot a|^2\\
+      &\leq |b-c|^2+(v-r)^2\\
+      &=|(b+ra)-(c+va)|^2\\
+      &\leq(\diam A)^2.
+    \end{align*}
+    ここで，\(b-c\perp a,\ |a|=1\)であり，\(A\)は閉集合であるから\(b+ra,c+va\in A\)であることを用いた．
+    ゆえに\(\diam S_a(A)-\varepsilon\leq\diam A\)である．\(\varepsilon\downarrow0\)として結論を得る．
+
+    \item \(\mathcal L^n\)はrotationで不変であるから，\(a=e_n=(0,\ldots,0,1)\)としてよい．このとき\(P_a=\mathbb R^{n-1}\times\{0\}\)を\(\mathbb R^{n-1}\)と同一視する．
+    \[
+      A_b\coloneq\{t\in\mathbb R\mid (b,t)\in A\}
+    \]
+    とおく．Fubiniの定理より\(b\mapsto\mathcal L^1(A_b)\)は\(\mathcal L^{n-1}\)-可測である．
+    \(\mathcal L^1=\mathcal H^1\) on \(\mathbb R\)と，\(\mathcal H^1\)が等距離写像で不変であることから，
+    \[
+      \mathcal L^1(A_b)=\mathcal H^1(A\cap L_b^a).
+    \]
+    {\color{blue}一般のLebesgue可測集合\(A\)に対し，切断の可測性はa.e.\ の意味で成立する．例外的な\(b\)についても外測度として上式を考えればよい．例外集合は\(\mathcal L^{n-1}\)-零集合であり，Lebesgue測度の完備性から可測性および積分値に影響しない．なお，ここで用いる不変性は一般のaffine変換に対するものではなく，等距離写像に対するものである．}
+    よって，\(f(b)\coloneq\mathcal H^1(A\cap L_b^a)\)で\(f:\mathbb R^{n-1}\to[0,\infty]\)を定めると，\(f\)は\(\mathcal L^{n-1}\)-可測で，
+    \[
+      \int_{\mathbb R^{n-1}}f(b)\,db=\mathcal L^n(A)
+    \]
+    が成立する．
+    \begin{center}
+    \begin{tikzpicture}[scale=.85]
+      \filldraw[fill=gray!12] (-3,3) .. controls (-3.1,4.6) and (1,4.3) .. (1.1,3)
+      .. controls (1.2,1.8) and (-.1,2.6) .. (-1,2.7)
+      .. controls (-2,2.9) and (-3,2) .. (-3,3);
+      \node at (1,4) {$A$};
+      \filldraw[fill=gray!12] (-3,0) .. controls (-2.8,1.2) and (.9,1.2) .. (1.1,0)
+      .. controls (.9,-1.2) and (-2.8,-1.2) .. (-3,0);
+      \node at (.5,-1.1) {$S_a(A)$};
+      \draw (-3.4,0)--(2.8,0) node[right] {$P_a$};
+      \draw[->] (2.3,0) node[below] {$O$}--(2.3,4.5) node[above] {$e_n$};
+      \draw[dashed] (-2.1,-1.1)--(-2.1,4.4);
+      \draw[very thick] (-2.1,2.65)--(-2.1,4.02);
+      \draw[very thick] (2.3,2.65)--(2.3,4.02) node[midway,right] {$A_b$};
+      \draw[<->] (-1.8,2.65)--(-1.8,4.02) node[midway,right] {$f(b)$};
+      \fill (-2.1,0) circle (1.5pt) node[below right] {$b$};
+    \end{tikzpicture}
+    \end{center}
+    よって，
+    \[
+      S_a(A)=\left\{(b,y)\mid -\frac{f(b)}2\leq y\leq\frac{f(b)}2\right\}
+      -\{(b,0)\mid L_b^a\cap A=\emptyset\}
+    \]
+    は\(\mathcal L^n\)-可測である．実際，第1項は先の補題より可測で，第2項は\(n\)次元Lebesgue測度が\(0\)であるから可測である．
+    したがって，
+    \begin{align*}
+      \mathcal L^n(S_a(A))
+      &=\int_{\mathbb R^{n-1}}db\int_{\mathbb R}
+        \chi_{\{(b,y)\mid -f(b)/2\leq y\leq f(b)/2\}}(b,y)\,dy\\
+      &=\int_{\mathbb R^{n-1}}f(b)\,db\\
+      &=\mathcal L^n(A).
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\paragraph{Isodiametric inequalityの補足と証明}
+例えば\(A\)を一辺の長さが\(L\)の正三角形とすると，\(\diam A=L\)であるが，\(A\)は半径\(\diam A/2=L/2\)の球には含まれない．なぜならば，\(A\)を含む球で半径が最小のものは外接円であり，その半径は\(L/\sqrt3>L/2\)だからである．
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+  \draw (0,0) circle (1.25);
+  \draw[fill=gray!10] (-1.25,0) .. controls (-.6,.8) and (.6,.7) .. (1.25,0)
+  .. controls (.5,-.55) and (-.6,-.55) .. (-1.25,0);
+  \draw[<->] (-1.25,0)--(1.25,0) node[midway,above] {$\diam A$};
+  \node at (0,-1.6) {trivial};
+  \begin{scope}[xshift=4cm]
+    \draw (0,0) circle (1.25);
+    \draw[thick] (90:1.443)--(210:1.443)--(330:1.443)--cycle;
+    \node at (0,-1.6) {non-trivial};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+  \begin{enumerate}[1.]
+    \item (Strategy of the proof) \(\diam A=\infty\)のときは明らかであるから，以下\(\diam A<\infty\)とする．\(\{e_1,\ldots,e_n\}\)を\(\mathbb R^n\)の標準基底とし，
+    \[
+      A_1\coloneq S_{e_1}(A),\quad A_2\coloneq S_{e_2}(A_1),\quad
+      \ldots,\quad A_n\coloneq S_{e_n}(A_{n-1})
+    \]
+    とおく．\(A^*\coloneq A_n\)と書くことにする．\(A^*\)は上でいうtrivial caseになっているので，これとSteiner symmetrizationがLebesgue測度を保つことを用いて結論を得る，という流れで証明する．
+    \item \underline{Claim1} \(A^*\)は原点対称である．
+
+    by induction：\(A_1=S_{e_1}(A)\)は\(P_{e_1}\)に関して対称である．\(1\leq k<n\)に対し，\(A_k\)が\(P_{e_1},\ldots,P_{e_k}\)に関して対称であるとする．\(A_{k+1}\)が\(P_{e_1},\ldots,P_{e_{k+1}}\)に関して対称であることを示す．\(A_{k+1}\)が\(P_{e_{k+1}}\)に関して対称であることは明らかである．
+
+    \(1\leq j\leq k\)なる\(j\)を固定し，\(S_j:\mathbb R^n\to\mathbb R^n\)を\(P_{e_j}\)に関する鏡映とする．\(S_j(A_k)=A_k\)であり，\(S_j(e_{k+1})=e_{k+1}\)だから，
+    \[
+      S_j(A_k\cap L_b^{e_{k+1}})=A_k\cap L_{S_jb}^{e_{k+1}}.
+    \]
+    よって
+    \[
+      \mathcal H^1(A_k\cap L_b^{e_{k+1}})
+      =\mathcal H^1(A_k\cap L_{S_jb}^{e_{k+1}}).
+    \]
+    {\color{blue}また，鏡映は全単射なので，一方の切断が空集合であることと他方が空集合であることは同値である．}
+    \[
+      A_{k+1}=S_{e_{k+1}}(A_k)=
+      \bigcup_{\substack{b\in P_{e_{k+1}}\\ A_k\cap L_b^{e_{k+1}}\neq\emptyset}}
+      \left\{b+te_{k+1}\mid |t|\leq\frac12\mathcal H^1(A_k\cap L_b^{e_{k+1}})\right\}
+    \]
+    の定義から，
+    \[
+      \{t\mid b+te_{k+1}\in A_{k+1}\}
+      =\{t\mid S_jb+te_{k+1}\in A_{k+1}\}.
+    \]
+    よって\(b+te_{k+1}\in A_{k+1}\)ならば
+    \[
+      S_j(b+te_{k+1})=S_jb+te_{k+1}\in A_{k+1}
+    \]
+    であり，逆もまた然り．したがって\(S_j(A_{k+1})=A_{k+1}\)である．以上より\(A^*=A_n\)は\(P_{e_1},\ldots,P_{e_n}\)に関して対称であるから，原点対称である．実際，\((a_1,\ldots,a_n)\in A^*\)に対して，各鏡映を順に作用させれば
+    \[
+      (-a_1,a_2,\ldots,a_n)\in A^*,\quad\ldots,\quad
+      (-a_1,-a_2,\ldots,-a_n)\in A^*
+    \]
+    を得る．
+
+    \item \underline{Claim2} \(\displaystyle\mathcal L^n(A^*)\leq\alpha(n)\left(\frac{\diam A^*}{2}\right)^n\).
+
+    \(x\in A^*\)を任意にとる．Claim1より\(-x\in A^*\)であるから，
+    \[
+      \diam A^*\geq|x-(-x)|=2|x|.
+    \]
+    すなわち\(A^*\subset\overline B(0,\diam A^*/2)\)である．よって\(\mathcal L^n\)の単調性から
+    \[
+      \mathcal L^n(A^*)\leq
+      \mathcal L^n\left(\overline B\left(0,\frac{\diam A^*}{2}\right)\right)
+      =\alpha(n)\left(\frac{\diam A^*}{2}\right)^n.
+    \]
+
+    \item \underline{Claim3} \(\displaystyle\mathcal L^n(A)\leq\alpha(n)\left(\frac{\diam A}{2}\right)^n\).
+
+    \(\overline A\)は可測であるから，Steiner symmetrizationの性質より
+    \(\diam(\overline A)^*\leq\diam\overline A,\ \mathcal L^n((\overline A)^*)=\mathcal L^n(\overline A)\)である．ゆえに
+    \begin{align*}
+      \mathcal L^n(A)&\leq\mathcal L^n(\overline A)
+      =\mathcal L^n((\overline A)^*)\\
+      &\leq\alpha(n)\left(\frac{\diam(\overline A)^*}{2}\right)^n\\
+      &\leq\alpha(n)\left(\frac{\diam\overline A}{2}\right)^n
+      =\alpha(n)\left(\frac{\diam A}{2}\right)^n.
+    \end{align*}
+  \end{enumerate}
+\end{proof}
+
+\paragraph{\(\mathcal H^n=\mathcal L^n\)の証明（完成版）}
+\begin{proof}
+  \begin{enumerate}[1.]
+    \item \underline{Claim1} \(\mathcal L^n(A)\leq\mathcal H^n(A)\quad(\forall A\subset\mathbb R^n)\).
+
+    \(\delta>0\)を任意に固定する．\(A\subset\bigcup_j C_j,\ \diam C_j\leq\delta\)なる族\((C_j)_j\)を任意にとる．このときIsodiametric inequalityより，
+    \[
+      \mathcal L^n(A)\leq\sum_{j=1}^\infty\mathcal L^n(C_j)
+      \leq\sum_{j=1}^\infty\alpha(n)\left(\frac{\diam C_j}{2}\right)^n.
+    \]
+    右辺の下限をとれば，\(\mathcal L^n(A)\leq\mathcal H^n_\delta(A)\leq\mathcal H^n(A)\)を得る．
+
+    \item \(A\subset\mathbb R^n,\ \delta>0\)に対して次が成立する；
+    \[
+      \mathcal L^n(A)=\inf\left\{\sum_{i=1}^\infty\mathcal L^n(Q_i)\mid
+      Q_i:\text{cubes},\ A\subset\bigcup_i Q_i,\ \diam Q_i\leq\delta\right\}.
+    \]
+    最初に確認したcubeによる被覆の表示を用いればよい．各\(Q_i\)を十分細かい立方体に分割することで，直径が\(\delta\)以下の立方体による被覆が得られ，測度の和も変わらない．
+    {\color{blue}具体的には，辺長\(L_i\)のcubeを各方向に\(m_i\)等分し，\(\sqrt n L_i/m_i\leq\delta\)となるように\(m_i\)を選べばよい．閉cube同士の重なりは境界上の零集合に限られる．}
+
+    \item \underline{Claim2} \(\exists C_n>0\) s.t. \(\mathcal H^n_\delta(A)\leq C_n\mathcal L^n(A)\quad(\forall A\subset\mathbb R^n)\).
+
+    \(C_n\)が\(\delta\)に依存しないことが大事である．
+    \[
+      C_n\coloneq\alpha(n)\left(\frac{\sqrt n}{2}\right)^n
+    \]
+    とおけばよい．実際，\(Q\)を\(\mathbb R^n\)の任意のcubeとし，その一辺の長さを\(L\)とすると，
+    \(\diam Q=\sqrt n L,\ \mathcal L^n(Q)=L^n\)であるから，
+    \[
+      \alpha(n)\left(\frac{\diam Q}{2}\right)^n=C_n\mathcal L^n(Q).
+    \]
+    よって，
+    \begin{align*}
+      \mathcal H^n_\delta(A)
+      &\leq\inf\left\{\sum_{i=1}^\infty\alpha(n)\left(\frac{\diam Q_i}{2}\right)^n
+      \mid Q_i:\text{cubes},\ A\subset\bigcup_i Q_i,\ \diam Q_i\leq\delta\right\}\\
+      &=C_n\mathcal L^n(A).
+    \end{align*}
+    \(\delta\downarrow0\)とすれば\(\mathcal H^n(A)\leq C_n\mathcal L^n(A)\)を得る．
+
+    \item \underline{Claim3} \(\mathcal H^n(A)\leq\mathcal L^n(A)\quad(\forall A\subset\mathbb R^n)\).
+
+    {\color{blue}\(\mathcal L^n(A)=\infty\)の場合は明らかなので，以下\(\mathcal L^n(A)<\infty\)とする．}
+    \(\delta>0,\ \varepsilon>0\)を任意にとる．cubes \((Q_i)_{i=1}^\infty\)であって，
+    \[
+      A\subset\bigcup_i Q_i,\quad \diam Q_i<\delta,\quad
+      \sum_{i=1}^\infty\mathcal L^n(Q_i)\leq\mathcal L^n(A)+\varepsilon
+    \]
+    なるものをとる．各\(Q_i\)に対して，\cite[Theorem 1.26]{EvansGariepy}よりcountable disjoint closed balls \((B_k^i)_k\)であって，
+    \[
+      B_k^i\subset Q_i^\circ,\quad\diam B_k^i\leq\delta,\quad
+      \mathcal L^n\left(Q_i-\bigcup_{k=1}^\infty B_k^i\right)
+      =\mathcal L^n\left(Q_i^\circ-\bigcup_{k=1}^\infty B_k^i\right)=0
+    \]
+    なるものがとれる．Claim2より，
+    \[
+      \mathcal H^n\left(Q_i-\bigcup_{k=1}^\infty B_k^i\right)
+      \leq C_n\mathcal L^n\left(Q_i-\bigcup_{k=1}^\infty B_k^i\right)=0.
+    \]
+    {\color{blue}\(\mathcal H^n_\delta\leq\mathcal H^n\)であるから，この差集合の\(\mathcal H^n_\delta\)も\(0\)である．したがって単調性と劣加法性により\(\mathcal H^n_\delta(Q_i)=\mathcal H^n_\delta(\bigcup_k B_k^i)\)が成立する．}
+    ゆえに，
+    \begin{align*}
+      \mathcal H^n_\delta(A)
+      &\leq\sum_{i=1}^\infty\mathcal H^n_\delta(Q_i)\\
+      &=\sum_{i=1}^\infty\mathcal H^n_\delta\left(\bigcup_k B_k^i\right)\\
+      &\leq\sum_{i=1}^\infty\sum_{k=1}^\infty\mathcal H^n_\delta(B_k^i)\\
+      &\leq\sum_{i=1}^\infty\sum_{k=1}^\infty\alpha(n)\left(\frac{\diam B_k^i}{2}\right)^n\\
+      &=\sum_{i=1}^\infty\sum_{k=1}^\infty\mathcal L^n(B_k^i)\\
+      &=\sum_{i=1}^\infty\mathcal L^n\left(\bigcup_k B_k^i\right)\\
+      &=\sum_{i=1}^\infty\mathcal L^n(Q_i)\\
+      &\leq\mathcal L^n(A)+\varepsilon.
+    \end{align*}
+    \(\delta,\varepsilon\downarrow0\)として結論を得る．
+  \end{enumerate}
+\end{proof}
+
 \subsection{Density}
 
 \begin{screen}
@@ -447,5 +783,44 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
 
 
 
+
+
+% 2026/12/01 手書きノート p.10 に基づく追記
+\begin{remark}[Vitali covering theoremの定数について]
+  Vitali covering theoremにおける定数\(5\)について考える．\(3+\varepsilon\)（\(\varepsilon>0\)）でも同様の証明が回るが，\(3\)ではダメである．
+
+  \underline{Counterexample.} (by Oded Schramm)
+  \[
+    \mathscr Z\coloneq\left\{B(x,r)\subset\mathbb R\mid
+    |x|<\frac12,\quad |x|<r<\frac{|x|+1}{3}\right\}.
+  \]
+  このとき\(\bigcup_{B\in\mathscr Z}B=(-1,1)\)である．
+  {\color{blue}実際，\(|x|+r<(4|x|+1)/3<1\)であるから，一方の包含が従う．また，\(x\uparrow1/2\)かつ\(r\uparrow1/2\)となるように上の条件を満たす\(x,r\)をとれば，右端点を\(1\)にいくらでも近づけられる．すべての球は\(0\)を含み，左側についても対称性から同様である．}
+  \begin{center}
+  \begin{tikzpicture}[scale=3]
+    \draw[->] (-1.15,0)--(1.15,0);
+    \foreach \x/\lab in {-1/-1,-.5/-1/2,0/0,.5/1/2,1/1}
+      {\draw (\x,.035)--(\x,-.035) node[below] {$\lab$};}
+    \foreach \x/\r in {0/.18,.15/.32,.32/.42,.45/.47,-.38/.45}
+      {\draw[gray] (\x,0) circle (\r);}
+  \end{tikzpicture}
+  \end{center}
+  \(\mathscr Z\)の元はすべて\(0\)を含むから，disjoint ballsを選ぶとしたら1個だけである．
+  \(\{B(x,r)\}\)が
+  \[
+    \bigcup_{B\in\mathscr Z}B=(-1,1)\subset B(x,3r)
+  \]
+  を満たすと仮定して矛盾を導く．\(x\geq0\)とすると，\(3r<x+1\)より\(x-3r>-1\)となるから矛盾．\(x\leq0\)のときも同様である．
+  \begin{center}
+  \begin{tikzpicture}[scale=2.8]
+    \draw[->] (-1.2,0)--(1.15,0);
+    \draw (-1,.04)--(-1,-.04) node[below] {$-1$};
+    \draw[thick] (-.7,.06)--(-.7,-.06) node[below] {$x-3r$};
+    \draw (.2,.04)--(.2,-.04) node[below] {$x$};
+    \draw[<->] (-.7,.15)--(.2,.15) node[midway,above] {$3r$};
+    \draw[dashed] (-1,.08)--(-.7,.08);
+  \end{tikzpicture}
+  \end{center}
+\end{remark}
 
 \end{document}
