@@ -1132,6 +1132,646 @@ Lipschitz continuityを保ちながら定義域を\(\mathbb R^n\)全体に拡張
   \end{enumerate}
 \end{proof}
 
+
+\subsection{Coarea formula}
+この節を通じて\(n\geq m\geq1\)と仮定する．
+\subsubsection{Preliminaries}
+
+{\color{blue}記号を補う．線形写像\(L:\mathbb R^n\to\mathbb R^m\)に対し
+\[
+ [\![L]\!]\coloneq\sqrt{\det(LL^*)},\qquad Jf(x)\coloneq[\![Df(x)]\!]
+\]
+と定める．微分が存在しない点では\(Jf=0\)とする．特異値分解からpolar decomposition \(L=SO^*\)を得る．ここで\(S=(LL^*)^{1/2}\)は対称であり，\(O:\mathbb R^m\to\mathbb R^n\)は等距離線形写像である．特に\(O^*O=I_m,\ [\![L]\!]=|\det S|\)である．}
+
+\begin{lemma}\label{lem:gmt-linear-coarea}
+ \(L:\mathbb R^n\to\mathbb R^m\)をlinear map，\(A\subset\mathbb R^n\)を\(\mathcal L^n\)-可測集合とする．このとき，
+ \begin{enumerate}[(i)]
+ \item \(y\mapsto\mathcal H^{n-m}(A\cap L^{-1}\{y\})\)は\(\mathcal L^m\)-可測である．
+ \item \(\displaystyle\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap L^{-1}\{y\})\,dy=[\![L]\!]\mathcal L^n(A)\).
+ \end{enumerate}
+\end{lemma}
+\begin{proof}
+ \begin{enumerate}[1.]
+ \item Case 1. \(\dim L(\mathbb R^n)<m\)の場合．
+ \(\mathcal L^m(L(\mathbb R^n))=0\)であり（座標変換とFubiniの定理による），その補集合において\(L^{-1}\{y\}=\emptyset\)である．したがって(i)の写像はa.e.\ で\(0\)であり，Lebesgue測度の完備性より可測である．
+ \(L=SO^*\)をpolar decompositionとする．
+ {\color{blue}一般に\(\Image O^*=(\Ker O)^\perp\)である．実際，\(x\in\Ker O\)ならば\(x\cdot O^*y=Ox\cdot y=0\)である．逆に\(x\perp\Image O^*\)ならば\(0=x\cdot O^*Ox=|Ox|^2\)だから\(x\in\Ker O\)である．ここで\(O:\mathbb R^m\to\mathbb R^n\)は単射なので\(\Image O^*=\mathbb R^m\)となる．}
+ よって\(L(\mathbb R^n)=S(\mathbb R^m)\)であり，\(\dim S(\mathbb R^m)<m\)だから\(\det S=0\)である．ゆえに(ii)の両辺は\(0\)である（\(0\cdot\infty=0\)と約束する）．
+
+ \item Case 2. \(L=P\)がorthogonal projection，すなわち\(P(y,z)=y\)（\(y\in\mathbb R^m,\ z\in\mathbb R^{n-m}\)）の場合．
+ 各\(y\)に対して\(P^{-1}\{y\}=\{y\}\times\mathbb R^{n-m}\)は\((n-m)\)-dimensional affine subspaceである．等距離写像によるHausdorff測度の不変性から，
+ \[
+ \mathcal H^{n-m}(A\cap P^{-1}\{y\})
+ =\mathcal L^{n-m}(\{z\in\mathbb R^{n-m}\mid(y,z)\in A\}).
+ \]
+ \begin{center}
+ \begin{tikzpicture}
+ \draw[fill=gray!10] (-2,1.5) .. controls (-1.8,2.7) and (-.6,2.3) .. (0,2.2)
+ .. controls (1.7,2.7) and (2.2,1.5) .. (1.6,.8)
+ .. controls (.4,.2) and (-1.8,.5) .. (-2,1.5);
+ \node at (-1.5,2.5) {$A$};
+ \draw (-2.5,1.5)--(2.5,1.5) node[right] {$P^{-1}\{y\}$};
+ \draw[very thick] (-2,1.5)--(1.98,1.5) node[midway,above] {$A\cap P^{-1}\{y\}$};
+ \draw[->] (0,1.35)--(0,.05) node[midway,right] {$(-y,0)$};
+ \draw[->] (-2.5,0)--(2.5,0) node[right] {$\mathbb R^{n-m}$};
+ \draw[very thick] (-2,0)--(1.98,0);
+ \end{tikzpicture}
+ \end{center}
+ Fubiniの定理より(i)が成立し，
+ \begin{align}
+ \mathcal L^n(A)&=\int_{\mathbb R^m}\int_{\mathbb R^{n-m}}\chi_A(y,z)\,dz\,dy\notag\\
+ &=\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap P^{-1}\{y\})\,dy.\label{eq:gmt-projection}
+ \end{align}
+ {\color{blue}例外的な切断については外測度として理解する．\(n=m\)の場合は\(\mathbb R^0\)上の数え上げ測度を用いる．}
+
+ \item Case 3. \(\dim L(\mathbb R^n)=m\)の場合．\(L=SO^*\)をpolar decompositionとする．このとき\([\![L]\!]=|\det S|>0\)である．
+
+ \underline{Claim} \(O^*=P Q\)なるorthogonal map \(Q:\mathbb R^n\to\mathbb R^n\)が存在する．
+
+ \(\{e_i^m\}_{i=1}^m\)を\(\mathbb R^m\)の標準基底とする．\(O\)は内積を保つから\(\{Oe_i^m\}_{i=1}^m\)は\(\mathbb R^n\)の正規直交系である．これをGram--Schmidtで延長して正規直交基底\(\{u_1,\ldots,u_n\}\)をとり，\(Q^*e_i^n=u_i\)で\(Q^*\)を定める．\(Q^*\)及び\(Q\)はorthogonalである．\(P^*y=(y,0)\)だから\(O=Q^*P^*\)，ゆえに\(O^*=PQ\)である．
+
+ \(\Ker L\)は\((n-m)\)-dimensional subspaceであり，\(Lw=y\)なる\(w\)を一つとれば\(L^{-1}\{y\}=w+\Ker L\)である．Case 2及び等距離写像の不変性から，
+ \begin{align*}
+ \mathcal L^n(A)&=\mathcal L^n(Q(A))\\
+ &=\int_{\mathbb R^m}\mathcal H^{n-m}(Q(A)\cap P^{-1}\{y\})\,dy\\
+ &=\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap Q^{-1}P^{-1}\{y\})\,dy.
+ \end{align*}
+ \(S\)は正則だから，線形変数変換\(z=Sy\)を用いると，
+ \begin{align*}
+ |\det S|\mathcal L^n(A)
+ &=\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap Q^{-1}P^{-1}S^{-1}\{z\})\,dz\\
+ &=\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap L^{-1}\{z\})\,dz.
+ \end{align*}
+ (i)も同じ変数変換から従う．{\color{blue}ここでは通常の正則線形写像に対する変数変換公式を用いれば十分であり，一般のarea formulaを仮定する必要はない．}
+ \end{enumerate}
+\end{proof}
+
+\begin{lemma}\label{lem:gmt-eilenberg}
+ \(f:\mathbb R^n\to\mathbb R^m\)をLipschitz連続，\(A\subset\mathbb R^n\)を\(\mathcal L^n\)-可測とする．
+ \begin{enumerate}[(i)]
+ \item \(A\cap f^{-1}\{y\}\)は\(\mathcal H^{n-m}\)-可測 for \(\mathcal L^m\)-a.e.\ \(y\).
+ \item \(y\mapsto\mathcal H^{n-m}(A\cap f^{-1}\{y\})\)は\(\mathcal L^m\)-可測．
+ \item \(\displaystyle\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap f^{-1}\{y\})\,dy
+ \leq\frac{\alpha(n-m)\alpha(m)}{\alpha(n)}\mathrm{Lip}(f)^m\mathcal L^n(A)\).
+ \end{enumerate}
+\end{lemma}
+\begin{proof}
+ \(s=n-m\)とおく．
+ \begin{enumerate}[1.]
+ \item まず上積分のversionの(iii)を示す．各\(j\in\mathbb N\)に対してclosed ballsの族\((B_i^j)_i\)であって，
+ \[
+ A\subset\bigcup_i B_i^j,\quad\diam B_i^j\leq1/j,\quad
+ \sum_i\mathcal L^n(B_i^j)\leq\mathcal L^n(A)+1/j
+ \]
+ なるものがとれる．
+ {\color{blue}これは開近傍に球による被覆定理を適用し，残る零集合を十分小さいcubeで被覆して各cubeの外接球をとることで従う．開近傍の測度と零集合の被覆のコストをそれぞれ\(1/(2j)\)の誤差で抑える．\(\mathcal L^n(A)=\infty\)の場合の上積分評価は自明である（定数写像の場合は別に明らか）．}
+ \[
+ g_i^j\coloneq\alpha(s)(\diam B_i^j/2)^s\chi_{f(B_i^j)}
+ \]
+ と定める．\(f(B_i^j)\)はcompactだから\(g_i^j\)はBorel可測である．
+ \(A\cap f^{-1}\{y\}\subset\bigcup_{i:y\in f(B_i^j)}B_i^j\)であるから，
+ \[
+ \mathcal H^s_{1/j}(A\cap f^{-1}\{y\})\leq\sum_i g_i^j(y).
+ \]
+ よってFatouの補題，MCT，isodiametric inequalityより，
+ \begin{align*}
+ \int_{\mathbb R^m}^{*}\mathcal H^s(A\cap f^{-1}\{y\})\,dy
+ &\leq\int_{\mathbb R^m}\liminf_{j\to\infty}\sum_i g_i^j(y)\,dy\\
+ &\leq\liminf_{j\to\infty}\sum_i\int_{\mathbb R^m}g_i^j(y)\,dy\\
+ &=\liminf_{j\to\infty}\sum_i\alpha(s)(\diam B_i^j/2)^s
+             \mathcal L^m(f(B_i^j))\\
+ &\leq\liminf_{j\to\infty}\sum_i\alpha(s)(\diam B_i^j/2)^s
+                  \alpha(m)(\diam f(B_i^j)/2)^m\\
+ &\leq\frac{\alpha(s)\alpha(m)}{\alpha(n)}\mathrm{Lip}(f)^m
+          \liminf_{j\to\infty}\sum_i\mathcal L^n(B_i^j)\\
+ &\leq\frac{\alpha(s)\alpha(m)}{\alpha(n)}\mathrm{Lip}(f)^m\mathcal L^n(A).
+ \end{align*}
+ {\color{blue}上積分をとる前の点ごとの評価には\(\liminf_j\sum_i g_i^j\)を用いる．右辺の列の極限の存在を仮定する必要はない．\(s=0\)では非空集合一つの被覆コストを\(1\)とする．}
+
+ \item Case 1. \(A\)がcompactの場合．\(t\geq0\)を固定する．各\(i\in\mathbb N\)に対して\(U_i\)を，有限個のopen sets \(S_1,\ldots,S_\ell\)であって，
+ \begin{equation}\label{eq:gmt-fiber-open-cover}
+ \begin{cases}
+ A\cap f^{-1}\{y\}\subset\bigcup_{j=1}^\ell S_j,\\
+ \diam S_j\leq1/i\quad(j=1,\ldots,\ell),\\
+ \sum_{j=1}^\ell\alpha(s)(\diam S_j/2)^s\leq t+1/i
+ \end{cases}
+ \end{equation}
+ を満たすものが存在するような\(y\in\mathbb R^m\)の集合と定める．
+
+ \underline{Claim1} \(U_i\)はopenである．
+
+ \(y\in U_i\)とし，\eqref{eq:gmt-fiber-open-cover}を満たす\(S_1,\ldots,S_\ell\)をとる．\(A-\bigcup_j S_j\)はcompactであり，その連続像\(f(A-\bigcup_j S_j)\)もcompactである．\(y\notin f(A-\bigcup_j S_j)\)なので，この像と交わらない\(y\)の近傍\(W\)がとれる．
+ \(z\in W,\ x\in A\cap f^{-1}\{z\}\)ならば\(x\notin A-\bigcup_j S_j\)，ゆえに\(x\in\bigcup_j S_j\)である．したがって\(W\subset U_i\)である．
+
+ \underline{Claim2}
+ \[
+ \{y\in\mathbb R^m\mid\mathcal H^s(A\cap f^{-1}\{y\})\leq t\}
+ =\bigcap_{i=1}^\infty U_i.
+ \]
+ 左辺に属する\(y\)をとる．\(i\)を任意に固定し，\(0<\delta<1/i\)をとる．Hausdorff測度の定義から可算被覆\((S_j)_j\)であって，
+ \[
+ A\cap f^{-1}\{y\}\subset\bigcup_j S_j,\quad
+ \diam S_j\leq\delta,\quad
+ \sum_j\alpha(s)(\diam S_j/2)^s<t+1/i
+ \]
+ なるものがとれる．各\(S_j\)を\(\{x\mid\dist(x,S_j)<\varepsilon_j\}\)に取り替えても，\(\varepsilon_j>0\)を十分小さく選べば後二つの条件は保たれる（直径の増加によるコストを可算和で十分小さく抑える）．\(s=0\)ならコストは変わらない．切断はcompactであるから有限部分被覆がとれ，\(y\in U_i\)となる．\(i\)は任意なので一方の包含が従う．
+ 逆に\(y\in\bigcap_i U_i\)ならば
+ \[
+ \mathcal H^s_{1/i}(A\cap f^{-1}\{y\})\leq t+1/i
+ \]
+ であり，\(i\to\infty\)とすれば逆の包含も従う．
+ Claim1,2より(ii)の写像はBorel可測であり，切断自体もcompactなので(i)が成立する．
+
+ \item Case 2. \(A\)がopenの場合．compact setsの増大列\(K_i\)で\(A=\bigcup_i K_i\)なるものをとる．
+ {\color{blue}例えば\(K_i=\{x\in A\mid |x|\leq i,\ \dist(x,A^c)\geq1/i\}\)とすればよい．\(A=\mathbb R^n\)では閉球をとる．}
+ 測度の下からの連続性から各\(y\)に対して
+ \[
+ \mathcal H^s(A\cap f^{-1}\{y\})
+ =\lim_{i\to\infty}\mathcal H^s(K_i\cap f^{-1}\{y\})
+ \]
+ である．よってCase 1から(ii)の写像はBorel可測であり，(i)も明らかである．
+
+ \item Case 3. \(\mathcal L^n(A)<\infty\)の場合．外正則性からopen setsの減少列\(V_1\supset V_2\supset\cdots\supset A\)で，
+ \[
+ \mathcal L^n(V_1)<\infty,\qquad\mathcal L^n(V_i-A)\to0
+ \]
+ なるものをとる．
+ \(F_y=f^{-1}\{y\}\)と略記すると，劣加法性より
+ \[
+ \mathcal H^s(V_i\cap F_y)\leq\mathcal H^s(A\cap F_y)
+                 +\mathcal H^s((V_i-A)\cap F_y).
+ \]
+ 1.の上積分評価から
+ \[
+ \int^*\mathcal H^s((V_i-A)\cap F_y)\,dy
+ \leq\frac{\alpha(s)\alpha(m)}{\alpha(n)}\mathrm{Lip}(f)^m
+                 \mathcal L^n(V_i-A)\longrightarrow0.
+ \]
+ {\color{blue}部分列をとって右辺を\(2^{-i}\)以下にできる．上積分の定義から各切断コストを上から抑える非負可測関数で積分の和が有限なものを選べば，切断コストはa.e.\ で\(0\)に収束する．また\(V_1\)の切断測度はa.e.\ で有限である．}
+ したがって単調性と上の不等式より
+ \[
+ \mathcal H^s(V_i\cap F_y)\longrightarrow\mathcal H^s(A\cap F_y)
+ \quad\text{for }\mathcal L^m\text{-a.e. }y
+ \]
+ （選んだ部分列に沿って）となる．Case 2とLebesgue測度の完備性から(ii)が成立する．
+ {\color{blue}(i)については\(V=\bigcap_i V_i\)とおくと，\(V\)はBorel集合であり，\(\mathcal L^n(V-A)=0\)である．1.の上積分評価から\(\mathcal H^s((V-A)\cap F_y)=0\) a.e.\ である．\(V\cap F_y\)はBorel集合であるから，Hausdorff測度の完備性より\(A\cap F_y=(V\cap F_y)-((V-A)\cap F_y)\)はa.e.\ で可測となる．単に測度の数値が収束することだけでは集合の可測性は従わない．}
+
+ \item Case 4. \(\mathcal L^n(A)=\infty\)の場合．可測集合の増大列\(A_i=A\cap B(0,i)\)をとる．各\(A_i\)についてCase 3が適用できる．可算個の例外集合を除けば全ての切断は可測であり，
+ \[
+ \mathcal H^s(A\cap F_y)=\lim_i\mathcal H^s(A_i\cap F_y).
+ \]
+ したがって(i),(ii)が成立する．1.と(ii)を合わせれば(iii)も従う．
+ \end{enumerate}
+\end{proof}
+
+{\color{blue}
+\begin{remark}\label{rem:gmt-eilenberg-general}
+ 同様の被覆の議論から，\(E\subset\mathbb R^N\), \(p:\mathbb R^N\to\mathbb R^m\)がLipschitz連続，\(d\geq m\)ならば
+ \[
+ \int_{\mathbb R^m}^{*}\mathcal H^{d-m}(E\cap p^{-1}\{w\})\,dw
+ \leq\frac{\alpha(d-m)\alpha(m)}{\alpha(d)}
+       \mathrm{Lip}(p)^m\mathcal H^d(E)
+ \]
+ が成立する．実際，直径\(\leq1/j\)の被覆集合\(C_i^j\)を閉包に取り替えて（有界閉集合なのでcompact），上の証明の\(B_i^j\)の代わりに用いる．最後の和は\(\sum_i\alpha(d)(\diam C_i^j/2)^d\)となり，その下限を近似する被覆を選べばよい．ここでは上積分の評価のみを用いるので，一般の\(E\)の切断の可測性を別途仮定する必要はない．
+\end{remark}
+
+\begin{lemma}\label{lem:gmt-input-distortion}
+ （手書きノートで参照されるLemma 3.3の補足．）
+ \(h:\mathbb R^n\to\mathbb R^n\)がLipschitz連続，\(t>1\)，
+ \(B=\{x\mid Dh(x)\text{ exists},\ Jh(x)>0\}\)とする．このときBorel集合\(E_k\subset B\)及び対称な正則線形写像\(T_k\)で，
+ \[
+ B=\bigcup_k E_k,\qquad h|_{E_k}\text{ is injective},
+ \]
+ \[
+ \mathrm{Lip}(h|_{E_k}\circ T_k^{-1})\leq t,\qquad
+ \mathrm{Lip}(T_k\circ(h|_{E_k})^{-1})\leq t,
+ \]
+ \[
+ t^{-n}|\det T_k|\leq Jh|_{E_k}\leq t^n|\det T_k|
+ \]
+ を満たすものが存在する．
+\end{lemma}
+\begin{proof}
+ 正則行列の可算稠密集合\(\{M_j\}_j\)をとる．\(c=\min(t-1,1-t^{-1})/4>0\)として\(\eta_j=c/\|M_j^{-1}\|\)とおく．
+ \(Dh(x)\)が正則なら，ある\(j\)について\(\|Dh(x)-M_j\|<\eta_j\)であり（逆行列の連続性による），微分可能性からある\(\ell\in\mathbb N\)について
+ \[
+ |h(y)-h(x)-Dh(x)(y-x)|\leq\eta_j|y-x|\quad(0<|y-x|<1/\ell)
+ \]
+ が成立する．この二条件で\(B\)を可算個の集合に分け，さらに直径が\(1/\ell\)未満の可算個のcubeで切る．これらはBorel集合である（微分可能性及び微分は差分商の可算個の条件で記述でき，\(y\)の条件は連続性により有理点だけで確認すればよい）．
+ 一つの集合\(E\)上の\(x,y\)について，
+ \[
+ |h(y)-h(x)-M_j(y-x)|\leq2\eta_j|y-x|.
+ \]
+ よって\(t^{-1}|M_j(y-x)|\leq|h(y)-h(x)|\leq t|M_j(y-x)|\)である．\(M_j=UT\)をpolar decomposition（\(U\)は直交，\(T\)は対称正定値）とすれば\(|M_jv|=|Tv|\)なので所望の二つのLipschitz評価が従う．
+ また\(\|Dh(x)M_j^{-1}-I\|\leq\eta_j\|M_j^{-1}\|\)からその特異値は\(t^{-1}\)以上\(t\)以下であり，determinantの評価が従う．以上の集合を列挙すればよい．
+\end{proof}
+}
+
+\begin{lemma}\label{lem:gmt-output-distortion}
+ \(t>1,\ h:\mathbb R^n\to\mathbb R^n\)をLipschitz連続とし，\(B=\{x\mid Dh(x)\text{ exists},\ Jh(x)>0\}\)とおく．このとき可算個のBorel集合\(D_k\subset B\)であって，
+ \begin{enumerate}[(i)]
+ \item \(\mathcal L^n(B-\bigcup_k D_k)=0\).
+ \item \(h|_{D_k}\)はinjective.
+ \item 各\(k\)に対してsymmetric automorphism \(S_k:\mathbb R^n\to\mathbb R^n\)が存在して，
+ \[
+ \mathrm{Lip}(S_k^{-1}\circ h|_{D_k})\leq t,\qquad
+ \mathrm{Lip}((h|_{D_k})^{-1}\circ S_k)\leq t,
+ \]
+ \[
+ t^{-n}|\det S_k|\leq Jh|_{D_k}\leq t^n|\det S_k|
+ \quad\text{a.e.}
+ \]
+ \end{enumerate}
+ を満たすものが存在する．
+\end{lemma}
+\begin{proof}
+ \begin{enumerate}[1.]
+ \item 補題\ref{lem:gmt-input-distortion}による\(E_k,T_k\)をとる．その逆写像のLipschitz評価より\((h|_{E_k})^{-1}:h(E_k)\to\mathbb R^n\)もLipschitz連続である．定理\ref{thm:gmt-lip-extension}より，Lipschitz連続な\(h_k:\mathbb R^n\to\mathbb R^n\)で\(h_k=(h|_{E_k})^{-1}\) on \(h(E_k)\)なるものをとる．
+
+ \item \underline{Claim1} \(Jh_k>0\) \(\mathcal L^n\)-a.e.\ on \(h(E_k)\).
+ \(h_k\circ h(x)=x\) on \(E_k\)であるから，定理\ref{thm:gmt-zero-set}より
+ \[
+ Dh_k(h(x))Dh(x)=I\quad\text{a.e. on }E_k.
+ \]
+ determinantの乗法性より\(Jh_k(h(x))Jh(x)=1\) a.e.\ on \(E_k\)である．したがって例外集合\(E'\subset E_k\)を除けば\(Jh_k(h(x))>0\)である．Lipschitz写像は零集合を零集合に移すから
+ \[
+ \mathcal L^n(h(E'))=\mathcal H^n(h(E'))\leq\mathrm{Lip}(h)^n\mathcal L^n(E')=0.
+ \]
+ これよりClaim1が従う．
+
+ \item \(B_k=\{y\mid Dh_k(y)\text{ exists},\ Jh_k(y)>0\}\)とし，\(h_k,B_k\)に補題\ref{lem:gmt-input-distortion}を適用する．可算個のBorel集合\(F_j^k\)及びsymmetric automorphisms \(R_j^k\)が存在して，
+ \[
+ \mathcal L^n(h(E_k)-\bigcup_j F_j^k)=0,\quad h_k|_{F_j^k}\text{ is injective},
+ \]
+ \[
+ \mathrm{Lip}(h_k|_{F_j^k}\circ(R_j^k)^{-1})\leq t,\quad
+ \mathrm{Lip}(R_j^k\circ(h_k|_{F_j^k})^{-1})\leq t,
+ \]
+ \[
+ t^{-n}|\det R_j^k|\leq Jh_k|_{F_j^k}\leq t^n|\det R_j^k|
+ \]
+ となる．\(D_j^k=E_k\cap h^{-1}(F_j^k),\ S_j^k=(R_j^k)^{-1}\)とおく．
+
+ \item \underline{Claim2} \(\mathcal L^n(B-\bigcup_{j,k}D_j^k)=0\).
+ 実際，
+ \[
+ h_k(h(E_k)-\bigcup_jF_j^k)=E_k-\bigcup_j D_j^k
+ \]
+ であり，左辺は零集合のLipschitz像だから零集合である．\(B=\bigcup_k E_k\)及び可算劣加法性から従う．
+
+ \item \(D_j^k\subset E_k\)より\(h|_{D_j^k}\)はinjectiveである．
+
+ \item \underline{Claim3} \(S_j^k,D_j^k\)は(iii)の評価を満たす．実際，逆写像が一致することと定義域を制限することに注意すれば，
+ \begin{align*}
+ \mathrm{Lip}((S_j^k)^{-1}\circ h|_{D_j^k})
+ &\leq\mathrm{Lip}(R_j^k\circ(h_k|_{F_j^k})^{-1})\leq t,\\
+ \mathrm{Lip}((h|_{D_j^k})^{-1}\circ S_j^k)
+ &\leq\mathrm{Lip}(h_k|_{F_j^k}\circ(R_j^k)^{-1})\leq t.
+ \end{align*}
+ また\(Jh_k(h(x))Jh(x)=1\) a.e.\ on \(D_j^k\)なので，
+ \[
+ t^{-n}|\det S_j^k|=t^{-n}|\det R_j^k|^{-1}
+ \leq Jh(x)\leq t^n|\det R_j^k|^{-1}=t^n|\det S_j^k|.
+ \]
+ 以上より\(D_j^k,S_j^k\)を一つの添字で列挙すればよい．
+ \end{enumerate}
+\end{proof}
+
+\subsubsection{Proof of the coarea formula}
+
+\begin{screen}
+\begin{theorem}[Coarea formula]\label{thm:gmt-coarea}
+ \(f:\mathbb R^n\to\mathbb R^m\)をLipschitz連続，\(n\geq m\)，\(A\subset\mathbb R^n\)を\(\mathcal L^n\)-可測とする．このとき，
+ \[
+ \int_A Jf\,dx=\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap f^{-1}\{y\})\,dy.
+ \]
+\end{theorem}
+\end{screen}
+
+Coarea formulaはFubiniの定理のcurvilinearな一般化だと思える．実際，\(f=P:\mathbb R^n\to\mathbb R^m\)をorthogonal projectionとすれば，\(PP^*=I_m\)だから\(JP(x)^2=\det(PP^*)=1\)である．左辺は\(\mathcal L^n(A)\)，右辺は
+\[
+ \int_{\mathbb R^m}\mathcal L^{n-m}(\{z\in\mathbb R^{n-m}\mid(y,z)\in A\})\,dy
+ =\int_{\mathbb R^m}\int_{\mathbb R^{n-m}}\chi_A(y,z)\,dz\,dy
+\]
+となる．これはFubiniの定理そのものである．また，\(f\)のlevel setの\((n-m)\)次元体積を測り，それを\(y\)について積分していると考えることもできる．
+\begin{center}
+\begin{tikzpicture}
+ \draw[fill=gray!10] (0,.5) .. controls (1,1.5) and (1.6,.3) .. (2.4,.9)
+ .. controls (3.8,1.8) and (4.5,.3) .. (4,0)
+ .. controls (3.1,-1) and (2.3,.2) .. (1.5,-.2)
+ .. controls (.2,-.7) and (-.4,-.2) .. (0,.5);
+ \node at (1.5,1.25) {$A\subset\mathbb R^n$};
+ \draw[fill=gray!35] (1.35,.15) ellipse (.22 and .53);
+ \draw[->] (1.35,-.45)--(1.35,-1.15) node[below] {$A\cap f^{-1}\{y\}$};
+ \draw (3.2,.3) ellipse (.25 and .7);
+ \draw[->] (4.5,.4)--(5.6,.4) node[midway,above] {$f$};
+ \draw[->] (5.8,0)--(8,0) node[right] {$\mathbb R^m$};
+ \fill (6.9,0) circle (1.5pt) node[below] {$y$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+ \begin{enumerate}[1.]
+ \item {\color{blue}まず微分可能でない点の集合はRademacherの定理により\(\mathcal L^n\)-零集合であり，補題\ref{lem:gmt-eilenberg}によりその切断もa.e.\ で\(\mathcal H^{n-m}\)-零集合である．従ってこれを除外してよい．また\(A\cap B(0,j)\)による増大近似とMCTを用いれば\(\mathcal L^n(A)<\infty\)の場合を示せば十分である．\(A\cap\{Jf>0\}\)と\(A\cap\{Jf=0\}\)に分けて示す．}
+
+ \item {\color{blue}後で用いる密度点における微分の評価を確認する．\(u:\mathbb R^n\to\mathbb R^n\)が\(x\in E\)で微分可能，\(x\)が可測集合\(E\)の密度1の点で，
+ \[
+ t^{-1}|y-z|\leq|u(y)-u(z)|\leq t|y-z|\quad(y,z\in E)
+ \]
+ とする．任意の単位ベクトル\(v\)に対して，\(r\downarrow0\)のとき\(\dist(x+rv,E)=o(r)\)である．実際，そうでなければある\(\varepsilon>0\)及び\(r_j\downarrow0\)について\(B(x+r_jv,\varepsilon r_j)\)が\(E\)と交わらず，\(B(x,(1+\varepsilon)r_j)\)における\(E^c\)の割合が正の定数以上となり矛盾する．よって\(y_j\in E,\ (y_j-x)/r_j\to v\)なる列をとり，上の評価と微分可能性を用いれば
+ \[
+ t^{-1}|v|\leq|Du(x)v|\leq t|v|
+ \]
+ が任意の\(v\in\mathbb R^n\)に対して成立する．特に\(Du(x)\)は正則であり，\(\|Du(x)\|,\|Du(x)^{-1}\|\leq t\)である．この議論は部分集合上のLipschitz定数を点ごとの微分の評価に移すために必要である．}
+
+ \item Case 1. \(A\subset\{Jf>0\}\)の場合．
+ \(\Lambda(n,n-m)\)を\(\{1,\ldots,n-m\}\)から\(\{1,\ldots,n\}\)への狭義単調増加写像の集合とする．各\(\lambda\in\Lambda(n,n-m)\)に対して
+ \[
+ P_\lambda(x)=(x_{\lambda(1)},\ldots,x_{\lambda(n-m)}),\quad
+ h_\lambda(x)=(f(x),P_\lambda(x)),\qquad
+ g(y,z)=y
+ \]
+ とおくと，\(f=g\circ h_\lambda\)である．
+ \[
+ A_\lambda=\{x\in A\mid\det Dh_\lambda(x)\neq0\}
+ =\{x\in A\mid P_\lambda|_{\Ker Df(x)}\text{ is injective}\}.
+ \]
+ 実際，\(Dh_\lambda=\begin{bmatrix}Df\\P_\lambda\end{bmatrix}\)であるから
+ \[
+ \Ker Dh_\lambda(x)=\Ker Df(x)\cap\Ker P_\lambda.
+ \]
+ したがって上の等号が従う．
+
+ いま\(A=\bigcup_{\lambda\in\Lambda(n,n-m)}A_\lambda\)である．実際，各\(x\in A\)に対して\(Df(x)\)は全射なので\(\dim\Ker Df(x)=n-m\)である．\(\Ker Df(x)\)の基底\(\{v_1,\ldots,v_{n-m}\}\)をとり，標準基底\(e_1,\ldots,e_n\)を順番に，その時点のspanに属さなければ加える．この操作によって基底が得られ，ちょうど\(m\)個の標準基底ベクトル\(e_{j_1},\ldots,e_{j_m}\)が加わる．残りの添字を\(i_1<\cdots<i_{n-m}\)とし，\(\lambda(k)=i_k\)とおけば
+ \begin{align*}
+ \Ker(P_\lambda|_{\Ker Df(x)})
+ &=\Ker P_\lambda\cap\Ker Df(x)\\
+ &=\operatorname{span}\{e_{j_1},\ldots,e_{j_m}\}
+      \cap\operatorname{span}\{v_1,\ldots,v_{n-m}\}\\
+ &=\{0\}
+ \end{align*}
+ であり，\(x\in A_\lambda\)である．
+ \(\Lambda(n,n-m)\)は有限集合なので，\(A_\lambda\)たちをdisjointな可測集合に分解して，補題\ref{lem:gmt-eilenberg}の切断の可測性を用いて和をとればよい．以下\(A=A_\lambda\)としてよい．
+
+ \item \(t>1\)を固定し，\(h=h_\lambda\)とおく．補題\ref{lem:gmt-output-distortion}によるBorel sets \(D_k\)及びsymmetric automorphisms \(S_k\)をとる．\(D_k\)は互いに素としてよい．\(G_k=A\cap D_k\)とおく．
+ \[
+ \mathcal L^n(A-\bigcup_k G_k)=0,\quad h|_{D_k}\text{ is injective},
+ \]
+ \[
+ \mathrm{Lip}(S_k^{-1}\circ h|_{D_k})\leq t,\qquad
+ \mathrm{Lip}((h|_{D_k})^{-1}\circ S_k)\leq t.
+ \]
+
+ \item \underline{Claim1}
+ \[
+ t^{-n}[\![gS_k]\!]\leq Jf|_{G_k}\leq t^n[\![gS_k]\!]\quad\text{a.e.}
+ \]
+ \(f=g\circ h\)であり，\(g,S_k\)はlinearだから，
+ \[
+ Df=gDh=gS_kD(S_k^{-1}\circ h)=gS_k C,\qquad C=D(S_k^{-1}\circ h).
+ \]
+ {\color{blue}2.の密度点の議論を\(u=S_k^{-1}\circ h,\ E=G_k\)に適用すると，a.e.\ on \(G_k\)で\(C\)が正則かつ\(\|C\|,\|C^{-1}\|\leq t\)となる．ここで\(\mathrm{Lip}(u)=\|Du\|_{L^\infty}\)は全空間上のLipschitz写像についての等式であり，各点で\(\mathrm{Lip}(u)=\|Du(x)\|\)となるわけではない．
+ なお，全空間上の等式は，差分商から\(\|Du\|_{L^\infty}\leq\mathrm{Lip}(u)\)が従い，逆向きはmollification \(u_\varepsilon=\rho_\varepsilon*u\)について\(Du_\varepsilon=\rho_\varepsilon*Du\)及び\(\|Du_\varepsilon\|_\infty\leq\|Du\|_\infty\)を用いて，線分に沿って積分し\(\varepsilon\downarrow0\)とすれば従う．しかし今回は密度点の議論が必要である．}
+
+ \(Df=SO^*,\ gS_k=TP^*\)をpolar decompositionとする．\(S,T\)は\(\mathbb R^m\)上の対称写像，\(O,P:\mathbb R^m\to\mathbb R^n\)は等距離写像である．
+ \(SO^*=TP^*C\)の右から\(O\)をかけると\(S=TP^*CO\)である．\(\det S\neq0\)だから\(T\)も正則であり，
+ \[
+ |T^{-1}Sv|=|P^*COv|\leq|COv|\leq t|v|\quad(v\in\mathbb R^m).
+ \]
+ したがって\(S(B(0,1))\subset T(B(0,t))\)であり，両辺の\(\mathcal L^m\)を比較すると
+ \[
+ Jf=|\det S|\leq t^m|\det T|\leq t^n[\![gS_k]\!].
+ \]
+ 同様に\(SO^*C^{-1}=TP^*\)の右から\(P\)をかけ，左から\(S^{-1}\)をかければ\(S^{-1}T=O^*C^{-1}P\)であるから
+ \[
+ |S^{-1}Tv|\leq|C^{-1}Pv|\leq t|v|,
+ \qquad[\![gS_k]\!]=|\det T|\leq t^m|\det S|\leq t^nJf.
+ \]
+ 以上よりClaim1が従う．
+
+ \item 計算する．\(u_k=S_k^{-1}\circ h|_{G_k}\), \(L_k=gS_k\), \(V_k=u_k(G_k)\)とおく．
+ {\color{blue}\(V_k\)はLebesgue可測である．実際，\(G_k\)を可算個のcompact setsと零集合に分け，compact部分の像はcompactであり，零集合の像はLipschitz評価により零集合である．}
+ \(u_k\)はbi-Lipschitzであり，\(f=L_k\circ u_k\) on \(G_k\)だから，
+ \[
+ u_k(G_k\cap f^{-1}\{y\})=V_k\cap L_k^{-1}\{y\}.
+ \]
+ これは\(G_k\cap f^{-1}\{y\}=(h|_{G_k})^{-1}(h(G_k)\cap g^{-1}\{y\})\)を書き換えたものである．
+ \begin{align*}
+ &t^{-3n+m}\int_{\mathbb R^m}\mathcal H^{n-m}(G_k\cap f^{-1}\{y\})\,dy\\
+ &\quad\leq t^{-2n}\int_{\mathbb R^m}\mathcal H^{n-m}(V_k\cap L_k^{-1}\{y\})\,dy\\
+ &\quad=t^{-2n}[\![L_k]\!]\mathcal L^n(V_k)\\
+ &\quad\leq t^{-n}[\![L_k]\!]\mathcal L^n(G_k)\\
+ &\quad\leq\int_{G_k}Jf\,dx\\
+ &\quad\leq t^n[\![L_k]\!]\mathcal L^n(G_k)\\
+ &\quad\leq t^{2n}[\![L_k]\!]\mathcal L^n(V_k)\\
+ &\quad=t^{2n}\int_{\mathbb R^m}\mathcal H^{n-m}(V_k\cap L_k^{-1}\{y\})\,dy\\
+ &\quad\leq t^{3n-m}\int_{\mathbb R^m}\mathcal H^{n-m}(G_k\cap f^{-1}\{y\})\,dy.
+ \end{align*}
+ ここで線形写像に対する補題\ref{lem:gmt-linear-coarea}，Claim1，及び\(u_k,u_k^{-1}\)のLipschitz定数が\(t\)以下であることを用いた．
+ \(k\)について和をとる．\(G_k\)は互いに素であり，切断はa.e.\ で可測である．
+ {\color{blue}また\(A-\bigcup_kG_k\)は\(\mathcal L^n\)-零集合であり，補題\ref{lem:gmt-eilenberg}よりその切断もa.e.\ で\(\mathcal H^{n-m}\)-零集合である．}
+ よってMCTより
+ \[
+ t^{-3n+m}\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap f^{-1}\{y\})\,dy
+ \leq\int_A Jf\,dx
+ \leq t^{3n-m}\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap f^{-1}\{y\})\,dy.
+ \]
+ \(t\downarrow1\)としてCase 1が示された．
+
+ \item Case 2. \(A\subset\{Jf=0\}\)の場合．goalは右辺が\(0\)となることを示すことである．
+ \(0<\varepsilon\leq1\)を固定し，
+ \[
+ g(x,z)=f(x)+\varepsilon z,\qquad p(x,z)=z
+ \quad(x\in\mathbb R^n,\ z\in\mathbb R^m)
+ \]
+ とする．このとき\(Dg=[Df,\varepsilon I_m]\)であり，\(B=A\times B_{\mathbb R^m}(0,1)\)上a.e.\ で
+ \[
+ \varepsilon^m\leq Jg\leq C\varepsilon
+ \]
+ が成立する．実際，Binet--Cauchyの公式から\(Jg^2\)は\(m\)次小行列式の二乗和である．\(\varepsilon I_m\)から全ての列を選ぶ項が\(\varepsilon^{2m}\)であり，\(Df\)からのみ選ぶ項の和は\(Jf^2=0\)である．残る各項は\(\varepsilon^2\)以上の次数の因子を持ち，\(\|Df\|\leq\mathrm{Lip}(f)\)だから\(C^2\varepsilon^2\)以下に抑えられる（\(C\)は\(\varepsilon\)に依存しない）．
+ よって\(g\)に対してCase 1を適用できる．
+
+ \item 平行移動不変性から任意の\(w\in\mathbb R^m\)について
+ \[
+ \int_{\mathbb R^m}\mathcal H^{n-m}(A\cap f^{-1}\{y\})\,dy
+ =\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap f^{-1}\{y-\varepsilon w\})\,dy.
+ \]
+ よって\(w\in B(0,1)\)について平均をとる．
+
+ \item \underline{Claim2} 各\(y,w\in\mathbb R^m\)に対して
+ \[
+ B\cap g^{-1}\{y\}\cap p^{-1}\{w\}
+ =\begin{cases}
+ \emptyset & w\notin B(0,1),\\
+ (A\cap f^{-1}\{y-\varepsilon w\})\times\{w\}&w\in B(0,1).
+ \end{cases}
+ \]
+ 実際，左辺に\((x,z)\)が属することは，\(x\in A,\ z\in B(0,1),\
+ f(x)+\varepsilon z=y,\ z=w\)と同値である．
+
+ \item 以上より，等距離写像によるHausdorff測度の不変性とFubiniの定理を用いて，
+ \begin{align*}
+ &\int_{\mathbb R^m}\mathcal H^{n-m}(A\cap f^{-1}\{y\})\,dy\\
+ &=\frac1{\alpha(m)}\int_{B(0,1)}\int_{\mathbb R^m}
+       \mathcal H^{n-m}(A\cap f^{-1}\{y-\varepsilon w\})\,dy\,dw\\
+ &=\frac1{\alpha(m)}\int_{\mathbb R^m}\int_{\mathbb R^m}
+       \mathcal H^{n-m}(B\cap g^{-1}\{y\}\cap p^{-1}\{w\})\,dw\,dy\\
+ &\leq\frac{\alpha(n-m)}{\alpha(n)}
+       \int_{\mathbb R^m}\mathcal H^n(B\cap g^{-1}\{y\})\,dy\\
+ &=\frac{\alpha(n-m)}{\alpha(n)}\int_B Jg\,d(x,z)\\
+ &\leq\frac{\alpha(n-m)\alpha(m)}{\alpha(n)}C\varepsilon\mathcal L^n(A).
+ \end{align*}
+ 不等式では注意\ref{rem:gmt-eilenberg-general}を\(d=n\)として適用し，\(\mathrm{Lip}(p)=1\)を用いた．最後から二番目の等号は\(g\)に対するCase 1である．
+ {\color{blue}Fubiniの適用について，\(F(y)=\mathcal H^{n-m}(A\cap f^{-1}\{y\})\)は補題\ref{lem:gmt-eilenberg}によりLebesgue可測である．\(F(y-\varepsilon w)\)は可逆線形座標変換\((y,w)\mapsto(y-\varepsilon w,w)\)を介して可測となるのでTonelliの定理が適用できる．}
+ \(\varepsilon\downarrow0\)として結論を得る．
+ \end{enumerate}
+\end{proof}
+
+\subsubsection{Change of variables formula}
+
+\begin{screen}
+\begin{theorem}\label{thm:gmt-weighted-coarea}
+ \(f:\mathbb R^n\to\mathbb R^m\)をLipschitz連続，\(n\geq m\)とする．任意の\(g:\mathbb R^n\to\mathbb R\), \(\mathcal L^n\)-summableに対して，
+ \begin{enumerate}[(i)]
+ \item \(g|_{f^{-1}\{y\}}\)は\(\mathcal H^{n-m}\)-summable for \(\mathcal L^m\)-a.e.\ \(y\).
+ \item \(\displaystyle\int_{\mathbb R^n}gJf\,dx=\int_{\mathbb R^m}
+ \left(\int_{f^{-1}\{y\}}g\,d\mathcal H^{n-m}\right)dy.\)
+ \end{enumerate}
+\end{theorem}
+\end{screen}
+\begin{proof}
+ \(g=\chi_A\)のとき(ii)はcoarea formulaそのものである．非負単関数\(g=\sum_i a_i\chi_{A_i}\)については積分の線形性より従う．\(g\geq0\)のときは単関数の増大列で近似し，MCTを用いる（右辺では二回用いる）．
+ {\color{blue}可算個の単関数に現れる集合の切断が全て可測となるように，補題\ref{lem:gmt-eilenberg}による例外集合を可算個除いておく．これにより切断上の\(g\)の可測性も従う．}
+ 次に\(Jf\)は本質的有界である．実際，\(Df(x)Df(x)^*\)の固有値を\(\lambda_1,\ldots,\lambda_m\)とし，対応する単位固有ベクトルを\(v_i\)とすれば
+ \[
+ \lambda_i=|Df(x)^*v_i|^2\leq\mathrm{Lip}(f)^2.
+ \]
+ よって\(Jf=\sqrt{\prod_{i=1}^m\lambda_i}\leq\mathrm{Lip}(f)^m\) a.e.\ である．
+ {\color{blue}\(n\geq m\)の場合は\(DfDf^*\)の\(m\)個の固有値を用いる．\(Df^*Df\)の全固有値の積では，\(n>m\)のとき常に\(0\)になってしまうことに注意されたい．}
+ 従って非負関数\(|g|\)に対する(ii)から
+ \[
+ \int_{\mathbb R^m}\int_{f^{-1}\{y\}}|g|\,d\mathcal H^{n-m}\,dy
+ =\int_{\mathbb R^n}|g|Jf\,dx<\infty.
+ \]
+ これより(i)が従い，一般の\(g\)に対して\(g=g^+-g^-\)と分解すれば(ii)も従う．
+\end{proof}
+
+\subsubsection{Applications}
+
+\begin{screen}
+\begin{theorem}[Polar coordinates]
+ \(g:\mathbb R^n\to\mathbb R\)を\(\mathcal L^n\)-summableとする．このとき，
+ \[
+ \int_{\mathbb R^n}g\,dx=\int_0^\infty\left(\int_{\partial B(0,r)}g\,d\mathcal H^{n-1}\right)dr,
+ \]
+ \[
+ \frac d{dr}\int_{B(0,r)}g\,dx=\int_{\partial B(0,r)}g\,d\mathcal H^{n-1}
+ \quad\text{for }\mathcal L^1\text{-a.e. }r>0.
+ \]
+\end{theorem}
+\end{screen}
+\begin{proof}
+ 前半について，\(f(x)=|x|\)に対して\(Df(x)h=x\cdot h/|x|\) a.e.\ であり，
+ \[
+ Jf(x)^2=\det(Df(x)Df(x)^*)=1.
+ \]
+ 定理\ref{thm:gmt-weighted-coarea}より従う．
+ 後半は\(g\)を\(g\chi_{B(0,r)}\)に取り替えて前半を用いれば
+ \[
+ \int_{B(0,r)}g\,dx=\int_0^r\int_{\partial B(0,s)}g\,d\mathcal H^{n-1}\,ds
+ \]
+ となるから，
+ \begin{align*}
+ \frac d{dr}\int_{B(0,r)}g\,dx
+ &=\lim_{h\to0}\frac1h\int_r^{r+h}\int_{\partial B(0,s)}
+                 g\,d\mathcal H^{n-1}\,ds\\
+ &=\int_{\partial B(0,r)}g\,d\mathcal H^{n-1}
+ \quad\text{for }\mathcal L^1\text{-a.e. }r>0
+ \end{align*}
+ を得る．最後の等号はLebesgueの微分定理による．
+\end{proof}
+
+\begin{screen}
+\begin{theorem}[Level sets]
+ \(f:\mathbb R^n\to\mathbb R\)をLipschitz連続とする．
+ \begin{enumerate}[(i)]
+ \item \(\displaystyle\int_{\mathbb R^n}|Df|\,dx
+ =\int_{-\infty}^\infty\mathcal H^{n-1}(\{f=t\})\,dt.\)
+ \item \(\operatorname*{ess\,inf}|Df|>0,\ g:\mathbb R^n\to\mathbb R\)が\(\mathcal L^n\)-summableならば，
+ \[
+ \int_{\{f>t\}}g\,dx=\int_t^\infty\left(\int_{\{f=s\}}
+                    \frac{g}{|Df|}\,d\mathcal H^{n-1}\right)ds.
+ \]
+ \item (ii)の仮定のもとで，
+ \[
+ \frac d{dt}\int_{\{f>t\}}g\,dx=-\int_{\{f=t\}}\frac{g}{|Df|}\,d\mathcal H^{n-1}
+ \quad\text{for }\mathcal L^1\text{-a.e. }t.
+ \]
+ \end{enumerate}
+\end{theorem}
+\end{screen}
+\begin{proof}
+ (i) \(Jf=|Df|,\ A=\mathbb R^n\)としてcoarea formulaを適用すればよい．
+ (ii) \(E_t=\{f>t\}\)とおく．定理\ref{thm:gmt-weighted-coarea}より
+ \begin{align*}
+ \int_{\{f>t\}}g\,dx
+ &=\int_{\mathbb R^n}\frac{g}{|Df|}\chi_{E_t}Jf\,dx\\
+ &=\int_{\mathbb R}\int_{\{f=s\}}\frac{g}{|Df|}\chi_{E_t}\,d\mathcal H^{n-1}\,ds\\
+ &=\int_t^\infty\left(\int_{\{f=s\}}\frac{g}{|Df|}\,d\mathcal H^{n-1}\right)ds.
+ \end{align*}
+ {\color{blue}仮定より\(g/|Df|\in L^1\)であり，微分が存在しない点や分母が零となる点では任意に\(0\)と定めてよい．そのような例外集合の切断もa.e.\ で零集合となる．}
+ (iii) (ii)の右辺の被積分函数は絶対可積分であるから，Lebesgueの微分定理より従う．
+\end{proof}
+
+\begin{screen}
+\begin{theorem}[Distance functions]
+ \(K\subset\mathbb R^n\)を非空compact setとし，\(d(x)=\dist(x,K)\)とおく．任意の\(0<a<b\)に対して，
+ \[
+ \int_a^b\mathcal H^{n-1}(\{d=t\})\,dt
+ =\mathcal L^n(\{a\leq d\leq b\}).
+ \]
+\end{theorem}
+\end{screen}
+\begin{proof}
+ \(x\in\mathbb R^n\)を任意にとる．infを達成する\(c\in K\)をとり，\(d(x)=|x-c|\)とする．
+ \[
+ d(y)-d(x)\leq|y-c|-|x-c|\leq|x-y|.
+ \]
+ \(x,y\)を入れ替えることで\(|d(y)-d(x)|\leq|x-y|\)を得る．ゆえに\(\mathrm{Lip}(d)\leq1\)であり，Rademacherの定理より\(d\)はa.e.\ でdifferentiableである．
+ \(x\in\mathbb R^n-K\)で\(Dd(x)\)が存在するものをとる．このとき\(|Dd(x)|\leq1\)である．
+ \(d(x)=|x-c|\)なる\(c\in K\)をとると，
+ \[
+ d(tx+(1-t)c)=t|x-c|\quad(0\leq t\leq1).
+ \]
+ {\color{blue}実際，左辺は\(|tx+(1-t)c-c|=t|x-c|\)以下であり，一方Lipschitz性から\(d(tx+(1-t)c)\geq d(x)-(1-t)|x-c|=t|x-c|\)である．}
+ \begin{center}
+ \begin{tikzpicture}
+ \draw[fill=gray!12] (-1.5,-.8) .. controls (-2,-.2) and (-1.2,.8) .. (-.3,.8)
+ .. controls (.9,1.1) and (1.4,-.4) .. (.4,-.9)
+ .. controls (-.5,-1.1) and (-1,-1) .. (-1.5,-.8);
+ \node at (-.6,-.3) {$K$};
+ \fill (-.3,.8) circle (1.5pt) node[below] {$c$};
+ \draw[thick] (-.3,.8)--(1.6,2.6);
+ \fill (.65,1.7) circle (1.5pt) node[right] {$tx+(1-t)c$};
+ \fill (1.6,2.6) circle (1.5pt) node[above] {$x$};
+ \end{tikzpicture}
+ \end{center}
+ ゆえに両辺を\(t\)で微分して\(t=1\)（左微分）を考えれば，
+ \[
+ Dd(x)(x-c)=|x-c|\leq|Dd(x)||x-c|.
+ \]
+ \(x\notin K\)だから\(|x-c|\neq0\)であり，\(|Dd(x)|\geq1\)を得る．以上より
+ \[
+ |Dd|=1\quad\mathcal L^n\text{-a.e. on }\mathbb R^n-K.
+ \]
+ \(A=\{a\leq d\leq b\}\)としてcoarea formulaを適用すれば，
+ \begin{align*}
+ \mathcal L^n(A)&=\int_A |Dd|\,dx\\
+ &=\int_{\mathbb R}\mathcal H^{n-1}(A\cap d^{-1}\{t\})\,dt\\
+ &=\int_a^b\mathcal H^{n-1}(\{d=t\})\,dt.
+ \end{align*}
+\end{proof}
+
 \appendix
 
 
