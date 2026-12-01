@@ -242,6 +242,13 @@
 
 本節ではSteiner symmetrizationを導入してIsodiametric inequalityを示したのち，\(\mathbb{R}^n\)上で\(\mathcal{H}^n=\mathcal{L}^n\)となることを示す．
 
+本節のgoalは，\(\mathbb{R}^n\)上で\(\mathcal{H}^n=\mathcal{L}^n\)を示すことである．これが示されると，\(0<\mathcal{L}^n(A)<\infty\)なる\(A\subset\mathbb{R}^n\)に対して\(0<\mathcal{H}^n(A)<\infty\)であるから，\(\mathcal{H}_{\dim}(A)=n\)であることがわかる．
+
+\(\mathcal{L}^n\)は\(\mathcal{L}^1\)の直積測度をもとに定義されていたが，次のようにも書ける；
+\[
+\mathcal{L}^n(A)=\inf\left\{\sum_{i=1}^\infty\mathcal{L}^n(Q_i)\mid Q_i:\text{cubes},\ A\subset\bigcup_i Q_i\right\}.
+\]
+
 \begin{lemma}
     \(f:\mathbb{R}^n\to[0,\infty]\)を\(\mathcal{L}^n\)-可測関数とする．このとき，\(f\)のグラフの下側の領域
     \[
@@ -251,87 +258,8 @@
 \end{lemma}
 
 \begin{proof}
-  \(g(x,y)=f(x)-y\)とおくとこれは\(\mathcal{L}^{n+1}\)-可測であるから，\(A=\{y\geq0\}\cup\{g(x,y)\geq 0\}\)は\(\mathcal{L}^{n+1}\)-可測である．
+  \(g(x,y)=f(x)-y\)とおくとこれは\(\mathcal{L}^{n+1}\)-可測であるから，\(A=\{y\geq0\}{\color{blue}\cap}\{g(x,y)\geq 0\}\)は\(\mathcal{L}^{n+1}\)-可測である．
 \end{proof}
-
-Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\in \mathbb{R}^n,\ |a|=1\)とする．\(b\)を通る\(a\)方向の直線を
-\[L_b^a\coloneq\{b+ta\mid t\in \mathbb{R}\}\]
-と書く．また，原点を通り\(a\)に直交する平面を
-\[P_a\coloneq \{x\in \mathbb{R}^n\mid x\cdot a=0\}\]
-と書く．
-
-\begin{screen}
-  \begin{definition}[Steiner symmetrization]
-    \(A\subset \mathbb{R}^n,\ a\in \mathbb{R}^n,\ |a|=1\)とする．\(A\)の\(P_a\)におけるSteiner symmetrization\ \(S_a(A)\)を次で定義する；
-    \[
-    S_a(A)\coloneq \bigcup_{b\in P_a,
-    A\cap L_b^a\neq\emptyset}\left\{b+ta\mid |t|\leq \frac{1}{2}\mathcal{H}^1(A\cap L_b^a)\right\}.
-    \]
-  \end{definition}
-\end{screen}
-
-\(S_a(A)\)は定義から明らかに\(P_a\)に関して対称な図形である．次の定理により，Steiner symmetrizationは，Lebesgue測度を保ちながらある平面に関して対称な図形を作る操作といえる．
-
-\begin{screen}
-  \begin{theorem}
-    \(A\subset \mathbb{R}^n\)とする．
-    \begin{enumerate}[(i)]
-      \item \(\diam S_a(A)\leq \diam A\).
-      \item \(A\)が\(\mathcal{L}^n\)-可測ならば\(S_a(A)\)も\(\mathcal{L}^n\)-可測で，このとき
-      \[\mathcal{L}^n(A)=\mathcal{L}^n(S_a(A)).\]
-    \end{enumerate}
-  \end{theorem}
-\end{screen}
-
-\begin{proof}
-  \begin{enumerate}[(i)]
-    \item \(\diam A=\infty\)のときは明らかである．\(\diam A<\infty\)とする．\(A\)が閉集合の場合に証明すれば十分である\footnote{実際，閉集合に対して主張が証明できたとすると，一般の\(A\subset \mathbb{R}^n\)に対して\(\diam S_a(A)\leq \diam S_a(\overline{A})\leq \diam \overline{A}=\diam A\)となる．Steiner symmetrizationは包含に関して単調増加であることに注意されたい．}．このとき適当な\(x\in A\)に対して\(A\subset B(x,\diam A)\)であり，球はSteiner symmetrizationによって不変であるから\(S_a(A)\)は有界で，特に\(\diam S_a(A)<\infty\)である．\(\varepsilon>0\)を任意にとる．\(x,y\in S_a(A)\)であって，
-    \[\diam S_a(A)\leq |x-y|+\varepsilon\]
-    なるものをとる．\textcolor{red}{図を書くべき．}
-    \begin{align*}
-      r\coloneq \inf\{t\mid b+ta\in A\}
-    \end{align*}
-  \end{enumerate}
-  \textcolor{pink}{証明書いて！}
-\end{proof}
-
-\begin{screen}
-  \begin{theorem}[Isodiametric inequality]
-    \(A\subset \mathbb{R}^n\)に対して次の不等式が成り立つ；
-    \[
-    \mathcal{L}^n(A)\leq\alpha(n)\left(\frac{\diam A}{2}\right)^n.
-    \]
-  \end{theorem}
-\end{screen}
-
-\begin{remark}
-  この不等式は形式的には「直径を固定したときに面積最大の図形は球体である」ことを主張している．\(A\)が直径\(\diam A\)の球に含まれている図形の場合はこの不等式は明らかに成立するが，そうでない図形（正三角形など）に対しても成立することが興味深い点である．\textcolor{red}{等号成立条件に関してはよくわかっていない．のちの証明を見るとわかるように，Steiner symmetrizationによる直径の評価の等号条件を吟味しないといけないが，それは何だろうか...．2026/1/18追記：Minkowski対称化とBrunn--Mikowskiの不等式を使うとなんか示せそう．}
-\end{remark}
-
-\begin{proof}
-  \textcolor{pink}{証明書いて！}
-\end{proof}
-
-\begin{screen}
-  \begin{theorem}
-    \(A\subset \mathbb{R}^n\)に対して，\(\mathcal{H}^n(A)=\mathcal{L}^n(A)\)が成立する．
-  \end{theorem}
-\end{screen}
-
-\begin{proof}
-  \textcolor{pink}{証明書いて！}
-\end{proof}
-
-
-% 2026/12/01 手書きノート pp.1--9 に基づく追記
-\subsubsection*{Isodiametric inequalityの証明の補足}
-
-本節のgoalは，\(\mathbb{R}^n\)上で\(\mathcal{H}^n=\mathcal{L}^n\)を示すことである．これが示されると，\(0<\mathcal{L}^n(A)<\infty\)なる\(A\subset\mathbb{R}^n\)に対して\(0<\mathcal{H}^n(A)<\infty\)であるから，\(\mathcal{H}_{\dim}(A)=n\)であることがわかる．
-
-\(\mathcal{L}^n\)は\(\mathcal{L}^1\)の直積測度をもとに定義されていたが，次のようにも書ける；
-\[
-\mathcal{L}^n(A)=\inf\left\{\sum_{i=1}^\infty\mathcal{L}^n(Q_i)\mid Q_i:\text{cubes},\ A\subset\bigcup_i Q_i\right\}.
-\]
 
 グラフの下側の領域の可測性に関する先の補題の図を与える．
 \begin{center}
@@ -343,7 +271,14 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
   \node at (1.5,.55) {$A$};
 \end{tikzpicture}
 \end{center}
-{\color{blue}補足：先の補題の証明中の集合の表示は，正確には\(A=\{y\geq0\}\cap\{g(x,y)\geq0\}\)である．また\(f\)がLebesgue可測ならば，\((x,y)\mapsto f(x)\)もLebesgue可測である（Borel可測な代表元との差は零集合と\(\mathbb R\)の直積上に限られる）．}
+{\color{blue}補足：集合の表示は\(A=\{y\geq0\}\cap\{g(x,y)\geq0\}\)である．また\(f\)がLebesgue可測ならば，\((x,y)\mapsto f(x)\)もLebesgue可測である（Borel可測な代表元との差は零集合と\(\mathbb R\)の直積上に限られる）．}
+
+
+Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\in \mathbb{R}^n,\ |a|=1\)とする．\(b\)を通る\(a\)方向の直線を
+\[L_b^a\coloneq\{b+ta\mid t\in \mathbb{R}\}\]
+と書く．また，原点を通り\(a\)に直交する平面を
+\[P_a\coloneq \{x\in \mathbb{R}^n\mid x\cdot a=0\}\]
+と書く．
 
 \begin{center}
 \begin{tikzpicture}[scale=.85]
@@ -358,6 +293,17 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
   \end{scope}
 \end{tikzpicture}
 \end{center}
+
+
+\begin{screen}
+  \begin{definition}[Steiner symmetrization]
+    \(A\subset \mathbb{R}^n,\ a\in \mathbb{R}^n,\ |a|=1\)とする．\(A\)の\(P_a\)におけるSteiner symmetrization\ \(S_a(A)\)を次で定義する；
+    \[
+    S_a(A)\coloneq \bigcup_{b\in P_a,
+    A\cap L_b^a\neq\emptyset}\left\{b+ta\mid |t|\leq \frac{1}{2}\mathcal{H}^1(A\cap L_b^a)\right\}.
+    \]
+  \end{definition}
+\end{screen}
 
 \begin{center}
 \begin{tikzpicture}[scale=.9]
@@ -375,9 +321,20 @@ Steiner symmetrizationを定義するにあたり記号を導入する．\(a,b\i
   \fill (0,0) circle (1.5pt) node[below right] {$b$};
 \end{tikzpicture}
 \end{center}
-Steiner symmetrizationは，測度を保ち，直径を増大させることなく，ある平面に関して対称な図形を作る操作といえる．
 
-\paragraph{Steiner symmetrizationの性質の証明（完成版）}
+\(S_a(A)\)は定義から明らかに\(P_a\)に関して対称な図形である．次の定理により，Steiner symmetrizationは，Lebesgue測度を保ちながらある平面に関して対称な図形を作る操作といえる．
+
+\begin{screen}
+  \begin{theorem}
+    \(A\subset \mathbb{R}^n\)とする．
+    \begin{enumerate}[(i)]
+      \item \(\diam S_a(A)\leq \diam A\).
+      \item \(A\)が\(\mathcal{L}^n\)-可測ならば\(S_a(A)\)も\(\mathcal{L}^n\)-可測で，このとき
+      \[\mathcal{L}^n(A)=\mathcal{L}^n(S_a(A)).\]
+    \end{enumerate}
+  \end{theorem}
+\end{screen}
+
 \begin{proof}
   \begin{enumerate}[(i)]
     \item \(\diam A=\infty\)のときは明らかなので，\(\diam A<\infty\)とする．\(S_a\)は包含に関して単調増加であるから，
@@ -496,7 +453,19 @@ Steiner symmetrizationは，測度を保ち，直径を増大させることな�
   \end{enumerate}
 \end{proof}
 
-\paragraph{Isodiametric inequalityの補足と証明}
+\begin{screen}
+  \begin{theorem}[Isodiametric inequality]
+    \(A\subset \mathbb{R}^n\)に対して次の不等式が成り立つ；
+    \[
+    \mathcal{L}^n(A)\leq\alpha(n)\left(\frac{\diam A}{2}\right)^n.
+    \]
+  \end{theorem}
+\end{screen}
+
+\begin{remark}
+  この不等式は形式的には「直径を固定したときに面積最大の図形は球体である」ことを主張している．\(A\)が直径\(\diam A\)の球に含まれている図形の場合はこの不等式は明らかに成立するが，そうでない図形（正三角形など）に対しても成立することが興味深い点である．\textcolor{red}{等号成立条件に関してはよくわかっていない．のちの証明を見るとわかるように，Steiner symmetrizationによる直径の評価の等号条件を吟味しないといけないが，それは何だろうか...．2026/1/18追記：Minkowski対称化とBrunn--Mikowskiの不等式を使うとなんか示せそう．}
+\end{remark}
+
 例えば\(A\)を一辺の長さが\(L\)の正三角形とすると，\(\diam A=L\)であるが，\(A\)は半径\(\diam A/2=L/2\)の球には含まれない．なぜならば，\(A\)を含む球で半径が最小のものは外接円であり，その半径は\(L/\sqrt3>L/2\)だからである．
 \begin{center}
 \begin{tikzpicture}[scale=.9]
@@ -582,7 +551,12 @@ Steiner symmetrizationは，測度を保ち，直径を増大させることな�
   \end{enumerate}
 \end{proof}
 
-\paragraph{\(\mathcal H^n=\mathcal L^n\)の証明（完成版）}
+\begin{screen}
+  \begin{theorem}
+    \(A\subset \mathbb{R}^n\)に対して，\(\mathcal{H}^n(A)=\mathcal{L}^n(A)\)が成立する．
+  \end{theorem}
+\end{screen}
+
 \begin{proof}
   \begin{enumerate}[1.]
     \item \underline{Claim1} \(\mathcal L^n(A)\leq\mathcal H^n(A)\quad(\forall A\subset\mathbb R^n)\).
@@ -657,6 +631,7 @@ Steiner symmetrizationは，測度を保ち，直径を増大させることな�
     \(\delta,\varepsilon\downarrow0\)として結論を得る．
   \end{enumerate}
 \end{proof}
+
 
 \subsection{Density}
 
