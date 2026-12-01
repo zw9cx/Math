@@ -1,0 +1,99 @@
+name: Build mathematics PDFs
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.tex'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'TeX path relative to repository (blank = all standalone documents)'
+        required: false
+        default: 'Measure Theory/GMTnote.tex'
+permissions:
+  contents: write
+concurrency:
+  group: math-pdf-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Select documents
+        id: select
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, subprocess, re
+          def git(*args):
+              return subprocess.check_output(['git', *args]).decode().split('\0')
+          event = os.environ['EVENT']
+          target = os.environ.get('TARGET', '').strip()
+          before = os.environ.get('BEFORE', '')
+          after = os.environ['AFTER']
+          if event == 'workflow_dispatch':
+              candidates = [target] if target else git('ls-files', '-z', '--', '*.tex')
+          elif before and set(before) != {'0'}:
+              candidates = git('diff', '--name-only', '-z', '--diff-filter=ACMR', before, after)
+              if '.github/workflows/build-pdf.yml' in candidates:
+                  candidates.append('Measure Theory/GMTnote.tex')
+          else:
+              candidates = git('ls-files', '-z', '--', '*.tex')
+          paths = []
+          for name in sorted(set(candidates)):
+              p = pathlib.Path(name)
+              if not name or p.is_absolute() or '..' in p.parts or p.suffix != '.tex' or not p.is_file():
+                  continue
+              if re.search(r'(?m)^\s*\\documentclass\b', p.read_text(encoding='utf-8-sig')):
+                  paths.append(name)
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'tex-targets').write_bytes(b'\0'.join(x.encode() for x in paths) + (b'\0' if paths else b''))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('has_targets=' + str(bool(paths)).lower(), file=f)
+          print('Targets:', paths)
+          PY
+      - name: Install LuaLaTeX
+        if: steps.select.outputs.has_targets == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-luatex texlive-lang-japanese texlive-latex-extra texlive-fonts-recommended texlive-science lmodern fonts-haranoaji
+      - name: Compile changed documents
+        if: steps.select.outputs.has_targets == 'true'
+        shell: bash
+        run: |
+          failed=0
+          while IFS= read -r -d '' tex; do
+            dir=$(dirname "$tex")
+            file=$(basename "$tex")
+            out=$(mktemp -d)
+            echo "::group::$tex"
+            if (cd "$dir" && latexmk -lualatex -interaction=nonstopmode -halt-on-error -file-line-error -outdir="$out" "./$file") && test -s "$out/${file%.tex}.pdf"; then
+              cp "$out/${file%.tex}.pdf" "${tex%.tex}.pdf"
+              git add -f -- "${tex%.tex}.pdf"
+            else
+              echo "::error::Compilation failed: $tex (existing PDF preserved)"
+              failed=1
+            fi
+            echo "::endgroup::"
+            rm -rf "$out"
+          done < "$RUNNER_TEMP/tex-targets"
+          echo "$failed" > "$RUNNER_TEMP/tex-failed"
+      - name: Commit successful PDFs
+        if: steps.select.outputs.has_targets == 'true'
+        run: |
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update compiled mathematics PDFs'
+            git push origin HEAD:main
+          fi
+          test "$(cat "$RUNNER_TEMP/tex-failed")" = 0
