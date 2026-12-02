@@ -268,4 +268,88 @@ II&=\frac12\ip{\frac12\ip{h}{T}g-\frac12(\tr T)h}{\Lie_Zg}\\
 (\dt\delta G(T))(Z)=-T((\delta G(h))^\#,Z)+\ip{h}{\nabla T(\cdot,\cdot,Z)-\frac12\nabla_ZT}.
 \]
 \end{proof}
+\section*{別証明（成分計算）}
+\begin{proof}
+
+座標を $t$ に依らないものとして，$h=\partial_t g$ とおく．以下，添字の上げ下げは $g(t)$ による．示すべき等式は tensor の等式なので，$Z=\partial_a$ の場合を示せば十分である．
+
+まず，$\nabla g=0$ より
+\[
+\partial_a(\tr T)=\tr(\nabla_aT)=g^{ij}\nabla_aT_{ij}.
+\]
+また，$\partial_tg^{ij}=-h^{ij}$ である．したがって，
+\begin{align*}
+\mathrm{LHS}
+&=\partial_t(\delta G(T))_a\\
+&=\partial_t\left(-g^{ij}\nabla_iT_{ja}
+ +\frac12g^{ij}\nabla_aT_{ij}\right)\\
+&=\underbrace{h^{ij}\nabla_iT_{ja}}_{\text{(い)}}
+ -g^{ij}\partial_t(\nabla_iT_{ja})\\
+&\quad\underbrace{-\frac12h^{ij}\nabla_aT_{ij}}_{\text{(あ)}}
+ +\frac12g^{ij}\partial_t(\nabla_aT_{ij}).
+\end{align*}
+$T$ は $t$ に依らないことに注意して，共変微分を成分で書けば，
+\begin{align*}
+\mathrm{LHS}
+&=\text{(い)}+\text{(あ)}
+ -g^{ij}\partial_t(\partial_iT_{ja}-T_{ma}\Gamma^m_{ij}-T_{jm}\Gamma^m_{ia})\\
+&\quad+\frac12g^{ij}\partial_t(\partial_aT_{ij}-T_{mj}\Gamma^m_{ai}-T_{im}\Gamma^m_{aj})\\
+&=\text{(い)}+\text{(あ)}+g^{ij}T_{ma}\partial_t\Gamma^m_{ij}\\
+&\quad+g^{ij}T_{jm}\partial_t\Gamma^m_{ia}
+ -\frac12g^{ij}T_{mj}\partial_t\Gamma^m_{ai}
+ -\frac12g^{ij}T_{im}\partial_t\Gamma^m_{aj}\\
+&=\text{(い)}+\text{(あ)}+g^{ij}T_{ma}\partial_t\Gamma^m_{ij}.
+\end{align*}
+ただし，最後の等号では $g^{ij}=g^{ji}$，$T_{ij}=T_{ji}$，
+$\Gamma^m_{ia}=\Gamma^m_{ai}$ を用いた．
+
+ここで，$\Gamma^m_{ij}=g^{ml}g(\nabla_{\partial_i}\partial_j,\partial_l)$
+であるから，Leibniz rule により，
+\begin{align*}
+\partial_t\Gamma^m_{ij}
+&=-h^{ml}g(\nabla_{\partial_i}\partial_j,\partial_l)\\
+&\quad+g^{ml}h(\nabla_{\partial_i}\partial_j,\partial_l)\\
+&\quad+g^{ml}g((\partial_t\nabla)_{\partial_i}\partial_j,\partial_l).
+\end{align*}
+さらに Prop. 2.3.1 より，
+\begin{align*}
+\mathrm{LHS}
+&=\text{(い)}+\text{(あ)}\\
+&\quad+g^{ij}T_{ma}
+ \left(-h_{pq}g^{mp}g^{lq}g_{kl}\Gamma^k_{ij}
+       +g^{ml}h_{kl}\Gamma^k_{ij}\right)\\
+&\quad+\frac12g^{ij}g^{ml}T_{ma}
+ (\nabla_jh_{il}+\nabla_ih_{jl}-\nabla_lh_{ij})\\
+&=\text{(い)}+\text{(あ)}\\
+&\quad+g^{ij}T_{ma}
+ \left(-h_{pk}g^{mp}\Gamma^k_{ij}+g^{ml}h_{kl}\Gamma^k_{ij}\right)\\
+&\quad+\frac12g^{ij}g^{ml}T_{ma}\nabla_jh_{il}
+ +\frac12g^{ij}g^{ml}T_{ma}\nabla_ih_{jl}\\
+&\quad\underbrace{-\frac12g^{ij}g^{ml}T_{ma}\nabla_lh_{ij}}_{\text{(う)}}\\
+&=\text{(い)}+\text{(あ)}+\text{(う)}
+ +\underbrace{g^{ij}g^{ml}T_{ma}\nabla_ih_{jl}}_{\text{(え)}}.
+\end{align*}
+ここで，括弧内の2項は打ち消し合い，
+$\nabla_jh_{il}$ を含む項と $\nabla_ih_{jl}$ を含む項は dummy indices の付け替えにより一致する．
+
+一方で，RHS については，
+\begin{align*}
+\mathrm{RHS}
+&=-T_{ia}g^{ik}(\delta G(h))_k\\
+&\quad+g^{ik}g^{jl}h_{ij}
+ \left(\nabla_kT_{la}-\frac12\nabla_aT_{kl}\right)\\
+&=-T_{ia}g^{ik}
+ \left(-g^{lm}\nabla_lh_{mk}+\frac12g^{lm}\nabla_kh_{lm}\right)\\
+&\quad+g^{ik}g^{jl}h_{ij}\nabla_kT_{la}
+ -\frac12g^{ik}g^{jl}h_{ij}\nabla_aT_{kl}\\
+&=g^{ik}g^{lm}T_{ia}\nabla_lh_{mk}\\
+&\quad\underbrace{-\frac12g^{ik}g^{lm}T_{ia}\nabla_kh_{lm}}_{\text{(う)}}
+ +\underbrace{g^{ik}g^{jl}h_{ij}\nabla_kT_{la}}_{\text{(い)}}\\
+&\quad\underbrace{-\frac12g^{ik}g^{jl}h_{ij}\nabla_aT_{kl}}_{\text{(あ)}}\\
+&=\text{(う)}+\text{(い)}+\text{(あ)}
+ +\underbrace{g^{ik}g^{lm}T_{ia}\nabla_lh_{mk}}_{\text{(え)}}.
+\end{align*}
+したがって，$\mathrm{LHS}=\mathrm{RHS}$ である．
+\end{proof}
+
 \end{document}
