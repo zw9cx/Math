@@ -16,7 +16,7 @@
 \usepackage{tikz}
 \usepackage{xcolor}
 \usepackage{hyperref}
-\usetikzlibrary{intersections,calc,arrows.meta}
+\usetikzlibrary{intersections,calc,arrows.meta,patterns}
 
 
 \theoremstyle{definition}
@@ -56,6 +56,14 @@
 
 
 
+\newenvironment{addition}{\par\begingroup\color{blue}}{\par\endgroup}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\eb}{\bar\varepsilon}
+\newcommand{\ut}{\widetilde u}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Lop}{\mathcal L}
+
 \begin{document}
 
 
@@ -94,7 +102,7 @@
 \(\Om^+(u)\)を正相（positive phase），\(F(u)\)を自由境界（free boundary）という．主定理は以下の通りである（定義などはのちに述べる）；
 
 \begin{screen}
-  \begin{theorem}[Flatness implies \(C^{1,\alpha}\)]
+  \begin{theorem}[Flatness implies \(C^{1,\alpha}\)]\label{thm:flat}
     \(u\)を\(\Om=B_1\)における方程式\eqref{eq:DS-Omega}の粘性解とし，\(0\in F(u),\ g(0)=1,\ a_{ij}(0)=\delta_{ij}\)とする．もし，ある universal constant \(\overline{\varepsilon}>0\)が存在して，\(u\)のグラフが\(B_1\)において\(\overline{\varepsilon}\)- flat，すなわち
     \[(x_n-\overline{\varepsilon})^+\leq u(x)\leq (x_n+\overline{\varepsilon})^+\quad x\in B_1
     \]
@@ -106,22 +114,536 @@
 \end{screen}
 
 \begin{screen}
-    \begin{theorem}[Lipschitz implies \(C^{1,\alpha}\)]
+    \begin{theorem}[Lipschitz implies \(C^{1,\alpha}\)]\label{thm:lip}
       \(u\)を\eqref{eq:DS-Omega}の粘性解とし，\(0\in F(u),\ g(0)>0\)とする．もし\(F(u)\)が\(0\)のある近傍で Lipschitz 関数のグラフとなるならば，\(F(u)\)は\(0\)の（より小さい）近傍で\(C^{1,\alpha}\)である．
     \end{theorem}
   \end{screen}
 
 
 
+Main idea は improvement of flatness である．$B_1$ での $\ep$-flatness から，小さい ball $B_{r_0}$ におけるより良い flatness を得る．この性質の証明における key tool は Harnack type inequality である．
+% 原稿 p.3 の模式図
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9, every node/.style={font=\small}]
+
+\begin{scope}
+\draw (0,0)--(4,1); \draw (0,.65)--(4,1.65);
+\draw[thick] plot[smooth] coordinates{(0,.3)(.5,.55)(1,.48)(1.5,.8)(2,.73)(2.5,1.03)(3,.98)(4,1.4)} node[right]{$u$};
+\draw[<->] (-.15,0)--(-.15,.65) node[midway,left]{$\ep$};
+\draw[red!65,dashed] (2,.82) circle(.55); \node at (2,-.4) {in $B_1$};
+\end{scope}
+\draw[->,thick] (4.65,.85)--(5.35,.85);
+\begin{scope}[xshift=5.7cm]
+\draw (0,0)--(4,1); \draw (0,1.2)--(4,2.2);
+\draw[blue] (0,.45)--(4,1.45); \draw[blue] (0,.8)--(4,1.8);
+\draw[thick] plot[smooth] coordinates{(0,.6)(1,.94)(2,1.12)(3,1.47)(4,1.61)} node[right]{$u$};
+\draw[<->,blue] (-.12,.45)--(-.12,.8) node[midway,left]{$r_0\ep/2$};
+\node at (2,-.4) {in $B_{r_0}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
 \subsection{粘性解の定義や例}
+% 原稿 p.4--11
+$u:\Omega\subset\R^n\to\R$ に対して，$\Omega^+(u):=\{x\in\Omega;u(x)>0\}$ を positive phase，$F(u):=\partial\Omega^+(u)\cap\Omega$ を free boundary とする．
+\begin{screen}
+\begin{definition}[Touching by below]\label{def:touch}
+$u,\varphi\in C(\Omega)$ とする．
+\begin{enumerate}
+\item $\varphi$ touches $u$ by below (resp. above) at $x_0\in\Omega$ であるとは，$u(x_0)=\varphi(x_0)$ かつ $x_0$ のある近傍 $O$ において $u\geq\varphi$ (resp. $u\leq\varphi$) が成り立つことをいう．
+\item $O\setminus\{x_0\}$ で不等号が strict であるとき，strictly touches という．
+\end{enumerate}
+\end{definition}
+\end{screen}
+\begin{screen}
+\begin{definition}[Viscosity solution]\label{def:visc}
+$u\geq0$，$u\in C(\Omega)$ が \eqref{eq:DS-Omega} の viscosity solution であるとは，次を満たすことをいう；
+\begin{enumerate}
+\item $\sum_{i,j}a_{ij}u_{ij}=f$ in $\Omega^+(u)$ in the viscosity sense．すなわち $\varphi\in C^2(\Omega^+(u))$ が $x_0\in\Omega^+(u)$ で $u$ に下から（上から）接するとき，
+\[\sum_{i,j}a_{ij}(x_0)\varphi_{ij}(x_0)\leq f(x_0)\quad(\text{resp. }\geq).\]
+\item $\varphi\in C^2(\Omega)$，$\varphi^+$ が $x_0\in F(u)$ で $u$ に下から（上から）接し，$|\nabla\varphi(x_0)|\neq0$ ならば，
+\[|\nabla\varphi(x_0)|\leq g(x_0)\quad(\text{resp. }\geq).\]
+\end{enumerate}
+\end{definition}
+\end{screen}
+\begin{screen}
+\begin{definition}[Strict comparison subsolution]
+$v\in C^2(\Omega)$ が strict comparison subsolution (resp. supersolution) であるとは，
+\begin{enumerate}
+\item $\sum_{i,j}a_{ij}(x)v_{ij}>f$ (resp. $<$) in $\Omega^+(v)$，
+\item $x_0\in F(v)$ ならば $|\nabla v(x_0)|>g(x_0)$ (resp. $0<|\nabla v(x_0)|<g(x_0)$)
+\end{enumerate}
+が成り立つことをいう．
+\end{definition}
+\end{screen}
+Notice: implicit function theorem より，$F(v)$ は $C^2$-hypersurface である．
+\setcounter{lemma}{3}
+\begin{lemma}\label{lem:comparison}
+$u$ を solution，$v$ を strict subsolution とする．$u\geq v$ in $\Omega$ ならば，$u>v$ in $\Omega^+(v)\cup F(v)$．
+\end{lemma}
+\begin{proof} 定義より直ちに従う．\end{proof}
+\begin{addition}原稿では結論の集合が $\Omega^+(u)\cup F(u)$ と読めるが，comparison に必要なのは $v$ の positive phase と free boundary である．$F(v)$ で接触する場合，$v^+$ が $u$ に下から接する．もしその点が $u$ の零相の内部ならば，$\nabla v\neq0$ に矛盾する．\end{addition}
+$B_\rho(x_0)$ は ball，$B_\rho=B_\rho(0)$ とする．次元 $n$ のみに依存する正定数を universal constant という．
 
+次の classical Neumann problem の解の regularity を考える；
+\begin{equation}\label{eq:neumann}
+\begin{cases}
+\Delta\ut=0&\text{in }B_\rho\cap\{x_n>0\},\\
+\ut_n=0&\text{on }B_\rho\cap\{x_n=0\}.
+\end{cases}
+\end{equation}
+\setcounter{definition}{4}
+\begin{screen}
+\begin{definition}[Viscosity solution to \eqref{eq:neumann}]
+$\ut\in C(B_\rho\cap\{x_n\geq0\})$ とする．任意の quadratic polynomial $P$ が $\bar x$ で $\ut$ に下から（上から）接するとき，
+\begin{enumerate}
+\item $\bar x\in B_\rho\cap\{x_n>0\}$ ならば $\Delta P\leq0$ (resp. $\geq0$)，
+\item $\bar x\in B_\rho\cap\{x_n=0\}$ ならば $P_n(\bar x)\leq0$ (resp. $\geq0$)
+\end{enumerate}
+が成立するとき，$\ut$ を viscosity solution という．
+\end{definition}
+\end{screen}
+\begin{remark}
+Classical solution is viscosity solution．Taylor's theorem より $C^2$-function を test function として用いてもよい．また strictly touching な polynomial のみを考えれば十分である．実際，$P$ が $\bar x$ で下から接するとき，$P_\eta(x):=P(x)-\eta|x-\bar x|^2$ は strictly touching である．内部では
+\[\Delta P_\eta=\Delta P-2n\eta\leq0\]
+より $\Delta P\leq0$ を得る．境界では $(P_\eta)_n(\bar x)=P_n(\bar x)\leq0$ である．
+
+さらに (ii) を確かめるときは $\Delta P>0$ なる polynomial のみについて確かめれば十分である．実際，$P$ が $\bar x$ で下から接しているとし，$\eta>0$ に対して
+\[\widetilde P=P-\eta(x_n-\bar x_n)+C(\eta)(x_n-\bar x_n)^2\]
+とおく．$0\leq x_n-\bar x_n\leq\eta/C(\eta)$ では $\widetilde P\leq P$ であり，$\widetilde P$ も下から接する．$C(\eta)>0$ を十分大きくとれば $\Delta\widetilde P=\Delta P+2C(\eta)>0$ である．従って $\widetilde P_n(\bar x)=P_n(\bar x)-\eta\leq0$．$\eta>0$ は任意であった．上からの場合も同様である．
+\end{remark}
+\setcounter{lemma}{5}
+\begin{screen}
+\begin{lemma}\label{lem:neumann}
+Viscosity solution to \eqref{eq:neumann} is classical solution．特に $\ut\in C^\infty(B_\rho\cap\{x_n\geq0\})$ である．
+\end{lemma}
+\end{screen}
+\begin{proof}
+$x'=(x_1,\ldots,x_{n-1})$ として，
+\[u^*(x):=\begin{cases}\ut(x)&x_n\geq0,\\\ut(x',-x_n)&x_n<0\end{cases}\]
+とおく．実は $u^*$ は $B_\rho$ において harmonic in the viscosity sense である．
+
+$\bar x\in B_\rho$ で $P$ が $u^*$ に strictly by below に接しているとき，$\Delta P\leq0$ を示せばよい．$\bar x_n>0$ の場合は明らかである．$\bar x_n<0$ の場合，$Q(x):=P(x',-x_n)$ とおけば $Q$ は $(\bar x',-\bar x_n)$ で $\ut$ に下から接する．実際，鏡映によって
+\[u^*(x',-x_n)=u^*(x',x_n)\geq P(x',x_n)=Q(x',-x_n)\]
+となる．よって $\Delta P=\Delta Q\leq0$．
+
+以下 $\bar x_n=0$ とする．
+\[S(x):=\frac{P(x',x_n)+P(x',-x_n)}2\]
+とおくと，$\Delta S=\Delta P$，$S_n(x',0)=0$ であり，$S$ は $u^*$ に strictly by below に接する．実際，対称性より
+\[u^*(x)=\frac{u^*(x',x_n)+u^*(x',-x_n)}2>S(x)\quad(x\neq\bar x)\]
+が十分小さい対称な近傍で成立する．$S_\ep=S+\ep x_n$ ($\ep>0$) を考える．十分小さい閉半球 $K$ において
+\[c(\ep):=\min_K(u^*-S_\ep)\]
+とおけば，ある $x_\ep\in K$ で $S_\ep+c(\ep)$ が $u^*$ に下から接する．
+% 原稿 p.10 の模式図
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9, every node/.style={font=\small}]
+
+\draw[->] (-2,0)--(3,0) node[right]{$x_n$};
+\draw[thick,domain=-1.7:2.4,samples=80] plot(\x,{.65+.27*\x*\x}) node[right]{$u^*$};
+\draw[red!75!black,domain=-1.7:2.4] plot(\x,{.65+.15*\x*\x+.24*\x}) node[right]{$S_\ep$};
+\draw[red!75!black,dashed,domain=-1.7:2.4] plot(\x,{.53+.15*\x*\x+.24*\x}) node[right]{$S_\ep+c(\ep)$};
+\fill (0,0) circle(1.5pt) node[below]{$\bar x$};
+\draw[dotted] (1,0) node[below]{$x_\ep$} -- (1,.92); \fill (1,.92) circle(1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\begin{addition}Strict touching より，$K$ の球面部分では $u^*-S$ の最小値が正である．従って $\ep$ を十分小さくすれば接触点は球面部分にない．ここでは $K\subset\{x_n\geq0\}$ としている．\end{addition}
+$x_\ep\in\{x_n=0\}$ ならば $(S_\ep)_n(x_\ep)\leq0$ だが，$(S_\ep)_n=S_n+\ep=\ep>0$ となり矛盾．よって $x_\ep$ は内部にあり，$\Delta P=\Delta S=\Delta S_\ep\leq0$．上からの場合は $S_\ep=S-\ep x_n$ に対して同じ議論をすればよい．
+
+以上より $u^*$ は viscosity sense で harmonic である．これが classical sense でも成立することを示す．$x_0\in B_\rho$，$0<r<\dist(x_0,\partial B_\rho)$ に対して
+\[\begin{cases}\Delta h=0&\text{in }B_r(x_0),\\h=u^*&\text{on }\partial B_r(x_0)\end{cases}\]
+なる $h\in C^2(B_r(x_0))\cap C(\overline B_r(x_0))$ をとる．$v=u^*-h$ とおく．もしある点で $v>0$ ならば $M:=\max_{\overline B_r(x_0)}v>0$ は内部で達成される．十分小さい $\ep>0$ に対し $v(x)+\ep|x-x_0|^2$ も内部の点 $x_\ep$ で最大値 $C(\ep)$ を達成する．このとき
+\[u^*(x)\leq h(x)-\ep|x-x_0|^2+C(\ep)\]
+であり，右辺は $x_\ep$ で上から接する．従って
+\[0\leq\Delta(h-\ep|x-x_0|^2+C(\ep))=-2n\ep<0\]
+となり矛盾．よって $u^*\leq h$．逆向きも同様である．
+\end{proof}
 \subsection{Harnack 型不等式}
+% 原稿 p.12--21
+\begin{equation}\label{eq:hproblem}
+\begin{cases}\sum_{i,j}a_{ij}(x)u_{ij}=f&\text{in }\Omega^+(u),\\|\nabla u|=g&\text{on }F(u)\end{cases}
+\end{equation}
+の解に対し，次の仮定の下で Harnack 型の不等式を導出する；
+\begin{equation}\label{eq:small}
+\|f\|_\infty\leq\ep^2,\quad\|g-1\|_\infty\leq\ep^2,\quad\|a_{ij}-\delta_{ij}\|_\infty\leq\ep,\qquad0<\ep<1.
+\end{equation}
+\begin{screen}
+\begin{theorem}[Harnack inequality]\label{thm:harnack}
+ある universal constant $\eb>0$ が存在し，$u$ が \eqref{eq:hproblem}, \eqref{eq:small} の解であって，$x_0\in\Omega^+(u)\cup F(u)$ に対し
+\begin{equation}\label{eq:strip}
+(x_n+a_0)^+\leq u(x)\leq(x_n+b_0)^+\quad\text{in }B_r(x_0)\subset\Omega,
+\qquad b_0-a_0\leq\ep r,\quad\ep\leq\eb
+\end{equation}
+を満たすならば，
+\[(x_n+a_1)^+\leq u(x)\leq(x_n+b_1)^+\quad\text{in }B_{r/20}(x_0)\]
+であり，$a_0\leq a_1\leq b_1\leq b_0$，$b_1-a_1\leq(1-c)\ep r$ となる．$c$ は universal constant である．
+\end{theorem}
+\end{screen}
+% 原稿 p.12 の模式図
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9, every node/.style={font=\small}]
 
+\draw[->] (-3,0)--(3.5,0) node[right]{$x_n$};
+\draw (-2.8,.4)--(2.8,2.4); \draw (-2.8,1.25)--(2.8,3.25);
+\draw[thick] plot[smooth] coordinates{(-2.8,.85)(-2,1.35)(-1.2,1.28)(-.5,1.7)(0,1.85)(.5,2.05)(1.3,2.15)(2,2.65)(2.8,2.85)} node[right]{$u$};
+\draw[red!70!black] (-.55,1.48)--(.55,1.87); \draw[red!70!black] (-.55,1.88)--(.55,2.27);
+\foreach \x in {-2.5,2.5,-.55,.55}{\draw[dashed,gray] (\x,0)--(\x,3.05);}
+\draw[<->] (3,2.47)--(3,3.32) node[midway,right]{$\ep r$};
+\draw[<->,red!70!black] (.75,1.94)--(.75,2.34) node[midway,right]{$(1-c)\ep r$};
+\fill (0,0) circle(1.3pt) node[below]{$x_0$};
+\draw[<->] (-2.5,-.45)--(2.5,-.45) node[midway,below]{$B_r(x_0)$};
+\draw[<->,red!70!black] (-.55,-.15)--(.55,-.15) node[midway,above]{$B_{r/20}(x_0)$};
+\end{tikzpicture}
+\end{center}
+
+ひとまず証明は後回しにして，得られる系を述べる．$u$ が \eqref{eq:strip} を $r=1$ として満たすとする．Theorem \ref{thm:harnack} を繰り返し適用することで
+\[(x_n+a_m)^+\leq u(x)\leq(x_n+b_m)^+\quad\text{in }B_{20^{-m}}(x_0),\qquad b_m-a_m\leq(1-c)^m\ep\]
+が，$(1-c)^m20^m\ep\leq\eb$ を満たす $m$ に対して成立する．このとき
+\[\ut_\ep(x):=\frac{u(x)-x_n}{\ep}\quad\text{in }(\Omega^+(u)\cup F(u))\cap B_{20^{-m}}(x_0)\]
+の oscillation は $(1-c)^m$ 以下である．$20^{-\gamma}=1-c$ なる $\gamma>0$ をとる．
+\setcounter{cor}{1}
+\begin{screen}
+\begin{cor}\label{cor:holder}
+$u$ が \eqref{eq:hproblem}, \eqref{eq:small} の解であって，\eqref{eq:strip} を $r=1$ として満たすならば，
+\[|\ut_\ep(x)-\ut_\ep(x_0)|\leq C|x-x_0|^\gamma\]
+が $x\in(\Omega^+(u)\cup F(u))\cap B_1(x_0)$，$|x-x_0|\geq\ep/\eb$ に対して成り立つ．
+\end{cor}
+\end{screen}
+\begin{proof}
+$\rho:=|x-x_0|\geq\ep/\eb$ とする．$20^{-(m+1)}<\rho\leq20^{-m}$ なる $m$ をとれば，$20^m\ep\leq\eb$ であるから $(1-c)^m20^m\ep\leq\eb$．先の議論より
+\[|\ut_\ep(x)-\ut_\ep(x_0)|\leq(1-c)^m=(20^{-m})^\gamma\leq20^\gamma\rho^\gamma.\]
+\end{proof}
+\setcounter{lemma}{2}
+\begin{screen}
+\begin{lemma}\label{lem:barrier}
+ある $\eb>0$ が存在し，$0<\ep\leq\eb$，$u$ が $B_1$ における \eqref{eq:hproblem}, \eqref{eq:small} の解であって
+\[p(x)^+\leq u(x)\leq(p(x)+\ep)^+\quad(x\in B_1),\qquad p(x)=x_n+\sigma,\quad |\sigma|<1/10\]
+を満たすとする．$\bar x=\frac15e_n$ として，
+\[u(\bar x)\geq(p(\bar x)+\ep/2)^+\quad\Longrightarrow\quad u\geq(p+c\ep)^+\quad\text{in }\overline B_{1/2},\]
+また
+\[u(\bar x)\leq(p(\bar x)+\ep/2)^+\quad\Longrightarrow\quad u\leq(p+(1-c)\ep)^+\quad\text{in }\overline B_{1/2}\]
+が成り立つ．ここに $0<c<1$ は universal constant である．
+\end{lemma}
+\end{screen}
+\begin{proof}
+First statement を証明する．仮定より $u\geq p$ in $B_1$．Annulus $A:=B_{3/4}(\bar x)\setminus\overline B_{1/20}(\bar x)$ 上で
+\[w(x)=C\left(|x-\bar x|^{-\gamma}-(3/4)^{-\gamma}\right)\]
+と定める．$\gamma$ が決まった後，$C$ は $w=0$ on $\partial B_{3/4}(\bar x)$，$w=1$ on $\partial B_{1/20}(\bar x)$ を満たすように定める．$\Lop:=\sum a_{ij}D_{ij}$ とおく．$\|a_{ij}-\delta_{ij}\|_\infty\leq\ep$ より，$\ep$ を小さくとれば一様楕円型である．また，$\gamma$ を universal かつ
+\[\Lop w\geq\delta>0\quad\text{in }A\]
+なるように選ぶことができる．実際，$z=x-\bar x$，$s=|z|$ とおくと
+\begin{align*}
+w_i&=-C\gamma s^{-\gamma-2}z_i,\\
+w_{ij}&=C\gamma(\gamma+2)s^{-\gamma-4}z_iz_j-C\gamma s^{-\gamma-2}\delta_{ij},\\
+\Delta w&=C\gamma(\gamma+2-n)s^{-\gamma-2},\\
+\Lop w&=C\gamma s^{-\gamma-2}\left((\gamma+2)\frac{\sum a_{ij}z_iz_j}{s^2}-\sum_i a_{ii}\right).
+\end{align*}
+\begin{addition}成分ごとの仮定から $|\sum(a_{ij}-\delta_{ij})z_iz_j|\leq n\ep s^2$，$|\sum(a_{ii}-1)|\leq n\ep$ である．従って
+\[\Lop w\geq C\gamma s^{-\gamma-2}\{\gamma+2-n-n\ep(\gamma+3)\}.\]
+原稿の誤差評価には次元定数が省かれているため，上のように補正した．$\gamma>\max\{0,n-2\}$ を固定し，$\eb$ を十分小さくとればよい．\end{addition}
+$w\equiv1$ in $B_{1/20}(\bar x)$ となるように拡張しておく．$|\sigma|<1/10$ より $B_{1/10}(\bar x)\subset B_1^+(u)$ であり，$\overline B_{1/2}\subset B_{3/4}(\bar x)\Subset B_1$ も成立する．
+
+$u-p\geq0$ かつ $\Lop(u-p)=f$ in $B_{1/10}(\bar x)$ であるから，Harnack の不等式（G--T Theorems 9.20, 9.22）より
+\begin{align*}
+u(x)-p(x)&\geq c(u(\bar x)-p(\bar x))-C\|f\|_\infty\\
+&\geq c\ep/2-C\ep^2\geq c_0\ep\quad\text{in }\overline B_{1/20}(\bar x).
+\end{align*}
+Set
+\[v(x):=p(x)+c_0\ep(w(x)-1),\qquad v_t(x):=v(x)+t.\]
+$\eb$ を十分小さくとれば $\Lop v_t\geq c_0\delta\ep>\ep^2$ in $A$．また $v_0\leq p\leq u$ in $\overline B_{3/4}(\bar x)$．$\bar t$ を $v_t\leq u$ in $\overline B_{3/4}(\bar x)$ なる $t$ の最大のものとする．もし $\bar t\geq c_0\ep$ が示されれば，
+\[u\geq v_{\bar t}\geq p+c_0\ep w\geq p+c_0c_2\ep\quad\text{in }\overline B_{1/2}\]
+となり結論を得る．ここに $c_2=\min_{\overline B_{1/2}}w>0$ は universal．
+
+以下 $\bar t<c_0\ep$ として矛盾を導く．$\bar t$ の定義よりある $\widehat x\in\overline B_{3/4}(\bar x)$ で $v_{\bar t}(\widehat x)=u(\widehat x)$ となる．実は $\widehat x\in\overline B_{1/20}(\bar x)$ となる．これが示されれば $w=1$ より
+\[u(\widehat x)=p(\widehat x)+\bar t<p(\widehat x)+c_0\ep\]
+となり，Harnack の不等式に矛盾する．
+
+まず $w=0$ on $\partial B_{3/4}(\bar x)$ であるから $v_{\bar t}=p-c_0\ep+\bar t<u$ on $\partial B_{3/4}(\bar x)$．従って $\widehat x$ は外側の境界にない．以下 $\widehat x\notin A$ を示す．既にみた通り $\Lop v_{\bar t}>f$ in $A$ であり，
+\[|\nabla v_{\bar t}|\geq|(v_{\bar t})_n|=|1+c_0\ep w_n|.\]
+$w$ は $\bar x$ に関して radially symmetric であるから，$\nu_x=(\bar x-x)/|x-\bar x|$ とおけば $w_n=|\nabla w|\nu_x\cdot e_n$ である．Direct calculation より $|\nabla w|\geq c$ on $A$．さらに $v_{\bar t}\leq0$ ならば $p\leq c_0\ep$ であるから，$\eb$ を十分小さくとれば
+\[\{v_{\bar t}\leq0\}\cap A\subset\{x_n\leq-\sigma+c_0\ep\}\subset\{x_n<3/20\}.\]
+$\bar x_n=1/5$ より $\nu_x\cdot e_n$ はこの集合上で正の universal constant によって下から評価される．従って $|\nabla v_{\bar t}|\geq1+c_3\ep>1+\ep^2\geq g$ on $F(v_{\bar t})\cap A$．ゆえに $v_{\bar t}$ は $A$ で strict subsolution である．Lemma \ref{lem:comparison} より接触点は $A$ の positive phase と free boundary には存在しない．もし $\widehat x\in A$ ならば $0\leq u(\widehat x)=v_{\bar t}(\widehat x)\leq0$ より $v_{\bar t}(\widehat x)=0$．しかも $(v_{\bar t})_n(\widehat x)>0$ であるから $\widehat x\in F(v_{\bar t})$ となり矛盾．以上より $\widehat x\in\overline B_{1/20}(\bar x)$ である．
+\end{proof}
+\begin{addition}原稿は first statement の証明のみである．Second statement の証明はここでは追加しない．\end{addition}
+\begin{proof}[\textbf{Proof of Theorem \ref{thm:harnack}}]
+一般性を失うことなく $x_0=0$，$r=1$ としてよい．
+\begin{addition}ここでは $B_r(x_0)$ を $B_1$ に移す際，$U(y)=u(x_0+ry)/r$ とする．平面の定数項は $(x_{0,n}+a_0)/r$，$(x_{0,n}+b_0)/r$ に変わり，右辺は $rf(x_0+ry)$ となる．$r\leq1$ の場合は smallness が保たれる．一般の $r$ に対しては対応する scaled smallness が必要である．\end{addition}
+$p(x):=x_n+a_0$，$\delta=b_0-a_0\leq\ep$ とおけば
+\[p(x)^+\leq u(x)\leq(p(x)+\delta)^+\leq(p(x)+\ep)^+\quad\text{in }B_1.\]
+$|a_0|<1/10$ のとき，$\bar x=\frac15e_n$ に対し次の二つの場合を考える．
+\begin{enumerate}
+\item $u(\bar x)\geq(p(\bar x)+\ep/2)^+$ のとき，$p(\bar x)>0$ より $\delta\geq\ep/2$．Lemma \ref{lem:barrier} より $u\geq(p+c\ep)^+$ in $B_{1/2}$．$c\leq1/2$ として，$a_1=a_0+c\ep$，$b_1=b_0$ とおけばよい．
+\item $u(\bar x)\leq(p(\bar x)+\ep/2)^+$ のとき，Lemma \ref{lem:barrier} より $u\leq(p+(1-c)\ep)^+$ in $B_{1/2}$．$a_1=a_0$，$b_1=\min\{a_0+(1-c)\ep,b_0\}$ とおけばよい．
+\end{enumerate}
+以下 $|a_0|\geq1/10$ とする．$a_0\leq-1/10$ ならば $\eb$ を十分小さくとることにより $0\in\operatorname{int}\{u=0\}$ となり仮定に矛盾する．$a_0\geq1/10$ ならば $B_{1/10}\subset B_1^+(u)$ である．$(u-p)(0)\geq\ep/2$ のとき，Harnack の不等式より
+\[u(x)-p(x)\geq c(u-p)(0)-C\ep^2\geq c\ep/4\quad\text{in }B_{1/20}.\]
+従って下からの平面を持ち上げることができる．$(u-p)(0)\leq\ep/2$ のとき，$\ep-(u-p)$ に同様の議論を適用すれば
+\[\ep-(u-p)\geq c\ep/4\quad\text{in }B_{1/20}\]
+となる．以上より結論を得る．
+\end{proof}
 \subsection{平坦性の改善}
+% 原稿 p.22--35
+\begin{screen}
+\begin{lemma}\label{lem:improvement}
+$u$ を \eqref{eq:hproblem} の $B_1$ における解とし，
+\[(x_n-\ep)^+\leq u(x)\leq(x_n+\ep)^+\quad\text{in }B_1,\qquad 0\in F(u)\]
+を満たすとする．\textcolor{blue}{さらに \eqref{eq:small} を仮定する．}
+ある universal constant $r_0>0$ が存在し，任意の $r\in(0,r_0]$ に対して $r$ に依存する $\ep_0>0$ が存在して，$0<\ep\leq\ep_0$ ならば
+\[ (x\cdot\nu-r\ep/2)^+\leq u(x)\leq(x\cdot\nu+r\ep/2)^+\quad\text{in }B_r\]
+となる．ここに $|\nu|=1$，$|\nu-e_n|\leq C\ep$ であり，$C$ は universal constant である．
+\end{lemma}
+\end{screen}
+\begin{proof}
+Notation: $\Omega_\rho(u):=(B_1^+(u)\cup F(u))\cap B_\rho$ とする．証明を 3 steps に分ける．
 
+\medskip
+\noindent\underline{Step 1. Compactness.}
+
+$r_0$ は後で決めることにして，$r\leq r_0$ を fix する．Lemma \ref{lem:improvement} が成り立たないとして矛盾を導く．このとき $\ep_k\to0$ と
+\[\begin{cases}\sum_{i,j}a^k_{ij}(x)(u_k)_{ij}=f_k&\text{in }B_1^+(u_k),\\|\nabla u_k|=g_k&\text{on }F(u_k)\end{cases}\]
+の解 $u_k$ であって
+\[(x_n-\ep_k)^+\leq u_k(x)\leq(x_n+\ep_k)^+\quad(x\in B_1),\qquad 0\in F(u_k)\]
+を満たすが，Lemma \ref{lem:improvement} の結論が成立しないものがとれる．
+\begin{addition}係数についても $\|a^k_{ij}-\delta_{ij}\|_\infty\leq\ep_k$，$\|f_k\|_\infty\leq\ep_k^2$，$\|g_k-1\|_\infty\leq\ep_k^2$ が成立する．原稿では Lemma 4.1 の仮定に明記されていないが，以下で用いるため補った．\end{addition}
+\[\ut_k(x):=\frac{u_k(x)-x_n}{\ep_k},\qquad x\in\Omega_1(u_k)\]
+とおくと，$-1\leq\ut_k(x)\leq1$ である．Corollary \ref{cor:holder} より
+\begin{equation}\label{eq:asymptotic-holder}
+|\ut_k(x)-\ut_k(y)|\leq C|x-y|^\gamma\qquad
+\left(x,y\in\Omega_{1/2}(u_k),\quad |x-y|\geq\ep_k/\eb\right)
+\end{equation}
+を満たす．$C$ は universal constant である．
+\begin{addition}厳密には各 $x\in\Omega_{1/2}(u_k)$ を中心とする $B_{1/2}(x)$ に対し，幅 $2\ep_k$ の strip を用いて Corollary \ref{cor:holder} を適用する．この際の下限は定数倍 $C_0\ep_k/\eb$ となるが，以下の極限の議論に影響しない．距離が $1/2$ 以上の場合は $|\ut_k|\leq1$ より評価できる．\end{addition}
+
+\medskip
+\noindent\underline{Claim 1.} $F(u_k)\to B_1\cap\{x_n=0\}$ in the Hausdorff distance.
+
+$P:=B_1\cap\{x_n=0\}$ とおく．Hausdorff distance は
+\[d_H(F(u_k),P)=\max\left\{\sup_{x\in F(u_k)}\dist(x,P),\ \sup_{y\in P}\dist(y,F(u_k))\right\}\]
+であることに注意する．
+\begin{enumerate}
+\item $x_n>\ep_k$ ならば $u_k(x)>0$ である．一方 $x_n<-\ep_k$ ならば $u_k=0$ であるから，
+\[F(u_k)\subset B_1\cap\{|x_n|\leq\ep_k\}.\]
+従って任意の $x=(x',x_n)\in F(u_k)$ に対して
+\[\dist(x,P)\leq|x-(x',0)|\leq\ep_k\to0\]
+が一様に成立する．
+\item $y\in P$ とする．$y\notin F(u_k)$ としてよい．$B_1$ は positive phase，free boundary，零相の内部に分解されることに注意する．$y=(y',0)\in\operatorname{int}\{u_k>0\}$ のとき，
+\[(\sqrt{1-4\ep_k^2}\,y',-2\ep_k)\in B_1\cap\{x_n<-\ep_k\}\subset\operatorname{int}\{u_k=0\}.\]
+曲線 $\{(\sqrt{1-t^2}\,y',-t);\ 0\leq t\leq2\ep_k\}$ の連続性から，ある $t_k\in[0,2\ep_k]$ に対して $(\sqrt{1-t_k^2}\,y',-t_k)\in F(u_k)$ となる．従って
+\begin{align*}
+\dist(y,F(u_k))&\leq|(y',0)-(\sqrt{1-t_k^2}\,y',-t_k)|\\
+&\leq1-\sqrt{1-t_k^2}+t_k\\
+&\leq1-\sqrt{1-4\ep_k^2}+2\ep_k.
+\end{align*}
+$y\in\operatorname{int}\{u_k=0\}$ のときは $(\sqrt{1-4\ep_k^2}\,y',2\ep_k)$ を考えて同じことをする．従って
+\[\sup_{y\in P}\dist(y,F(u_k))\leq1-\sqrt{1-4\ep_k^2}+2\ep_k\longrightarrow0.\]
+\end{enumerate}
+以上で Claim 1 の証明が終わった．
+% 原稿 p.24 の模式図
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9, every node/.style={font=\small}]
+
+\draw (0,0) circle(2);
+\begin{scope}\clip (0,0) circle(2);
+\draw[gray] (-2.2,.38)--(2.2,.38); \draw[gray] (-2.2,-.38)--(2.2,-.38);
+\draw[dashed] (-2.2,0)--(2.2,0);
+\draw[blue,thick] plot[domain=-2:2,samples=100] (\x,{.19*sin(230*\x)});
+\node[blue] at (0,1.2) {$u_k>0$}; \node[blue] at (0,-1.2) {$u_k=0$};
+\draw[red!75!black,->] (-1,0)--(-1,.25); \fill[red!75!black] (-1,0) circle(1.4pt);
+\draw[red!75!black,->] (1.92,0) .. controls (1.91,-.25) and (1.78,-.45) .. (1.65,-.65);
+\fill[red!75!black] (1.92,0) circle(1.4pt);
+\end{scope}
+\node[right] at (2,.38) {$x_n=\ep_k$}; \node[right] at (2,0) {$x_n=0$}; \node[right] at (2,-.38) {$x_n=-\ep_k$};
+\node[blue] at (-2.7,.72) {$F(u_k)$}; \draw[blue,->] (-2.35,.6)--(-1.65,.08);
+\end{tikzpicture}
+\end{center}
+
+
+\medskip
+\noindent\underline{Claim 2.} Graph of $\ut_k$ over $\Omega_{1/2}(u_k)$ converges (up to subsequence) to graph of a H\"older continuous function $\ut$ over $B_{1/2}\cap\{x_n\geq0\}$ in the Hausdorff distance．
+
+まず $\Omega_{1/2}(u_k)\xrightarrow{d_H}B_{1/2}\cap\{x_n\geq0\}$ である．先程とほとんど同様である．
+\begin{enumerate}
+\item $x=(x',x_n)\in\Omega_{1/2}(u_k)$ を任意にとれば，$\Omega_{1/2}(u_k)\subset B_{1/2}\cap\{x_n\geq-\ep_k\}$ であることに注意して，
+\begin{align*}
+&\sup_{x\in\Omega_{1/2}(u_k)}\dist(x,B_{1/2}\cap\{x_n\geq0\})\\
+&\quad\leq\sup_{x\in\Omega_{1/2}(u_k)\cap\{-\ep_k\leq x_n<0\}}|x-(x',0)|\leq\ep_k\to0.
+\end{align*}
+\item $x=(x',x_n)\in B_{1/2}\cap\{x_n\geq0\}$ を任意にとれば，$B_{1/2}\cap\{x_n>\ep_k\}\subset\Omega_{1/2}(u_k)$ に注意して，
+\begin{align*}
+&\sup_{x\in B_{1/2}\cap\{x_n\geq0\}}\dist(x,\Omega_{1/2}(u_k))\\
+&\quad\leq\sup_{x\in B_{1/2}\cap\{x_n\geq0\}}\dist(x,B_{1/2}\cap\{x_n>\ep_k\})\longrightarrow0.
+\end{align*}
+\begin{addition}原稿では最後の距離を $\ep_k$ 以下と評価しているが，球面付近では単純な鉛直移動はできない．例えば $z_k=(1-6\ep_k)x+2\ep_ke_n$ とおけば，十分大きい $k$ に対して $z_k\in B_{1/2}\cap\{x_n>\ep_k\}$ であり，$|z_k-x|\leq5\ep_k$ である．従って収束が従う．\end{addition}
+\end{enumerate}
+
+$D:=B_{1/2}\cap\{x_n\geq0\}$ とする．$\ut$ を構成する．$\{q_i\}_{i=1}^\infty$ を $D$ の可算稠密部分集合とし，$\ut(q_i)$ を定める．$\Omega_{1/2}(u_k)\xrightarrow{d_H}D$ より，$q_{i,k}\in\Omega_{1/2}(u_k)$ であって $q_{i,k}\to q_i$ なるものがとれる．
+
+（Hausdorff convergence の一般論：$A_k\xrightarrow{d_H}A$，$a\in A$ のとき，$a_k\in A_k$，$a_k\to a$ なる列が存在する．実際 $\dist(a,A_k)\to0$ より，$|a-a_k|<\dist(a,A_k)+1/k$ なる $a_k$ を選べばよい．）
+
+各 $i=1,2,\ldots$ に対して $|\ut_k(q_{i,k})|\leq1$ が成立する．$i=1$ に対して部分列 $(k_{1,\ell})_\ell$ をとり，$\ut_{k_{1,\ell}}(q_{1,k_{1,\ell}})\to v_1$ とする．$i=2$ に対して更なる部分列 $(k_{2,\ell})_\ell$ をとり，$\ut_{k_{2,\ell}}(q_{2,k_{2,\ell}})\to v_2$ とする．これを繰り返し，対角部分列 $(k_{\ell,\ell})_\ell$ をとる．新たに $k$ とかけば，各 $i$ に対して $\ut_k(q_{i,k})\to v_i$ となる．そこで $\ut(q_i):=v_i$ と定める．
+
+$\ut$ は $\{q_i\}$ 上で H\"older 型評価を満たす．実際 $i\neq j$ に対し $q_{i,k}-q_{j,k}\to q_i-q_j\neq0$ であるから，十分大きい $k$ に対し \eqref{eq:asymptotic-holder} が適用できる．よって
+\[|\ut_k(q_{i,k})-\ut_k(q_{j,k})|\leq C|q_{i,k}-q_{j,k}|^\gamma.\]
+$k\to\infty$ として $|\ut(q_i)-\ut(q_j)|\leq C|q_i-q_j|^\gamma$ を得る．$x\in D$ に対し $q_{i_j}\to x$ なる列をとって
+\[\ut(x):=\lim_{j\to\infty}\ut(q_{i_j})\]
+と定める．Cauchy 列であること及び well-definedness は H\"older 評価からわかる．また $\ut$ は H\"older 連続である．
+
+$x_k\in\Omega_{1/2}(u_k)$，$x_k\to x\in D$ のとき，$\ut_k(x_k)\to\ut(x)$ である．実際 $\eta>0$ に対し $0<|q_i-x|<\eta$ なる $q_i$ を一つとる．$q_{i,k}\to q_i$ なる $q_{i,k}\in\Omega_{1/2}(u_k)$ に対して
+\begin{align*}
+|\ut_k(x_k)-\ut(x)|&\leq|\ut_k(x_k)-\ut_k(q_{i,k})|\\
+&\quad+|\ut_k(q_{i,k})-\ut(q_i)|+|\ut(q_i)-\ut(x)|\\
+&\leq C|x_k-q_{i,k}|^\gamma+|\ut_k(q_{i,k})-\ut(q_i)|+C|q_i-x|^\gamma
+\end{align*}
+が十分大きい $k$ に対して成立する．従って $\limsup_{k\to\infty}|\ut_k(x_k)-\ut(x)|\leq2C\eta^\gamma$．$\eta>0$ は任意であった．
+
+Claim 2 を証明する．
+\[G_k:=\{(x,\ut_k(x));\ x\in\Omega_{1/2}(u_k)\},\qquad G:=\{(x,\ut(x));\ x\in D\}\]
+とおく．$d_H(G_k,G)\not\to0$ と仮定して矛盾を導く．
+\begin{enumerate}
+\item ある $\eta_0>0$ と $x_k\in\Omega_{1/2}(u_k)$ が存在して，任意の $y\in D$ に対し
+\[|(x_k,\ut_k(x_k))-(y,\ut(y))|\geq\eta_0\]
+とする（本当は部分列だが簡単のため同じ記号でかく）．有界列であるから更なる部分列をとり，$x_k\to x\in\overline D$ とできる．$x\in D$ のときは $y=x$ とすれば先の議論より矛盾する．$|x|=1/2$ のとき，$\tau>0$ を十分小さくとり $y=(1-\tau)x\in D$ とする．$y_k\to y$ なる $y_k\in\Omega_{1/2}(u_k)$ をとると，
+\begin{align*}
+&|(x_k,\ut_k(x_k))-(y,\ut(y))|\\
+&\quad\leq|x_k-x|+|x-y|+|\ut_k(x_k)-\ut_k(y_k)|+|\ut_k(y_k)-\ut(y)|\\
+&\quad\leq|x_k-x|+\tau/2+C|x_k-y_k|^\gamma+|\ut_k(y_k)-\ut(y)|.
+\end{align*}
+従って $\limsup$ は $\tau/2+C(\tau/2)^\gamma$ 以下である．$\tau$ を十分小さくとれば矛盾する．
+\item ある $\eta_0>0$ と $x_k\in D$ が存在して，任意の $y_k\in\Omega_{1/2}(u_k)$ に対し
+\[|(x_k,\ut(x_k))-(y_k,\ut_k(y_k))|\geq\eta_0\]
+とする．更なる部分列をとって $x_k\to x\in\overline D$ とできる．$x\in D$ のときは $y_k\to x$ なる $y_k\in\Omega_{1/2}(u_k)$ に対して
+\[\eta_0\leq |x_k-y_k|+C|x_k-x|^\gamma+|\ut(x)-\ut_k(y_k)|\to0\]
+となり矛盾．$|x|=1/2$ のときは $y=(1-\tau)x$ とし，$y_k\to y$ なる $y_k\in\Omega_{1/2}(u_k)$ に対して
+\begin{align*}
+\eta_0&\leq |x_k-x|+\tau/2+|\ut(x_k)-\ut(y)|+|\ut(y)-\ut_k(y_k)|+|y-y_k|\\
+&\leq|x_k-x|+\tau/2+C(|x_k-x|+\tau/2)^\gamma+|\ut(y)-\ut_k(y_k)|+|y-y_k|.
+\end{align*}
+$k\to\infty$ とすれば $\eta_0\leq\tau/2+C(\tau/2)^\gamma$ となり，$\tau$ を十分小さくとれば矛盾する．
+\end{enumerate}
+以上より $G_k\xrightarrow{d_H}G$ である．（Step 1 終わり．）
+
+\medskip
+\noindent\underline{Step 2. Limiting solution.}
+
+$\ut$ は
+\[\begin{cases}\Delta\ut=0&\text{in }B_{1/2}\cap\{x_n>0\},\\\ut_n=0&\text{on }B_{1/2}\cap\{x_n=0\}\end{cases}\]
+の viscosity solution であることを示す．
+
+これは heuristic には次のように理解できる；$u_k=x_n+\ep_k\ut_k$ より，
+\[\sum_{i,j}a^k_{ij}(\ut_k)_{ij}=\frac{f_k}{\ep_k}\quad\text{in }B_1^+(u_k).\]
+形式的に $k\to\infty$ とすれば $\sum_{i,j}\delta_{ij}\ut_{ij}=0$ であり，$\Delta\ut=0$ in $B_{1/2}\cap\{x_n>0\}$ となる．また
+\[|\nabla u_k|^2=|e_n+\ep_k\nabla\ut_k|^2=1+2\ep_k(\ut_k)_n+\ep_k^2|\nabla\ut_k|^2\quad\text{on }F(u_k).\]
+$g_k^2=1+O(\ep_k^2)$ であるから，$\ep_k$ に関する 1 次の order を見ると $\ut_n=0$ in $B_{1/2}\cap\{x_n=0\}$ でなければならない．
+
+$P$ を $\bar x\in D$ で $\ut$ に strictly by below に接する quadratic polynomial とする．次の二つを示せば十分である；
+\begin{enumerate}
+\item $\bar x\in B_{1/2}\cap\{x_n>0\}$ ならば $\Delta P\leq0$．
+\item $\bar x\in B_{1/2}\cap\{x_n=0\}$ ならば $P_n(\bar x)\leq0$．
+\end{enumerate}
+$\Omega_{1/2}(u_k)\xrightarrow{d_H}D$ より $x_k\in\Omega_{1/2}(u_k)$，$x_k\to\bar x$ であって，$c_k:=\ut_k(x_k)-P(x_k)$ とおけば $c_k\to0$ かつ $\ut_k\geq P+c_k$ in a neighborhood of $x_k$ relative to $\Omega_{1/2}(u_k)$ なるものがとれる．
+
+実際，$\ut-P$ は $\bar x$ で strict minimum を達成するから，十分小さい $s>0$ に対して $\ut(x)>P(x)$ in $D\cap\{0<|x-\bar x|\leq s\}$ である．$\ut_k-P$ が $\overline B_s(\bar x)\cap\Omega_{1/2}(u_k)$ 上で最小値をとる点を $x_k$ とする．
+\begin{addition}$\overline B_s(\bar x)\Subset B_{1/2}$ となるように $s$ を選ぶ．$\Omega_{1/2}(u_k)=B_{1/2}\cap\overline{B_1^+(u_k)}$（閉包は $B_1$ における相対閉包）であるから，上の共通部分は compact であり，最小値が達成される．\end{addition}
+$x_k\to\bar x$ を示す．そうでないとして矛盾を導く．$y_k\to\bar x$ なる $y_k\in\overline B_s(\bar x)\cap\Omega_{1/2}(u_k)$ はとれるので，
+\[\ut_k(x_k)-P(x_k)\leq\ut_k(y_k)-P(y_k)\to\ut(\bar x)-P(\bar x)=0.\]
+収束部分列を抜き $x_k\to x^*\neq\bar x$ とすれば，Step 1 より $0<\ut(x^*)-P(x^*)\leq0$ となり矛盾．従って $x_k\to\bar x$ であり，十分大きい $k$ に対して $x_k\in B_s(\bar x)$ である．
+
+これを $u_k$ のことばで書き直すと，
+\[Q_k(x):=\ep_k(P(x)+c_k)+x_n\]
+として $u_k(x_k)=Q_k(x_k)$，$u_k\geq Q_k$ in a neighborhood of $x_k$ relative to $\Omega_{1/2}(u_k)$ となる．
+
+(i) $\bar x\in B_{1/2}\cap\{x_n>0\}$ のとき，十分大きい $k$ に対して $x_k\in B_1^+(u_k)$ である（$\{x_n>\ep_k\}\cap B_1\subset B_1^+(u_k)$ より）．従って viscosity solution の定義より
+\[\ep_k\sum_{i,j}a^k_{ij}(x_k)P_{ij}=\sum_{i,j}a^k_{ij}(x_k)(Q_k)_{ij}\leq f_k(x_k)\leq\ep_k^2.\]
+ゆえに
+\[\Delta P=\sum_{i,j}(\delta_{ij}-a^k_{ij}(x_k))P_{ij}+\sum_{i,j}a^k_{ij}(x_k)P_{ij}\leq C_P\ep_k\to0.\]
+よって $\Delta P\leq0$ である．
+
+(ii) $\bar x\in B_{1/2}\cap\{x_n=0\}$ のとき，$\Delta P>0$ なる $P$ に対して $P_n(\bar x)\leq0$ を確かめれば十分である．Claim: $k$ が十分大きいとき $x_k\in F(u_k)$．そうでないとして矛盾を導く．ある部分列 $k_m$ に対して $x_{k_m}\in B_1^+(u_{k_m})$ とすれば，(i) の議論から $\Delta P\leq C_P\ep_{k_m}\to0$ となり，$\Delta P>0$ に矛盾する．
+
+$\nabla Q_k=\ep_k\nabla P+e_n$ より，$k$ が十分大きいとき $|\nabla Q_k|>0$．
+\begin{addition}ここで $Q_k^+$ が全近傍で $u_k$ に下から接することを確認する必要がある．$x_k$ の近傍の $\Omega_{1/2}(u_k)$ 上では既に $Q_k^+\leq u_k$ である．十分小さい ball $B_\eta(x_k)$ をとり，$(Q_k)_n>0$ とする．$Q_k>0$ の零相内部の点が存在すると仮定する．$k$ を十分大きくとれば $Q_k>0$ の点を鉛直上方に移動して，近傍内で $x_n>\ep_k$ の点（positive phase）に到達できる．その途中の free boundary では $Q_k>0$ となるが，これは $Q_k\leq u_k=0$ に矛盾する．具体的には $B_{\eta/4}(x_k)$ 内の点から高さ $x_{k,n}+\eta/2$ まで移動すれば，線分は $B_\eta(x_k)$ 内にあり，終点は $x_n>\ep_k$ である．従って小さい近傍全体で $Q_k^+\leq u_k$ が成立する．\end{addition}
+粘性解の定義より $|\nabla Q_k(x_k)|\leq g_k(x_k)\leq1+\ep_k^2$．従って十分大きい $k$ に対して
+\[1+2\ep_k P_n(x_k)+\ep_k^2|\nabla P(x_k)|^2=|\nabla Q_k(x_k)|^2\leq1+3\ep_k^2.\]
+ゆえに $2P_n(x_k)\leq\ep_k(3-|\nabla P(x_k)|^2)$．$k\to\infty$ として $P_n(\bar x)\leq0$ を得る．上から接する場合も同様である．（Step 2 終わり．）
+\begin{addition}上から接する場合は $\Delta P<0$ を仮定して同様に接触点を free boundary に移す．零相では $Q_k^+\geq u_k=0$ が自動的に成立するため，下からの場合のような補足は不要である．\end{addition}
+
+\medskip
+\noindent\underline{Step 3. Improvement of flatness.}
+
+Lemma \ref{lem:neumann} より $\ut$ は偶拡張によって harmonic である．微分の内部評価と Taylor の定理より，ある universal constant $C_0$ が存在して，$r$ が十分小さい（特に $r\leq1/4$）とき
+\[|\ut(x)-\ut(0)-D\ut(0)\cdot x|\leq C_0r^2\quad\text{in }B_r\cap\{x_n\geq0\}.\]
+実際 Taylor の定理より
+\begin{align*}
+\ut(x)&=\ut(0)+D\ut(0)\cdot x+\tfrac12 x^TD^2\ut(\theta x)x,\\
+|\ut(x)-\ut(0)-D\ut(0)\cdot x|&\leq C\sup_{B_r\cap\{x_n\geq0\}}|D^2\ut|\,|x|^2\leq C_0r^2.
+\end{align*}
+最後の不等号は harmonic function の微分の内部評価及び $|\ut|\leq1$ による．
+% 原稿 p.33 の模式図
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9, every node/.style={font=\small}]
+
+\draw (0,0) circle(1.75); \draw (0,0) circle(.7);
+\fill (0,0) circle(1.5pt) node[below]{$0$};
+\draw[->] (0,0)--(.7,0) node[midway,above]{$r$};
+\draw[<->] (0,.7)--(0,1.75) node[midway,right]{$1/2-r$};
+\node at (1.9,1.45) {$B_{1/2}$}; \node at (.95,-.65) {$B_r$};
+\end{tikzpicture}
+\end{center}
+$\ut(0)=0$ かつ $\ut_n(0)=0$ であるから，
+\[\widetilde\nu:=(\ut_1(0),\ldots,\ut_{n-1}(0))\in\R^{n-1}\]
+とおけば，
+\[x'\cdot\widetilde\nu-C_0r^2\leq\ut(x)\leq x'\cdot\widetilde\nu+C_0r^2\quad\text{in }B_r\cap\{x_n\geq0\},\qquad |\widetilde\nu|\leq\widetilde C\]
+である．$\widetilde C$ は微分の内部評価による universal constant である．
+
+$k$ を十分大きくとれば，Step 1 の Hausdorff convergence より
+\[x'\cdot\widetilde\nu-C_1r^2\leq\ut_k(x)\leq x'\cdot\widetilde\nu+C_1r^2\quad\text{in }\Omega_r(u_k)\]
+となる．
+\begin{addition}ここでは $r>0$ は固定されている．例えば $x\in\Omega_r(u_k)$ に対して，graph の Hausdorff convergence より $y\in D$ で $|x-y|+|\ut_k(x)-\ut(y)|\leq r^2$ となるものが，$k$ が十分大きいときとれる．$|y|\leq r+r^2\leq2r$ であるから，$B_{2r}$ における Taylor 評価を用いて $|\ut_k(x)-x'\cdot\widetilde\nu|\leq(1+4C_0+\widetilde C)r^2$ を得る．なお $2r\leq1/4$ としてよい．\end{addition}
+$\ut_k(x)=(u_k(x)-x_n)/\ep_k$ であることを思い出せば，
+\[x_n+\ep_kx'\cdot\widetilde\nu-C_1\ep_kr^2\leq u_k(x)\leq x_n+\ep_kx'\cdot\widetilde\nu+C_1\ep_kr^2\quad\text{in }\Omega_r(u_k).\]
+ここで
+\[\nu_k:=\frac{(\ep_k\widetilde\nu,1)}{\sqrt{1+\ep_k^2|\widetilde\nu|^2}}\]
+としよう．$|\nu_k|=1$ であり，$1\leq\sqrt{1+\ep_k^2|\widetilde\nu|^2}\leq1+\widetilde C^2\ep_k^2/2$ が成立するから，
+\[x\cdot\nu_k-\frac{\widetilde C^2}{2}\ep_k^2r-C_1r^2\ep_k\leq u_k(x)\leq x\cdot\nu_k+\frac{\widetilde C^2}{2}\ep_k^2r+C_1r^2\ep_k\]
+in $\Omega_r(u_k)$ となる．ここで $r_0$ を $C_1r_0\leq1/4$ となるようにとり，$k$ を十分大きく，特に $\ep_k\leq1/(2\widetilde C^2)$ となるようにとれば，
+\[x\cdot\nu_k-r\ep_k/2\leq u_k(x)\leq x\cdot\nu_k+r\ep_k/2\quad\text{in }\Omega_r(u_k).\]
+特に $u_k\geq0$ であるから
+\begin{equation}\label{eq:improved}
+(x\cdot\nu_k-r\ep_k/2)^+\leq u_k(x)\leq(x\cdot\nu_k+r\ep_k/2)^+\quad\text{in }\Omega_r(u_k).
+\end{equation}
+この式が $B_r$ で成立することを示す．$x\in B_r\setminus\Omega_r(u_k)$ をとる．このとき $u_k(x)=0$ だから，右辺の不等号は成立しており，$x\cdot\nu_k-r\ep_k/2\leq0$ を示せば十分である．そうでないとしよう．$x\cdot\nu_k>r\ep_k/2$ なる $x\in B_r\setminus\Omega_r(u_k)$ が存在するとする．
+\[H:=\{x\in B_r;\ x\cdot\nu_k>r\ep_k/2\}\]
+は convex である．一方で \eqref{eq:improved} より
+\[F(u_k)\cap B_r\subset\{|x\cdot\nu_k|\leq r\ep_k/2\}\]
+% 原稿 p.34 の模式図
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.9, every node/.style={font=\small}]
+
+\begin{scope}
+\clip (0,0) circle(2);
+\fill[red!12] (-2.5,1.02)--(2.5,-.23)--(2.5,2.5)--(-2.5,2.5)--cycle;
+\draw[red!75!black] (-2.5,1.02)--(2.5,-.23);
+\draw[red!75!black,dashed] (-2.5,.23)--(2.5,-1.02);
+\draw[blue,thick] plot[domain=-2:2,samples=100] (\x,{-.25*\x+.19*sin(230*\x)});
+\end{scope}
+\draw (0,0) circle(2); \draw[->] (-2.35,0)--(2.55,0) node[right]{$x'$}; \draw[->] (0,-2.1)--(0,2.4) node[above]{$x_n$};
+\draw[->,thick] (0,0)--(.32,1.28) node[right]{$\nu_k$};
+\node[red!75!black] at (-.8,1.45) {$H$};
+\fill (0,1) circle(1.7pt) node[left]{$y$};
+\fill (1.2,.45) circle(1.7pt) node[right]{$x$};
+\draw[dashed,thick] (0,1)--(1.2,.45); \fill (.6,.725) circle(1.5pt) node[above]{$z$（仮想）};
+\node[blue] at (-2.55,-.5) {$F(u_k)$}; \draw[blue,->] (-2.05,-.45)--(-1.65,.48);
+\node[red!75!black,align=center] at (0,-2.65) {仮定した $x$ と線分 $[x,y]$ の模式図（背理法）};
+\end{tikzpicture}
+\end{center}
+
+だから，$F(u_k)\cap H=\emptyset$．$y=(r/2)e_n$ は $k$ が十分大きいとき $u_k(y)\geq(r/2-\ep_k)^+>0$ であるから positive phase に属する．\textcolor{blue}{また $\nu_k\to e_n$ より $y\in H$ である．} よってある $t\in[0,1]$ に対し $z=(1-t)x+ty\in F(u_k)\cap H$ となるが，これは矛盾である．
+\begin{addition}さらに $\nu_k$ の定義から $|\nu_k-e_n|\leq C\ep_k$ が成立する．\end{addition}
+$u_k$ は Lemma の結論が成立しないとしてとっていたが，Lemma を成立させるような $\nu_k$ がとれてしまった．
+\end{proof}
 \subsection{定理1.1,1.2の証明}
+% 原稿 p.36
+\noindent\underline{Theorem \ref{thm:flat}.}
 
-
-
-
+$u$ を $B_1$ における \eqref{eq:DS-Omega} の viscosity solution とし，$0\in F(u)$，$g(0)=1$，$a_{ij}(0)=\delta_{ij}$ とする．
+% 原稿はここまで．以降の証明は未記載なので追加していない．
 \end{document}
