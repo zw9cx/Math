@@ -937,9 +937,333 @@ f\in C^{0,\alpha},\ \Delta u=f \Longrightarrow u\in C^{2,\alpha}
 \]
 を主張する．
 
+
+\subsection{内部評価}
+\(\Omega\subsetneq\mathbb R^n\)を開集合とし，\(d_x=\dist(x,\partial\Omega),\ d_{x,y}=\min\{d_x,d_y\}\)とおく．重み付きHölder normを次のように定める；
+\begin{align*}
+ [u]^*_{k;\Om}&=\sup_{x\in\Om,\,|\beta|=k}d_x^k|D^\beta u(x)|,\\
+ |u|^*_{k;\Om}&=\sum_{j=0}^k[u]^*_{j;\Om},\\
+ [u]^*_{k,\alpha;\Om}&=\sup_{x\ne y\in\Om,\,|\beta|=k}
+ d_{x,y}^{k+\alpha}\frac{|D^\beta u(x)-D^\beta u(y)|}{|x-y|^\alpha},\\
+ |u|^*_{k,\alpha;\Om}&=|u|^*_{k;\Om}+[u]^*_{k,\alpha;\Om}.
+\end{align*}
+また，\([u]^{(\sigma)}_{k,\alpha;\Om}\)は上の重みの指数に\(\sigma\)を加えたものとし，\(|u|^{(\sigma)}_{k,\alpha;\Om}=\sum_{j=0}^k[u]^{(\sigma)}_{j,0;\Om}+[u]^{(\sigma)}_{k,\alpha;\Om}\)とする．
+\begin{screen}
+\begin{theorem}[GT, Theorem 4.8]
+\(0<\alpha<1,\ u\in C^2(\Om),\ f\in C^\alpha(\Om)\)が\(\Delta u=f\inn\Om\)を満たすならば，
+\[
+ |u|^*_{2,\alpha;\Om}\leq C(n,\alpha)(|u|_{0;\Om}+|f|^{(2)}_{0,\alpha;\Om}).
+\]
+特に，\(u\in C^{2,\alpha}_{\loc}(\Om)\)となる．
+\end{theorem}
+\end{screen}
+実際，\(\Om'\ssubset\Om,\ \sigma=\dist(\Om',\partial\Om)\)とすれば
+\[
+ \min\{1,\sigma^{2+\alpha}\}|u|_{2,\alpha;\Om'}\leq |u|^*_{2,\alpha;\Om}.
+\]
+また，\(d=\diam\Om<\infty\)ならば
+\begin{align*}
+ |f|^{(2)}_{0,\alpha;\Om}
+ &=\sup_{x\in\Om}d_x^2|f(x)|+
+ \sup_{x\ne y\in\Om}d_{x,y}^{2+\alpha}\frac{|f(x)-f(y)|}{|x-y|^\alpha}\\
+ &\leq\max\{1,d^{2+\alpha}\}|f|_{0,\alpha;\Om}.
+\end{align*}
+
 \clearpage
 
 \section{楕円型偏微分作用素における Schauder 評価と正則性理論}
+
+
+本節では
+\[
+ Lu=a^{ij}(x)D_{ij}u+b^i(x)D_i u+c(x)u=f(x),\qquad a^{ij}=a^{ji}
+\]
+を考える．\(L\)はstrictly ellipticとする．定数係数の場合を線形代数によってLaplacianの場合に帰着し，変数係数の場合には係数凍結法を用いる．
+
+\subsection{内部評価}
+\begin{screen}
+\begin{lemma}[GT, Lemma 6.1]
+\(L_0u=A^{ij}D_{ij}u=f\inn\Om\)とし，\(A=(A^{ij})\)は定数対称行列で
+\(\lambda|\xi|^2\leq A^{ij}\xi_i\xi_j\leq\Lambda|\xi|^2\)を満たすとする．
+\(u\in C^2(\Om),\ f\in C^\alpha(\Om)\)ならば
+\[
+ |u|^*_{2,\alpha;\Om}\leq C(n,\alpha,\lambda,\Lambda)(|u|_{0;\Om}+|f|^{(2)}_{0,\alpha;\Om}).
+\]
+\end{lemma}
+\end{screen}
+\begin{proof}
+\(A\)は正定値対称なので，ある\(P\in O(n)\)に対して
+\(P^tAP=\diag[\lambda_1,\ldots,\lambda_n]\)となる．
+\(A^{1/2}=P\diag[\lambda_1^{1/2},\ldots,\lambda_n^{1/2}]P^t\)とおく．
+変数変換\(z=A^{-1/2}x,\ \widetilde\Om=A^{-1/2}\Om,\ \tilde u(z)=u(A^{1/2}z)\)を考える．
+\(A^{-1/2}=(q_{ki})\)と書けば
+\begin{align*}
+ D_i u(x)&=\sum_k q_{ki}D_k\tilde u(z),\\
+ D_{ij}u(x)&=\sum_{k,l}q_{ki}q_{lj}D_{kl}\tilde u(z),\\
+ D_x^2u&=A^{-1/2}D_z^2\tilde u A^{-1/2}.
+\end{align*}
+よって
+\begin{align*}
+ A^{ij}D_{ij}u&=\tr(AD_x^2u)
+ =\tr(AA^{-1/2}D_z^2\tilde u A^{-1/2})\\
+ &=\tr(A^{-1/2}AA^{-1/2}D_z^2\tilde u)
+ =\Delta_z\tilde u.
+\end{align*}
+\(\tilde f(z)=f(A^{1/2}z)\)とおけば\(\Delta_z\tilde u=\tilde f\inn\widetilde\Om\)なので，GTのTheorem 4.8より
+\[
+ |\tilde u|^*_{2,\alpha;\widetilde\Om}\leq C(n,\alpha)(|\tilde u|_{0;\widetilde\Om}+|\tilde f|^{(2)}_{0,\alpha;\widetilde\Om}).
+\]
+ここで
+\[
+ \Lambda^{-1/2}|x-y|\leq |A^{-1/2}(x-y)|\leq\lambda^{-1/2}|x-y|
+\]
+であるから，\(\tilde d_z=\dist(z,\partial\widetilde\Om)\)についても
+\(\Lambda^{-1/2}d_x\leq\tilde d_z\leq\lambda^{-1/2}d_x\)となる．
+
+行列の成分の最大値を\(|M|_{\max}\)と書く．対称行列\(X\)が\(0<X\leq M I\)を満たすならば，Cauchy--Schwarzの不等式により
+\begin{align*}
+ |(XYX)_{ij}|&\leq |Y|_{\max}\sum_k|X_{ik}|\sum_l|X_{lj}|\\
+ &\leq n|Y|_{\max}(X^2_{ii})^{1/2}(X^2_{jj})^{1/2}
+ \leq nM^2|Y|_{\max}.
+\end{align*}
+これを\(X=A^{-1/2}\), \(Y=A^{1/2}(D^2u(x)-D^2u(y))A^{1/2}\)に適用して
+\[
+ |Y|_{\max}\geq\frac{\lambda}{n}|D^2u(x)-D^2u(y)|_{\max}.
+\]
+従って
+\[
+ [\tilde u]^*_{2,\alpha;\widetilde\Om}
+ \geq \Lambda^{-(2+\alpha)/2}\lambda^{\alpha/2}\frac{\lambda}{n}[u]^*_{2,\alpha;\Om}.
+\]
+低階の項も同様に比較できる．また\(|\tilde u|_{0;\widetilde\Om}=|u|_{0;\Om}\)であり，
+\[
+ |\tilde f|^{(2)}_{0,\alpha;\widetilde\Om}
+ \leq\max\{\lambda^{-1},\lambda^{-(2+\alpha)/2}\Lambda^{\alpha/2}\}|f|^{(2)}_{0,\alpha;\Om}
+\]
+であるから結論を得る．
+\end{proof}
+
+\begin{screen}
+\begin{theorem}[GT, Theorem 6.2]
+\(u\in C^{2,\alpha}_{\loc}(\Om)\)は\(Lu=f\inn\Om\)の有界解とする．
+\(f\in C^\alpha(\Om)\)とし，ある\(\lambda,\Lambda>0\)に対して
+\[
+ a^{ij}\xi_i\xi_j\geq\lambda|\xi|^2,\quad
+ |a^{ij}|^{(0)}_{0,\alpha;\Om},\ |b^i|^{(1)}_{0,\alpha;\Om},\ |c|^{(2)}_{0,\alpha;\Om}\leq\Lambda
+\]
+と仮定する．このとき
+\[
+ |u|^*_{2,\alpha;\Om}\leq C(n,\alpha,\lambda,\Lambda)(|u|_{0;\Om}+|f|^{(2)}_{0,\alpha;\Om}).
+\]
+\end{theorem}
+\end{screen}
+\begin{proof}
+Interpolation inequality
+\[
+ [u]^*_{j,\beta;\Om}\leq C(\varepsilon)|u|_{0;\Om}+\varepsilon[u]^*_{2,\alpha;\Om}
+ \quad(j+\beta<2+\alpha)
+\]
+を用いる（証明は略）．よって最高階のseminormについて示せば十分である．
+また，\([u]^*_{2,\alpha;\Om}<\infty\)としてよい．実際，
+\(\Om_i\ssubset\Om_{i+1}\ssubset\Om,\ \bigcup_i\Om_i=\Om\)なるexhaustionをとると，各\(\Om_i\)でseminormは有限であり，そこで得られた評価の定数が\(i\)に依存しなければ，\(d_x^{(i)}=\dist(x,\partial\Om_i)\to d_x\)として結論が従う．
+
+以下\(C\)は\(n,\alpha,\lambda,\Lambda\)のみに依存する定数とする．
+\(x_0,y_0\in\Om,\ d_{x_0}=d_{x_0,y_0}\)としてよい．
+\(0<\mu\leq1/2,\ d=\mu d_{x_0},\ B=B_d(x_0)\)とおき，係数を\(x_0\)で凍結すると
+\[
+ a^{ij}(x_0)D_{ij}u=(a^{ij}(x_0)-a^{ij}(x))D_{ij}u-b^iD_i u-cu+f=:F(x).
+\]
+\begin{itemize}
+\item \(y_0\in B_{d/2}(x_0)\)のとき，球\(B\)における境界までの距離は両点で\(d/2\)以上なので，定数係数の場合の補題より
+\[
+ d_{x_0}^{2+\alpha}\frac{|D^2u(x_0)-D^2u(y_0)|}{|x_0-y_0|^\alpha}
+ \leq C\mu^{-2-\alpha}(|u|_{0;\Om}+|F|^{(2)}_{0,\alpha;B}).
+\]
+\item \(y_0\notin B_{d/2}(x_0)\)のとき，\(|x_0-y_0|\geq d/2\)より
+\begin{align*}
+ d_{x_0}^{2+\alpha}\frac{|D^2u(x_0)-D^2u(y_0)|}{|x_0-y_0|^\alpha}
+ &\leq(2/\mu)^\alpha(d_{x_0}^2|D^2u(x_0)|+d_{y_0}^2|D^2u(y_0)|)\\
+ &\leq4\mu^{-\alpha}[u]^*_{2;\Om}.
+\end{align*}
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) circle (2); \draw (0,0) circle (1);
+\fill (0,0) circle (1.5pt) node[below left] {$x_0$};
+\fill (.4,.5) circle (1.5pt) node[left] {$y_0$};
+\draw[->] (0,0)--(2,0) node[midway,below] {$d$};
+\draw[->] (0,0)--(0,1) node[midway,left] {$d/2$};
+\draw[<->] (.4,.5)--(1.25,1.56) node[midway,right] {$\dist(y_0,\partial B)$};
+\node at (1.6,1.8) {$B$};
+\end{tikzpicture}
+\end{center}
+以上を総合すると
+\begin{equation}
+ [u]^*_{2,\alpha;\Om}\leq C\mu^{-2-\alpha}(|u|_{0;\Om}+|F|^{(2)}_{0,\alpha;B})+4\mu^{-\alpha}[u]^*_{2;\Om}
+\end{equation}
+という点ごとの評価を得る（右辺の\(B,F\)についても一様に評価してからsupをとる）．
+
+まず，\(x\in B\)ならば\(d_x\geq(1-\mu)d_{x_0}\geq d_{x_0}/2\)であることに注意する．
+\begin{center}
+\begin{tikzpicture}
+\draw plot[smooth cycle] coordinates {(-2,-1) (-2.4,0) (-1.8,1.8) (0,2.2) (2,1.4) (2.5,-.5) (1,-1.8) (-.8,-1.7)};
+\draw (0,0) circle (.9); \node at (1,.7) {$B$};
+\fill (0,0) circle (1.5pt) node[below] {$x_0$};
+\fill (0,.55) circle (1.5pt) node[right] {$x$};
+\draw[->] (0,0)--(-.9,0) node[midway,below] {$d$};
+\draw[<->] (0,.55)--(0,2.2) node[midway,right] {$d_x$};
+\node at (2,1.8) {$\Om$};
+\end{tikzpicture}
+\end{center}
+\(g\in C^\alpha(\Om)\)に対して
+\begin{align*}
+ |g|^{(2)}_{0,\alpha;B}
+ &\leq d^2|g|_{0;B}+d^{2+\alpha}[g]_{\alpha;B}\\
+ &\leq\frac{\mu^2}{(1-\mu)^2}[g]^{(2)}_{0,0;\Om}
+ +\frac{\mu^{2+\alpha}}{(1-\mu)^{2+\alpha}}[g]^{(2)}_{0,\alpha;\Om}\\
+ &\leq8\mu^2|g|^{(2)}_{0,\alpha;\Om}.
+\end{align*}
+以下，\(F\)の各項を評価する．
+\begin{enumerate}[(1)]
+\item 係数の差を含む項．単に\(a,D^2u\)と書くと
+\[
+ |(a(x_0)-a)D^2u|^{(2)}_{0,\alpha;B}
+ \leq |a(x_0)-a|^{(0)}_{0,\alpha;B}|D^2u|^{(2)}_{0,\alpha;B}.
+\]
+ここで
+\begin{align*}
+ |a(x_0)-a|^{(0)}_{0,\alpha;B}
+ &\leq\sup_B|a(x_0)-a(x)|+d^\alpha[a]_{\alpha;B}\\
+ &\leq2d^\alpha[a]_{\alpha;B}\leq 4\Lambda\mu^\alpha,
+\end{align*}
+かつ
+\[
+ |D^2u|^{(2)}_{0,\alpha;B}\leq4\mu^2[u]^*_{2;\Om}+8\mu^{2+\alpha}[u]^*_{2,\alpha;\Om}.
+\]
+従ってinterpolation inequalityを\(\varepsilon=\mu^\alpha\)として用いれば
+\begin{align*}
+ \sum_{i,j}|(a^{ij}(x_0)-a^{ij})D_{ij}u|^{(2)}_{0,\alpha;B}
+ &\leq32n^2\Lambda\mu^{2+\alpha}([u]^*_{2;\Om}+\mu^\alpha[u]^*_{2,\alpha;\Om})\\
+ &\leq C(\mu)|u|_{0;\Om}+C\mu^{2+2\alpha}[u]^*_{2,\alpha;\Om}.
+\end{align*}
+\item \(b^iD_i u\)の評価．
+\begin{align*}
+ |b^iD_i u|^{(2)}_{0,\alpha;B}
+ &\leq8\mu^2|b^iD_i u|^{(2)}_{0,\alpha;\Om}\\
+ &\leq8\mu^2|b^i|^{(1)}_{0,\alpha;\Om}|D_i u|^{(1)}_{0,\alpha;\Om}\\
+ &\leq8\mu^2\Lambda |u|^*_{1,\alpha;\Om}\\
+ &\leq8\mu^2\Lambda(C(\mu)|u|_{0;\Om}+\mu^{2\alpha}[u]^*_{2,\alpha;\Om}).
+\end{align*}
+最後の評価には\(\varepsilon=\mu^{2\alpha}\)としてinterpolationを用いた．
+\item \(cu\)の評価も同様に
+\[
+ |cu|^{(2)}_{0,\alpha;B}\leq8\mu^2\Lambda(C(\mu)|u|_{0;\Om}+\mu^{2\alpha}[u]^*_{2,\alpha;\Om}).
+\]
+\item \(f\)については既に示した評価より
+\[
+ |f|^{(2)}_{0,\alpha;B}\leq8\mu^2|f|^{(2)}_{0,\alpha;\Om}.
+\]
+\end{enumerate}
+以上より
+\[
+ |F|^{(2)}_{0,\alpha;B}\leq C\mu^{2+2\alpha}[u]^*_{2,\alpha;\Om}
+ +C(\mu)(|u|_{0;\Om}+|f|^{(2)}_{0,\alpha;\Om}).
+\]
+先の点ごとの評価に代入し，最後の低階項にも\(\varepsilon=\mu^{2\alpha}\)としてinterpolationを用いてsupをとれば，
+\[
+ [u]^*_{2,\alpha;\Om}\leq C\mu^\alpha[u]^*_{2,\alpha;\Om}+C(\mu)(|u|_{0;\Om}+|f|^{(2)}_{0,\alpha;\Om}).
+\]
+\(C\mu^\alpha\leq1/2\)となるように\(\mu\)をfixして結論を得る．
+\end{proof}
+
+\subsection{境界評価と大域評価}
+\begin{screen}
+\begin{definition}
+有界領域\(\Om\subset\mathbb R^n\)の境界が\(C^{k,\alpha}\)級（\(k\geq1,\ 0\leq\alpha\leq1\)）であるとは，任意の\(x_0\in\partial\Om\)に対して球\(B=B_r(x_0)\)と一対一写像\(\psi:B\to D\subset\mathbb R^n\)が存在し，
+\begin{enumerate}[(i)]
+ \item \(\psi(B\cap\Om)\subset\mathbb R^n_+\),
+ \item \(\psi(B\cap\partial\Om)\subset\partial\mathbb R^n_+\),
+ \item \(\psi\in C^{k,\alpha}(B),\ \psi^{-1}\in C^{k,\alpha}(D)\)
+\end{enumerate}
+を満たすことをいう．また，\(T\subset\partial\Om\)が\(C^{k,\alpha}\)級のboundary portionであるとは，任意の\(x_0\in T\)で(i)--(iii)および\(B\cap\partial\Om\subset T\)を満たすことをいう．
+\end{definition}
+\end{screen}
+\(\psi\)は\(x_0\)の近傍において境界を平坦化する．
+\begin{center}
+\begin{tikzpicture}
+\draw plot[smooth cycle] coordinates {(-2,-1) (-2.2,.5) (-1,1.5) (.5,1.4) (1.5,0) (.5,-1.4) (-1,-1.5)};
+\draw (-2,0) circle (.8); \fill (-2,0) circle (1.5pt) node[below] {$x_0$};
+\node at (-2.8,.8) {$B$}; \node at (0,1.1) {$\Om$};
+\draw[->] (-1.4,.4) to[bend left=20] node[above] {$\psi$} (3,.4);
+\fill[gray!20] (3,0) .. controls (2.8,1.5) and (4,1.2) .. (4.8,1.4) .. controls (5.5,1.6) and (4.8,.6) .. (5.3,0) --cycle;
+\draw (3,0) .. controls (2.8,1.5) and (4,1.2) .. (4.8,1.4) .. controls (5.5,1.6) and (4.8,.6) .. (5.3,0);
+\draw[->] (2.5,0)--(6,0) node[right] {$x_n=0$}; \node at (4.7,1.8) {$\mathbb R^n_+$};
+\end{tikzpicture}
+\end{center}
+これは局所的に\(\partial\Om\)が（適当な座標の取り方のもとで）\(n-1\)変数の\(C^{k,\alpha}\)級関数のgraphであることと同値である．また\(j+\beta<k+\alpha\)ならば\(C^{j,\beta}\)級でもある．
+
+\begin{screen}
+\begin{theorem}[GT, Theorem 6.6]
+\(\Om\)は有界な\(C^{2,\alpha}\)級領域，\(u\in C^{2,\alpha}(\Ombar)\)は
+\[
+ \begin{cases}Lu=f&\inn\Om,\\u=\varphi&\on\partial\Om\end{cases}
+\]
+の解とする．\(f\in C^\alpha(\Ombar),\ \varphi\in C^{2,\alpha}(\Ombar)\)であり，
+\(a^{ij}\xi_i\xi_j\geq\lambda|\xi|^2,\ |a^{ij}|_{0,\alpha;\Om},|b^i|_{0,\alpha;\Om},|c|_{0,\alpha;\Om}\leq\Lambda\)とする．このとき
+\[
+ |u|_{2,\alpha;\Om}\leq C(n,\alpha,\lambda,\Lambda,\Om)(|u|_{0;\Om}+|\varphi|_{2,\alpha;\Om}+|f|_{0,\alpha;\Om}).
+\]
+\end{theorem}
+\end{screen}
+\paragraph{Observation.}
+平坦な境界を持つ場合にはLaplacianの境界評価から出発し，線形変換によって定数係数の場合を，係数凍結法によって変数係数の場合を扱う．一般の領域では\(C^{2,\alpha}\)級のdiffeomorphism \(\psi\)によって境界を平坦化し，先の場合に帰着する．ここに\(C^{2,\alpha}\)級の境界を要求する理由がある．実際，\(y=\psi(x)\)とおき，\(L\)がどのように変換されるかを調べることになる．
+% 手書きノートでは変換後の係数計算はここまで．
+
+\subsection{Dirichlet問題}
+\begin{screen}
+\begin{theorem}[Continuity method; GT, Theorem 5.2]
+\(X\)はBanach空間，\(Y\)はノルム線形空間，\(L_0,L_1\in\mathcal L(X,Y)\)とする．
+\(L_t=(1-t)L_0+tL_1\ (0\leq t\leq1)\)とおく．ある\(C>0\)に対して
+\[
+ \|x\|_X\leq C\|L_tx\|_Y\quad(x\in X,\ t\in[0,1])
+\]
+が成り立つならば，\(L_0\)が全射であることと\(L_1\)が全射であることは同値である．
+\end{theorem}
+\end{screen}
+\begin{proof}
+ある\(s\in[0,1]\)に対して\(L_s\)が全射とする．仮定より単射でもあり，逆写像\(L_s^{-1}\)は\(\|L_s^{-1}\|\leq C\)を満たす．
+\(t\in[0,1],y\in Y\)に対して\(L_tx=y\)は
+\begin{align*}
+ L_sx&=y+(L_s-L_t)x=y+(t-s)(L_0-L_1)x,\\
+ x&=L_s^{-1}y+(t-s)L_s^{-1}(L_0-L_1)x
+\end{align*}
+と同値である．右辺を\(Tx\)とおけば
+\[
+ \|Tx_1-Tx_2\|_X\leq |s-t|C(\|L_0\|+\|L_1\|)\|x_1-x_2\|_X.
+\]
+従って\(|s-t|<\delta=[C(\|L_0\|+\|L_1\|)]^{-1}\)ならば\(T\)はcontraction mappingである．Banachの不動点定理より\(Tx=x\)，すなわち\(L_tx=y\)なる\(x\)が存在する．\(\delta\)が\(s\)に依存しないので，有限回繰り返せばよい．
+\end{proof}
+\begin{screen}
+\begin{theorem}[GT, Theorem 6.8]
+\(\Om\)は有界な\(C^{2,\alpha}\)級領域，\(L\)はstrictly ellipticで係数は\(C^\alpha(\Ombar)\)級，\(c\leq0\)とする．任意の\(f\in C^\alpha(\Ombar),\ \varphi\in C^{2,\alpha}(\Ombar)\)に対してLaplacianのDirichlet問題が\(C^{2,\alpha}(\Ombar)\)級の解を持つならば，\(Lu=f,\ u|_{\partial\Om}=\varphi\)も一意な\(C^{2,\alpha}(\Ombar)\)級の解を持つ．
+\end{theorem}
+\end{screen}
+\begin{proof}
+\(v=u-\varphi\)とおけば\(Lv=f-L\varphi,\ v=0\on\partial\Om\)となるので，\(\varphi=0\)の場合を考えれば十分である．
+\(L_t=tL+(1-t)\Delta\)とおくと，楕円性と係数の評価は\(\lambda_t=\min\{1,\lambda\},\ \Lambda_t=\max\{1,\Lambda\}\)に対して一様に成立する．
+\[
+ X=\{u\in C^{2,\alpha}(\Ombar):u=0\on\partial\Om\},\quad Y=C^\alpha(\Ombar)
+\]
+とおく．任意の\(u_t\in X\)に対し\(f=L_tu_t\)とおけば，GTのTheorem 3.7より
+\[
+ |u_t|_0\leq C(\lambda,\Lambda,\diam\Om)\sup_\Om|f|\leq C|f|_{0,\alpha}.
+\]
+さらに大域Schauder評価より
+\[
+ |u_t|_{2,\alpha}\leq C(|u_t|_0+|f|_{0,\alpha})\leq C|f|_{0,\alpha}.
+\]
+従って\(\|u_t\|_X\leq C\|L_tu_t\|_Y\)であり，\(C\)は\(t\)に依存しない．\(L_0=\Delta\)は仮定より全射なのでcontinuity methodより\(L_1=L\)も全射となる．同じ評価から単射性も従う．
+\end{proof}
 
 \clearpage
 
