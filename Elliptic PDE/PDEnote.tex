@@ -1099,7 +1099,7 @@ Interpolation inequality
 \end{center}
 以上を総合すると
 \begin{equation}
- [u]^*_{2,\alpha;\Om}\leq C\mu^{-2-\alpha}(|u|_{0;\Om}+|F|^{(2)}_{0,\alpha;B})+4\mu^{-\alpha}[u]^*_{2;\Om}
+ d_{x_0}^{2+\alpha}\frac{|D^2u(x_0)-D^2u(y_0)|}{|x_0-y_0|^\alpha}\leq C\mu^{-2-\alpha}(|u|_{0;\Om}+|F|^{(2)}_{0,\alpha;B})+4\mu^{-\alpha}[u]^*_{2;\Om}
 \end{equation}
 という点ごとの評価を得る（右辺の\(B,F\)についても一様に評価してからsupをとる）．
 
@@ -1271,9 +1271,9 @@ Interpolation inequality
 
 \clearpage
 
-\section{Cardelon--Zygmund の正則性理論}
+\section{Calderón--Zygmund の正則性理論}
 
-本節では Cardelon--Zygmund の正則性理論について論ずる．これは典型的には
+本節では Calderón--Zygmund の正則性理論について論ずる．これは典型的には
 \[
 f\in L^p,\ Lu=f \Longrightarrow u\in W^{2,p}
 \]
@@ -1285,5 +1285,297 @@ f\in L^p,\ Lu=f \Longrightarrow u\in W^{2,p}
 
 
 
+
+
+\subsection{Calderón--Zygmund decomposition}
+\(f\geq0\)は可積分，\(K_0\subset\mathbb R^n\)は一辺の長さが\(\ell\)のcubeであり，\(t>0\)に対して
+\(\int_{K_0}f\leq t|K_0|\)を満たすとする．
+\(K_0\)を一辺の長さが半分の\(2^n\)個のsubcubeに分割する．各subcube \(K\)に対して
+\begin{itemize}
+ \item \(\int_K f>t|K|\)ならば分割をやめる．
+ \item \(\int_K f\leq t|K|\)ならばさらに分割する．
+\end{itemize}
+これを繰り返し，分割が止まったcubeの族を\(\mathcal F\)とおく．これらは内部が互いに素である．
+各\(K\in\mathcal F\)の親cubeを\(\widetilde K\)とすれば，\(|\widetilde K|/|K|=2^n,\ \int_{\widetilde K}f\leq t|\widetilde K|\)より
+\[
+ t<\frac1{|K|}\int_K f\leq2^n\frac1{|\widetilde K|}\int_{\widetilde K}f\leq2^nt.
+\]
+\(F=\bigcup_{K\in\mathcal F}K,\ G=K_0\setminus F\)とおくと，\(f\leq t\) a.e. on \(G\)である．
+
+実際，\(x\in K_0\)をLebesgue pointとし，\(f(x)>t\)とする．\(x\)を含む第\(j\)段階のdyadic cubeを\(K_j\)とすると
+\[
+ \lim_{j\to\infty}\frac1{|K_j|}\int_{K_j}f(y)~dy=f(x).
+\]
+このことは，\(x\)を中心とする一辺\(2^{1-j}\ell\)のcube \(Q_j\)をとれば\(K_j\subset Q_j,\ |Q_j|/|K_j|=2^n\)であるため，
+\[
+ \frac1{|K_j|}\int_{K_j}|f(y)-f(x)|~dy
+ \leq\frac{2^n}{|Q_j|}\int_{Q_j}|f(y)-f(x)|~dy\to0
+\]
+となることによる．
+\begin{center}
+\begin{tikzpicture}
+\draw (-1.5,-1.5) rectangle (1.5,1.5);
+\draw (-.9,-.3) rectangle (.6,1.2);
+\fill (0,0) circle (1.5pt) node[below right] {$x$};
+\node at (1,1.7) {$Q_j$}; \node at (.9,.9) {$K_j$};
+\end{tikzpicture}
+\end{center}
+よって十分大きな\(j\)では\(\frac1{|K_j|}\int_{K_j}f>t\)となり，そのような最小の\(j\)をとれば\(K_j\in\mathcal F\)である．従って\(x\in F\)であり，主張を得る．
+
+\subsection{Marcinkiewiczの補間定理}
+\begin{screen}
+\begin{theorem}[Marcinkiewicz interpolation theorem]
+\(1\leq q<r<\infty\)とし，線形作用素\(T\)が\(L^q\cap L^r\)上でweak \((q,q)\)かつweak \((r,r)\)であるとする．このとき\(q<p<r\)に対して\(T\)はstrong \((p,p)\)であり，\(L^p\)上の有界線形作用素に拡張される．
+\end{theorem}
+\end{screen}
+
+\subsection{Riesz potentialの有界性}
+\(0<\mu\leq1\)に対してRiesz potentialを
+\[
+ V_\mu f(x)=\int_\Om |x-y|^{n(\mu-1)}f(y)~dy
+\]
+で定める．\(\Om\)は有界領域とする．
+\paragraph{Observation.}
+\(|\Om|=|B_R(x)|\)となるように\(R\)を選べば，核の動径方向の単調性より
+\begin{align*}
+ V_\mu1(x)&=\int_\Om|x-y|^{n(\mu-1)}~dy\\
+ &\leq\int_{B_R(x)}|x-y|^{n(\mu-1)}~dy\\
+ &=n\omega_n\int_0^R r^{n\mu-1}~dr
+ =\frac{\omega_n}{\mu}R^{n\mu}
+ =\frac{\omega_n^{1-\mu}}{\mu}|\Om|^\mu.
+\end{align*}
+\begin{screen}
+\begin{lemma}[GT, Lemma 7.12]
+\(1\leq p\leq q\leq\infty,\ 0\leq\delta=p^{-1}-q^{-1}<\mu\)ならば\(V_\mu:L^p(\Om)\to L^q(\Om)\)は有界であり，
+\[
+ \|V_\mu f\|_q\leq
+ \left(\frac{1-\delta}{\mu-\delta}\right)^{1-\delta}
+ \omega_n^{1-\mu}|\Om|^{\mu-\delta}\|f\|_p.
+\]
+\end{lemma}
+\end{screen}
+\begin{proof}
+\(r^{-1}=1+q^{-1}-p^{-1}=1-\delta\)とおく．核\(h(x,y)=|x-y|^{n(\mu-1)}\)について，上の球による評価を\(h^r\)に適用すれば
+\[
+ \sup_{x\in\Om}\|h(x,\cdot)\|_{L^r(\Om)},
+ \ \sup_{y\in\Om}\|h(\cdot,y)\|_{L^r(\Om)}
+ \leq\left(\frac{1-\delta}{\mu-\delta}\right)^{1-\delta}
+ \omega_n^{1-\mu}|\Om|^{\mu-\delta}.
+\]
+従って積分核に対するYoung型の不等式より結論を得る．
+\end{proof}
+
+\subsection{Calderón--Zygmund inequality}
+\(\Om\subset\mathbb R^n\)は有界領域，\(1<p<\infty,\ f\in L^p(\Om)\)とする．Newtonian potential \(w=Nf\)を
+\[
+ w(x)=\int_\Om\Gamma(x-y)f(y)~dy,\qquad
+ \Gamma(z)=\begin{cases}
+ \dfrac{|z|^{2-n}}{n(2-n)\omega_n}&n\geq3,\\
+ \dfrac1{2\pi}\log|z|&n=2
+ \end{cases}
+\]
+で定める（積分はa.e.で定義される）．
+Hölder estimate（GT, Lemma 4.4）
+\[
+ |D^2w|'_{0,\alpha;B_R}\leq C|f|'_{0,\alpha;B_{2R}}
+\]
+を思い出そう．Calderón--Zygmund inequalityはHölder estimateの\(L^p\)-analogueである．
+\begin{screen}
+\begin{theorem}[GT, Theorem 9.9]
+\(f\in L^p(\Om)\)ならば\(w=Nf\in W^{2,p}(\Om),\ \Delta w=f\) a.e. in \(\Om\)であり，
+\[
+ \|D^2w\|_{L^p(\Om)}\leq C(n,p)\|f\|_{L^p(\Om)}.
+\]
+特に\(p=2\)のとき，
+\[
+ \int_{\mathbb R^n}|D^2w|^2~dx=\int_\Om|f|^2~dx.
+\]
+\end{theorem}
+\end{screen}
+\begin{proof}
+証明の方針は，まず\(p=2\)の場合を示し，次にweak \((1,1)\)を示してMarcinkiewiczの補間定理により\(1<p<2\)の場合を得る．\(p>2\)の場合はdualityを用いる．
+\begin{enumerate}[(i)]
+\item \(p=2\)の場合．まず\(f\in C_c^\infty(\mathbb R^n)\)とする（この場合Newtonian potentialは全空間で積分する）．このとき\(w\in C^\infty(\mathbb R^n),\ \Delta w=f\)である．
+Green's first identity
+\[
+ \int_\Om v\Delta u+\int_\Om Du\cdot Dv=\int_{\partial\Om}v\frac{\partial u}{\partial\nu}~ds
+\]
+を用いると，\(R\)を十分大きくとって
+\begin{align*}
+ \int_{B_R}|D^2w|^2
+ &=\sum_j\int_{B_R}DD_jw\cdot DD_jw\\
+ &=\sum_j\left(\int_{\partial B_R}D_jw\frac{\partial D_jw}{\partial\nu}~ds
+ -\int_{B_R}D_jw\Delta D_jw\right)\\
+ &=\int_{\partial B_R}Dw\cdot\frac{\partial Dw}{\partial\nu}~ds-\int_{B_R}Dw\cdot D(\Delta w)\\
+ &=\int_{\partial B_R}Dw\cdot\frac{\partial Dw}{\partial\nu}~ds
+ -\left(\underbrace{\int_{\partial B_R}f\frac{\partial w}{\partial\nu}~ds}_{=0}-\int_{B_R}f\Delta w\right)\\
+ &=\int_{B_R}f^2+\int_{\partial B_R}Dw\cdot\frac{\partial Dw}{\partial\nu}~ds.
+\end{align*}
+\(R\to\infty\)としたとき第2項がvanishすることを確かめる．
+\(\operatorname{supp}f\subset B_{R_0}\)なる\(R_0>0\)をfixし，\(R>2R_0,\ x\in\partial B_R\)とする．
+\begin{align*}
+ |Dw(x)|&=\left|\int D\Gamma(x-y)f(y)~dy\right|\\
+ &\leq C(n,f)\int_{B_{R_0}}\frac{dy}{|x-y|^{n-1}}\\
+ &\leq C(n,f)\int_{B_{R_0}}\frac{dy}{(|x|-|y|)^{n-1}}\\
+ &\leq C(n,f)\int_{B_{R_0}}\frac{dy}{(R-R/2)^{n-1}}
+ =C(n,f,R_0)R^{-n+1}.
+\end{align*}
+同様に\(D^2w=O(R^{-n})\) on \(\partial B_R\)なので，\(\nu\)が単位法線であることから
+\[
+ \left|\int_{\partial B_R}Dw\cdot\frac{\partial Dw}{\partial\nu}~ds\right|
+ \leq CR^{n-1}R^{-n+1}R^{-n}=CR^{-n}\to0.
+\]
+従って\(\|D^2w\|_{L^2(\mathbb R^n)}=\|f\|_{L^2(\mathbb R^n)}\)である．
+
+一般の\(f\in L^2(\Om)\)を考える．\(N:L^p(\Om)\to L^p(\Om)\)および\(DN:L^p(\Om)\to L^p(\Om;\mathbb R^n)\)はRiesz potentialの有界性より有界である（\(n=2\)の対数核も有界領域上で可積分な弱特異核として扱える）．
+\(f_m\in C_c^\infty(\Om),\ f_m\to f\) in \(L^2(\Om)\)なる列をとると，
+\[
+ Nf_m\to Nf,\quad DNf_m\to DNf\quad\text{in }L^2(\Om).
+\]
+さらに
+\[
+ \|D^2Nf_l-D^2Nf_m\|_{L^2(\mathbb R^n)}
+ =\|f_l-f_m\|_{L^2(\Om)}\to0
+\]
+であるから，\(Nf_m\to v\) in \(W^{2,2}(\Om)\)なる\(v\)が存在する．\(L^2\)収束を見れば\(v=Nf\) a.e.である．
+また任意の有界球でも同様に局所的な収束が成り立つので，全空間でのHessianの\(L^2\)極限は\(D^2Nf\)と一致する．従って
+\[
+ \|D^2w\|_{L^2(\mathbb R^n)}=\|f\|_{L^2(\Om)}.
+\]
+
+\item weak \((1,1)\)を示す．\(Tf=D_{ij}Nf\)とおけば，(i)より\(T:L^2(\Om)\to L^2(\Om)\)はstrong \((2,2)\)であり，分布関数\(\mu_{Tf}(t)=|\{x:|Tf(x)|>t\}|\)について
+\[
+ \mu_{Tf}(t)\leq\frac{\|f\|_2^2}{t^2}
+\]
+が成立する．\(f\in L^1\cap L^2\)に対して
+\(\mu_{Tf}(t)\leq C\|f\|_1/t\)を示せば十分である．
+\(f\)を\(\Om\)の外で0拡張し，\(t>0\)をfixする．\(\Om\subset K_0\)かつ\(\int_{K_0}|f|\leq t|K_0|\)なるcube \(K_0\)をとる．以下では\(T\)を\(K_0\)上のNewtonian potentialの2階微分として扱う．
+\(|f|\)にC--Z decompositionを施し，subcube \(\{K_l\}_l\)を
+\[
+ t<\frac1{|K_l|}\int_{K_l}|f|\leq2^nt,\qquad
+ |f|\leq t\quad\text{a.e. on }G=K_0\setminus\bigcup_lK_l
+\]
+となるようにとる．
+\(f\)をgood partとbad partに分ける；
+\[
+ g(x)=\begin{cases}
+ f(x)&x\in G,\\
+ \dfrac1{|K_l|}\int_{K_l}f&x\in K_l
+ \end{cases},
+ \qquad b=f-g.
+\]
+すると\(|g|\leq2^nt\) a.e., \(b=0\) on \(G\), \(\int_{K_l}b=0\)である．また\(\|g\|_1\leq\|f\|_1,\ \|b\|_1\leq2\|f\|_1\)である．
+\(T\)の線形性から\(Tf=Tg+Tb\)なので，
+\[
+ \mu_{Tf}(t)\leq\mu_{Tg}(t/2)+\mu_{Tb}(t/2).
+\]
+
+\item \(Tg\)の評価．Chebyshevの不等式より
+\begin{align*}
+ \mu_{Tg}(t/2)&\leq\frac4{t^2}\int_{K_0}|g|^2\\
+ &\leq\frac4{t^2}2^nt\int_{K_0}|g|
+ \leq\frac{2^{n+2}}t\int_{K_0}|f|.
+\end{align*}
+
+\item \(Tb\)の評価．\(b_l=b\chi_{K_l}\)とおけば\(b=\sum_l b_l\) in \(L^2\)であり，\(Tb=\sum_l Tb_l\) in \(L^2\)である．
+\(l\)をfixし，\(b_{lm}\in C_c^\infty(\operatorname{int}K_l)\)を\(b_{lm}\to b_l\) in \(L^2\)かつ\(\int b_{lm}=\int b_l=0\)となるようにとる．
+実際，最初に近似列をとってから，\(\psi\in C_c^\infty(\operatorname{int}K_l),\ \int\psi=1\)を用いて
+\[
+ c_{lm}=b_{lm}-\left(\int_{K_l}b_{lm}\right)\psi
+\]
+に置き換えればよい．
+\[
+ \left|\int_{K_l}b_{lm}\right|
+ =\left|\int_{K_l}(b_{lm}-b_l)\right|
+ \leq|K_l|^{1/2}\|b_{lm}-b_l\|_2\to0
+\]
+なので\(L^2\)収束は保たれる．以下，このように補正した列を再び\(b_{lm}\)と書く．
+
+\(x\notin K_l\)とし，\(\bar y\)を\(K_l\)の中心とすれば
+\begin{align*}
+ Tb_{lm}(x)&=\int_{K_l}D_{ij}\Gamma(x-y)b_{lm}(y)~dy\\
+ &=\int_{K_l}(D_{ij}\Gamma(x-y)-D_{ij}\Gamma(x-\bar y))b_{lm}(y)~dy.
+\end{align*}
+\(\delta=\delta_l=\diam K_l\)とおく．平均値の定理（\(\hat y\)は\(y\)と\(\bar y\)を結ぶ線分上）より
+\begin{align*}
+ |Tb_{lm}(x)|
+ &\leq\int_{K_l}|y-\bar y|\,|DD_{ij}\Gamma(x-\hat y)|\,|b_{lm}(y)|~dy\\
+ &\leq C(n)\delta\dist(x,K_l)^{-n-1}\int_{K_l}|b_{lm}(y)|~dy.
+\end{align*}
+\(B_l=B_\delta(\bar y)\)とすれば，\(x\notin B_l\)に対して
+\(\dist(x,K_l)\geq|x-\bar y|-\delta/2\geq|x-\bar y|/2\)である．
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) circle (2); \draw (0,0) circle (1);
+\draw (-.707,-.707) rectangle (.707,.707);
+\draw (-.707,-.707)--(.707,.707) node[midway,above left] {$\delta$};
+\fill (0,0) circle (1.5pt) node[below] {$\bar y$};
+\fill (2.5,2) circle (1.5pt) node[right] {$x$};
+\draw (0,0)--(2.5,2);
+\draw[<->] (-.707,-.9)--(.707,-.9) node[midway,below] {$\delta/\sqrt n$};
+\node at (-1.5,1.7) {$B_l$}; \node at (-.5,.95) {$K_l$};
+\end{tikzpicture}
+\end{center}
+従って
+\begin{align*}
+ \int_{K_0\setminus B_l}|Tb_{lm}|
+ &\leq C(n)\delta\left(\int_{K_l}|b_{lm}|\right)
+ \int_{K_0\setminus B_l}\dist(x,K_l)^{-n-1}~dx\\
+ &\leq C(n)\delta\left(\int_{K_l}|b_{lm}|\right)
+ \int_{|x|>\delta/2}|x|^{-n-1}~dx\\
+ &\leq C(n)\int_{K_l}|b_{lm}|.
+\end{align*}
+\(m\to\infty\)として（\(T\)の\(L^2\)有界性と有界集合上での\(L^1\)収束を用いる）
+\[
+ \int_{K_0\setminus B_l}|Tb_l|\leq C(n)\int_{K_l}|b_l|.
+\]
+\(F^*=\bigcup_lB_l,\ G^*=K_0\setminus F^*\)とおく．\(L^2\)で収束する部分和に対して三角不等式を用い，極限をとれば
+\[
+ \int_{G^*}|Tb|\leq C(n)\sum_l\int_{K_l}|b_l|
+ =C(n)\int_{K_0}|b|\leq C(n)\int_{K_0}|f|.
+\]
+従って
+\[
+ |\{x\in G^*:|Tb(x)|>t/2\}|\leq\frac Ct\|f\|_1.
+\]
+一方，\(|K_l|=(\delta_l/\sqrt n)^n,\ |B_l|=\omega_n\delta_l^n\)であるから
+\begin{align*}
+ |F^*|&\leq\sum_l|B_l|
+ =\omega_n n^{n/2}\sum_l|K_l|\\
+ &\leq\frac{\omega_n n^{n/2}}t\sum_l\int_{K_l}|f|
+ \leq\frac Ct\|f\|_1.
+\end{align*}
+以上より\(T\)はweak \((1,1)\)である．Marcinkiewiczの補間定理より\(1<p<2\)に対してstrong \((p,p)\)となる．
+
+\item \(p>2\)の場合．\(f,g\in C_c^\infty(\Om)\)に対して
+\begin{align*}
+ \int_\Om(Tf)g&=\int_\Om wD_{ij}g\\
+ &=\int_\Om\int_\Om\Gamma(x-y)f(y)D_{ij}g(x)~dxdy\\
+ &=\int_\Om f(Tg)
+ \leq\|f\|_p\|Tg\|_{p'}.
+\end{align*}
+ここで核の対称性と微分を\(g\)に移せることを用いた．\(1<p'<2\)より
+\[
+ \|Tf\|_p=\sup_{\substack{g\in C_c^\infty(\Om)\\\|g\|_{p'}=1}}
+ \left|\int_\Om(Tf)g\right|
+ \leq C(n,p)\|f\|_p.
+\]
+最後に一般の\(f\in L^p(\Om)\)については\(C_c^\infty(\Om)\)による近似列をとる．\(N,DN\)の\(L^p\)有界性と今得た\(D^2N\)の評価より\(Nf_m\to Nf\) in \(W^{2,p}(\Om)\)となり，\(\Delta Nf=f\)および所望の評価を得る．
+\end{enumerate}
+\end{proof}
+
+\begin{screen}
+\begin{cor}[GT, Corollary 9.10]
+\(\Om\subset\mathbb R^n\)は領域，\(u\in W_0^{2,p}(\Om),\ 1<p<\infty\)とする．このとき
+\[
+ \|D^2u\|_p\leq C(n,p)\|\Delta u\|_p.
+\]
+特に\(p=2\)のとき\(\|D^2u\|_2=\|\Delta u\|_2\)である．
+\end{cor}
+\end{screen}
+\begin{proof}
+\(u\in C_c^\infty(\Om)\)のとき，\(f=\Delta u\)とおけば全空間に0拡張して\(u=Nf\)である（基本解の分布微分の性質による）．台を含む十分大きな球においてCalderón--Zygmund inequalityを適用し，
+\(\|D^2u\|_p\leq C\|\Delta u\|_p\)を得る．\(p=2\)の場合の等号も同様である．あとはdensityによる．
+\end{proof}
 
 \end{document}
