@@ -1772,6 +1772,287 @@ Coarea formulaはFubiniの定理のcurvilinearな一般化だと思える．実�
  \end{align*}
 \end{proof}
 
+
+\section{Sets of finite perimeter}
+
+\subsection{Structure theorem for sets of finite perimeter (De Giorgi)}
+{\color{red}（確認事項）以下の手書きノートはEGの5.7.3から始まっている．有限周長集合の定義，perimeter measureの構成，blow-up theorem及び密度評価の証明は現時点の既存TeXには未収録である．以下では手書きノートと同様にこれらを既知として扱う．}
+
+\(E\subset\mathbb R^n\)をset of locally finite perimeter in \(\mathbb R^n\)とする．Reduced boundaryの定義を思い出す；
+\[
+ x\in\partial^*E\iff
+ \begin{cases}
+ \|\partial E\|(B(x,r))>0\quad(\forall r>0),\\
+ \displaystyle\exists\lim_{r\downarrow0}\frac{1}{\|\partial E\|(B(x,r))}
+ \int_{B(x,r)}\nu_E\,d\|\partial E\|\in S^{n-1}.
+ \end{cases}
+\]
+この極限を\(\nu_E(x)\)と書く．
+
+\underline{Statement of structure theorem.}
+\[
+ \partial^*E=\bigcup_{k=1}^\infty K_k\cup N,\qquad
+ K_k\subset S_k\ (S_k:\ C^1\text{-surface}),\qquad
+ \|\partial E\|(N)=0.
+\]
+また，\(\|\partial E\|=\mathcal H^{n-1}\llcorner\partial^*E\)である．
+
+\begin{example}
+ \(E=[0,1]^2\subset\mathbb R^2\)とする．辺の内部はreduced boundaryに属するが，角では法線の平均の極限が単位球面に属さない．
+ \begin{center}
+ \begin{tikzpicture}[scale=2]
+ \draw (0,0) rectangle (1,1);
+ \fill (.5,0) circle (.7pt) node[above] {$\partial^*E$};
+ \draw[->] (.5,0)--(.5,-.35) node[below] {$\nu_E(x)$};
+ \fill (1,1) circle (.7pt);
+ \foreach \a in {.82,.9,.98}{\draw[->] (\a,1)--(\a,1.23);\draw[->] (1,\a)--(1.23,\a);}
+ \draw[->] (1.4,.5)--(1.9,.5) node[midway,above] {$r\to0$};
+ \draw[->] (2.15,.2)--(3.1,.2);
+ \draw[->] (2.4,-.05)--(2.4,.85);
+ \draw[->,thick] (2.4,.2)--(2.75,.55);
+ \node[right] at (2.75,.55) {$\notin S^1$};
+ \node[below] at (2.4,.1) {$\notin\partial^*E$};
+ \end{tikzpicture}
+ \end{center}
+\end{example}
+
+\begin{lemma}\label{lem:gmt-structure-measure}
+ 任意の\(B\subset\partial^*E\)に対して，
+ \[\mathcal H^{n-1}(B)\leq C(n)\|\partial E\|(B).\]
+\end{lemma}
+\begin{proof}
+ \(\varepsilon,\delta>0\)を固定する．\(\|\partial E\|(B)<\infty\)としてよい．開集合\(U\subset\mathbb R^n\)であって，\(B\subset U\)かつ
+ \[\|\partial E\|(U)\leq\|\partial E\|(B)+\varepsilon\]
+ なるものをとる．任意の\(x\in\partial^*E\)に対して
+ \[\liminf_{r\downarrow0}\frac{\|\partial E\|(B(x,r))}{r^{n-1}}\geq A>0\]
+ であった．
+ \[
+ \mathscr F\coloneq\left\{B(x,r)\ \middle|\
+ \begin{array}{l}
+ x\in B,\ B(x,r)\subset U,\\
+ \|\partial E\|(B(x,r))\geq Ar^{n-1}
+ \end{array}\right\}.
+ \]
+ {\color{red}（確認事項）Vitali covering lemmaの適用と以下の\(\mathcal H^{n-1}_{10\delta}\)の評価には\(0<r<\delta\)という制限が必要である．また密度の下限が\(A\)以上という仮定からは，例えば\(A/2\)を用いて十分小さい半径での評価を得るのが確実である．}
+ Vitaliよりdisjoint ballsの族\(\{B(x_i,r_i)\}_{i=1}^\infty\subset\mathscr F\)で，\(B\subset\bigcup_i B(x_i,5r_i)\)なるものがとれる．ゆえに
+ \begin{align*}
+ \mathcal H^{n-1}_{10\delta}(B)
+ &\leq\sum_{i=1}^\infty\alpha(n-1)(5r_i)^{n-1}\\
+ &\leq C(n)\sum_{i=1}^\infty\|\partial E\|(B(x_i,r_i))\\
+ &\leq C(n)\|\partial E\|(U)\\
+ &\leq C(n)(\|\partial E\|(B)+\varepsilon).
+ \end{align*}
+ {\color{red}（確認事項）最後に\(\delta\downarrow0,\ \varepsilon\downarrow0\)とする．}
+\end{proof}
+
+\begin{screen}
+ \begin{theorem}[De Giorgi]\label{thm:gmt-degiorgi-structure}
+ \(E\subset\mathbb R^n\)をset of locally finite perimeterとする．
+ \begin{enumerate}[(i)]
+ \item \(\displaystyle\partial^*E=\bigcup_{k=1}^\infty K_k\cup N\)，ただし\(\|\partial E\|(N)=0\)，\(K_k\)はcompactで，ある\(C^1\)-hypersurface \(S_k\)に含まれる．
+ \item \(\nu_E|_{K_k}\)は\(S_k\)のnormalである．
+ \item \(\|\partial E\|=\mathcal H^{n-1}\llcorner\partial^*E\)．
+ \end{enumerate}
+ \end{theorem}
+\end{screen}
+\begin{proof}
+ 前回，次を示した；任意の\(x\in\partial^*E\)に対して，
+ \begin{equation}\label{eq:gmt-structure-halfspace}
+ \begin{aligned}
+ \lim_{r\downarrow0}\frac{\mathcal L^n(B(x,r)\cap E\cap H^+(x))}{r^n}&=0,\\
+ \lim_{r\downarrow0}\frac{\mathcal L^n((B(x,r)\setminus E)\cap H^-(x))}{r^n}&=0.
+ \end{aligned}
+ \end{equation}
+ ただし\(H(x)=\{y\in\mathbb R^n\mid\nu_E(x)\cdot(y-x)=0\}\)とする．
+ \begin{center}
+ \begin{tikzpicture}
+ \draw[fill=gray!15] (-2,-1.3)--(-2,-.9) .. controls (-1.2,-.4) and (-.5,0) .. (0,0) .. controls (.8,0) and (1.4,-.7) .. (1.6,-1.3)--cycle;
+ \draw (-2.4,0)--(2.4,0) node[right] {$H(x)$};
+ \fill (0,0) circle (1.5pt) node[below] {$x$};
+ \draw[->] (0,0)--(0,1) node[above] {$\nu_E(x)$};
+ \node at (1.8,.4) {$H^+(x)$};\node at (1.8,-.45) {$H^-(x)$};\node at (-.8,-.8) {$E$};
+ \end{tikzpicture}
+ \end{center}
+ Egoroffの定理を繰り返し使うことで，互いに素な\(\|\partial E\|\)-可測集合\(F_i\subset\partial^*E\)の族で，
+ \begin{gather*}
+ \|\partial E\|\left(\partial^*E\setminus\bigcup_iF_i\right)=0,
+ \qquad \|\partial E\|(F_i)<\infty,\\
+ \lim_{r\downarrow0}\sup_{x\in F_i}\frac{\mathcal L^n(B(x,r)\cap E\cap H^+(x))}{r^n}=0,\\
+ \lim_{r\downarrow0}\sup_{x\in F_i}\frac{\mathcal L^n((B(x,r)\setminus E)\cap H^-(x))}{r^n}=0
+ \end{gather*}
+ なるものがとれる．
+ （Egoroffの定理：\(\|\partial E\|(A)<\infty\)，\(f_k\to f\) a.e. on \(A\)ならば，任意の\(\varepsilon>0\)に対し\(\|\partial E\|\)-可測な\(B\subset A\)で，\(\|\partial E\|(A)\leq\|\partial E\|(B)+\varepsilon\)，\(f_k\to f\) uniformly on \(B\)なるものが存在する．\(\partial^*E\cap B(k)\)に対して\(\varepsilon=1/k\)として適用し，disjointになるように整形する．）
+ {\color{red}（確認事項）Egoroffの定理は函数列に対する定理なので，連続変数\(r\downarrow0\)についての一様収束を得るには，例えば各誤差函数について\(0<r<1/j\)での上限をとった函数列に適用する．\(r>0\)についての連続性により有理半径で上限をとれば可測性を確認できる．}
+ Lusinの定理より，各\(i\)に対して互いに素なcompact sets \(E_i^j\subset F_i\)であって，
+ \[\|\partial E\|\left(F_i\setminus\bigcup_j E_i^j\right)=0,\qquad \nu_E|_{E_i^j}:\text{continuous}\]
+ なるものがとれる．\(\{E_i^j\}_{i,j}\)を並べ替えて\(\{K_k\}_{k=1}^\infty\)とする．このとき
+ \begin{equation}\label{eq:gmt-structure-uniform}
+ \begin{gathered}
+ \partial^*E=\bigcup_k K_k\cup N,\quad\|\partial E\|(N)=0,\\
+ \lim_{r\downarrow0}\sup_{x\in K_k}\frac{\mathcal L^n(B(x,r)\cap E\cap H^+(x))}{r^n}=0,\\
+ \lim_{r\downarrow0}\sup_{x\in K_k}\frac{\mathcal L^n((B(x,r)\setminus E)\cap H^-(x))}{r^n}=0,\\
+ \nu_E|_{K_k}:\text{continuous}.
+ \end{gathered}
+ \end{equation}
+ 以下，\(\nu_E|_{K_k}\)が\(\mathbb R^n\)全体に\(C^1\)函数のgradientとして拡張できることを示す．
+
+ \underline{Whitney extension theorem.}
+ \(C\subset\mathbb R^n\)をclosed set，\(f:C\to\mathbb R,\ d:C\to\mathbb R^n\)をcontinuousとする．任意のcompact set \(K\subset C\)に対して
+ \[
+ \rho_K(\delta)\coloneq\sup\left\{\frac{|f(x)-f(y)-d(x)\cdot(x-y)|}{|x-y|}
+ \ \middle|\ \begin{array}{l}x,y\in K,\\0<|x-y|\leq\delta\end{array}\right\}\to0
+ \]
+ as \(\delta\downarrow0\)であれば，\(\overline f:\mathbb R^n\to\mathbb R\), \(C^1\)であって\(\overline f=f,\ D\overline f=d\) on \(C\)なるものが存在する．
+
+ これを\(f=0,\ d=\nu_E\) on \(K_k\)に対して使いたい．
+ \[
+ \rho_k(\delta)\coloneq\sup\left\{\frac{|\nu_E(x)\cdot(x-y)|}{|x-y|}
+ \ \middle|\ \begin{array}{l}x,y\in K_k,\\0<|x-y|\leq\delta\end{array}\right\}.
+ \]
+ \underline{Claim.} \(\rho_k(\delta)\to0\) as \(\delta\downarrow0\)．
+
+ \(0<\varepsilon<1\)及び\(k\in\mathbb N\)を固定する．\eqref{eq:gmt-structure-uniform}より，ある\(0<\delta<1\)に対して，任意の\(z\in K_k,\ r<\delta\)について
+ \begin{align*}
+ \mathcal L^n(B(z,r)\cap E\cap H^+(z))
+ &<\frac{\varepsilon^n}{2^{n+2}}\alpha(n)r^n,\\
+ \mathcal L^n(B(z,r)\cap E\cap H^-(z))
+ &>\alpha(n)\left(\frac12-\frac{\varepsilon^n}{2^{n+2}}\right)r^n.
+ \end{align*}
+ \(x,y\in K_k,\ 0<|x-y|\leq\delta\)とする．背理法で示す．
+ \underline{Case 1.} \(\nu_E(x)\cdot(x-y)>\varepsilon|x-y|\)．特に\(y\in H^-(x)\)である．このとき
+ \[B(y,\varepsilon|x-y|)\subset H^-(x)\cap B(x,2|x-y|)\]
+ が成立する．実際，\(z\in B(y,\varepsilon|x-y|)\)とすると，
+ \begin{align*}
+ \nu_E(x)\cdot(z-x)&=\nu_E(x)\cdot(y-x)+\nu_E(x)\cdot(z-y)\\
+ &>\varepsilon|x-y|-|z-y|\\
+ &>\varepsilon|x-y|-\varepsilon|x-y|=0,
+ \end{align*}
+ \[|x-z|\leq|x-y|+|y-z|\leq |x-y|+\varepsilon|x-y|\leq2|x-y|.\]
+ {\color{red}（符号の誤り）Case 1の仮定からは\(\nu_E(x)\cdot(y-x)<-\varepsilon|x-y|\)である．したがって上の内積は実際には\(-\varepsilon|x-y|+|z-y|<0\)と評価される．また\(r=2|x-y|<\delta\)を保証するため，最初に\(0<|x-y|<\delta/2\)と制限する必要がある．}
+ \begin{center}
+ \begin{tikzpicture}
+ \draw (-2.5,0)--(2.5,0);\node at (2,.35) {$H^+$};\node at (2,-.35) {$H^-$};
+ \fill (0,0) circle (1.5pt) node[above left] {$x$};\draw[->] (0,0)--(0,.85) node[above] {$\nu_E(x)$};
+ \draw (-2,-.8) .. controls (-1.1,-.3) and (-.5,0) .. (0,0) .. controls (.7,0) and (1,-.8) .. (1.2,-1.6);
+ \fill (-1,-.9) circle (1.5pt) node[below] {$y$};\draw (0,0)--(-1,-.9);\draw (-1,-.9) circle (.55);\draw[dashed] (0,0) circle (2.7);
+ \end{tikzpicture}
+ \end{center}
+ 一方，\(x,y\in K_k\)より
+ \[\mathcal L^n(B(x,2|x-y|)\cap E\cap H^+(x))\leq\frac{\varepsilon^n}{4}\alpha(n)|x-y|^n,\]
+ \begin{align*}
+ \mathcal L^n(B(y,\varepsilon|x-y|)\cap E)
+ &\geq\mathcal L^n(B(y,\varepsilon|x-y|)\cap E\cap H^-(y))\\
+ &>\alpha(n)\left(\frac12-\frac{\varepsilon^n}{2^{n+2}}\right)\varepsilon^n|x-y|^n\\
+ &>\frac{\alpha(n)}4\varepsilon^n|x-y|^n.
+ \end{align*}
+ 集合の包含に矛盾する．Case 2も同様．
+
+ {\color{red}（証明の誤り）上の包含は\(H^-(x)\)への包含であるが，直前の上からの評価は\(H^+(x)\)における\(E\)の測度に対するものであり，このままでは矛盾しない．Case 1では両方の測度評価を\(E^c\)に対して行う必要がある．反対符号の場合には\(H^+(x)\)への包含と\(E\)の測度評価を組み合わせればよい．原文の計算は変更していない．}
+
+ これによりClaimが成立する．Whitney's extension theoremより各\(k\)に対して\(\overline f_k:\mathbb R^n\to\mathbb R\), \(C^1\)であって，\(\overline f_k=0,\ D\overline f_k=\nu_E\) on \(K_k\)なるものが存在する．
+ \[S_k\coloneq\{\overline f_k=0,\ |D\overline f_k|>1/2\}\]
+ とおく．陰函数定理より\(S_k\)は\(C^1\)-hypersurface in \(\mathbb R^n\)であり，(i),(ii)が従う．
+
+ (iii) \(\mathcal H^{n-1}\llcorner\partial^*E=\|\partial E\|\)を示す．\(B\subset\partial^*E\)をBorel setとする．補題\ref{lem:gmt-structure-measure}より
+ \[\mathcal H^{n-1}(B\cap N)\leq C\|\partial E\|(B\cap N)=0.\]
+ 各\(k\in\mathbb N\)に対して\(\mu_k\coloneq\mathcal H^{n-1}\llcorner S_k\)とすると，\(x\in K_k\)において
+ \[\lim_{r\downarrow0}\frac{\mu_k(B(x,r))}{\alpha(n-1)r^{n-1}}=1.\]
+ \begin{center}
+ \begin{tikzpicture}
+ \draw (-2,-.6) .. controls (-.5,.9) and (1.2,.9) .. (2,-.4) node[right] {$S_k$};
+ \draw (0,.55) circle (.5);\fill (0,.55) circle (1.2pt) node[below] {$x$};
+ \end{tikzpicture}
+ \end{center}
+ 一方，EG Theorem 5.14 (iii)より，\(x\in K_k\)に対して
+ \[\lim_{r\downarrow0}\frac{\|\partial E\|(B(x,r))}{\alpha(n-1)r^{n-1}}=1.\]
+ ゆえに
+ \[\lim_{r\downarrow0}\frac{\mu_k(B(x,r))}{\|\partial E\|(B(x,r))}=1.\]
+ また絶対連続性\(\mathcal H^{n-1}\llcorner\partial^*E\ll\|\partial E\|\)が従う．
+ \[B\cap\partial^*E=\bigcup_k(K_k\cap B)\cup(B\cap N)\]
+ はdisjointである．密度が1であることからRadon--Nikodym微分は1であり，
+ \[\mu_k(B\cap K_k)=\mathcal H^{n-1}(B\cap K_k)=\|\partial E\|(B\cap K_k).\]
+ \(k\)について和をとればよい．
+ {\color{red}（確認事項）\(\mu_k\)全体の\(\|\partial E\|\)に関する絶対連続性が示されたわけではない．\(K_k\)上への制限測度を用いるか，\(S_k\)の\(K_k\)近傍での局所有限性を確認して測度の微分定理をLebesgue分解に適用する必要がある．また\(\|\partial E\|\)が\(\partial^*E\)に集中することを既知として用いている．}
+\end{proof}
+
+\subsection{Gauss--Green theorem}
+\begin{screen}
+ \begin{definition}
+ \(E\subset\mathbb R^n\)をset of finite perimeterとする．Measure theoretic boundary \(\partial_*E\)を次で定める；
+ \[
+ x\in\partial_*E\iff
+ \begin{cases}
+ \displaystyle\limsup_{r\downarrow0}\frac{\mathcal L^n(B(x,r)\cap E)}{r^n}>0,\\
+ \displaystyle\limsup_{r\downarrow0}\frac{\mathcal L^n(B(x,r)\setminus E)}{r^n}>0.
+ \end{cases}
+ \]
+ \end{definition}
+\end{screen}
+\begin{lemma}\label{lem:gmt-essential-boundary}
+ \begin{enumerate}[(i)]
+ \item \(\partial^*E\subset\partial_*E\)．
+ \item \(\mathcal H^{n-1}(\partial_*E\setminus\partial^*E)=0\)．
+ \end{enumerate}
+\end{lemma}
+\begin{center}
+\begin{tikzpicture}
+ \draw (0,0) rectangle (2,1.6);\fill[gray!30] (0,0)--(.35,0) arc (0:90:.35)--cycle;
+ \fill (0,0) circle (1.5pt);\draw[<-] (0,0)--(-.7,-.6) node[below] {$\partial_*E\setminus\partial^*E$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+ (i)は\(\partial^*E\)の点での\(\mathcal L^n\)に関するuniversal density boundsより従う．
+
+ (ii) covering argument．
+ \underline{Claim.} 任意の\(x\in\partial_*E\)に対して
+ \[\limsup_{r\downarrow0}\frac{\|\partial E\|(B(x,r))}{r^{n-1}}>0.\]
+ \(r\mapsto\mathcal L^n(B(x,r)\cap E)/(\alpha(n)r^n)\)はcontinuousで，値域は\([0,1]\)に含まれる．ある\(0\leq\alpha\leq1\)及び\(r_j\downarrow0\)であって
+ \[\frac{\mathcal L^n(B(x,r_j)\cap E)}{\alpha(n)r_j^n}\to\alpha\]
+ なるものがとれる．\(x\in\partial_*E\)だから\(0<\alpha<1\)となるようにとる．Relative isoperimetric inequalityより
+ \begin{align*}
+ \frac{\|\partial E\|(B(x,r_j))}{r_j^{n-1}}
+ &\geq C\left(\min\left\{\frac{\mathcal L^n(B(x,r_j)\cap E)}{r_j^n},
+ \frac{\mathcal L^n(B(x,r_j)\setminus E)}{r_j^n}\right\}\right)^{1-1/n}\\
+ &\longrightarrow C\bigl(\alpha(n)\min\{\alpha,1-\alpha\}\bigr)^{1-1/n}>0.
+ \end{align*}
+ {\color{red}（確認事項）\(0<\alpha<1\)となる集積値の存在には，上の函数の連続性と\(\partial_*E\)の二つのlimsup条件を合わせて用いる．}
+ \underline{Conclusion.} 任意の\(\sigma>0\)について
+ \[\mathcal H^{n-1}(A_\sigma)=0,\]
+ \[
+ A_\sigma=\left\{x\in\partial_*E\setminus\partial^*E\ \middle|\
+ \limsup_{r\downarrow0}\frac{\|\partial E\|(B(x,r))}{r^{n-1}}\geq\sigma\right\}.
+ \]
+ \(\varepsilon,\delta>0\)を固定する．開集合\(U\)であって，\(A_\sigma\subset U\)，\(\|\partial E\|(U)\leq\|\partial E\|(A_\sigma)+\varepsilon\)なるものがとれる．Vitaliを用いればよい．
+ {\color{red}（確認事項）ここは手書きでも省略されている．\(\|\partial E\|(A_\sigma)=0\)（perimeter measureの\(\partial^*E\)への集中）と，任意に小さい半径での\(\sigma/2\)を用いた下限評価を用いる必要がある．最後に\(\sigma=1/j\)とした可算和で(ii)を得る．}
+\end{proof}
+
+\begin{screen}
+ \begin{theorem}[Gauss--Green theorem]\label{thm:gmt-gauss-green}
+ \(E\)をset of locally finite perimeterとする．
+ \begin{enumerate}[(i)]
+ \item 任意のcompact set \(K\subset\mathbb R^n\)に対して\(\mathcal H^{n-1}(\partial_*E\cap K)<\infty\)．
+ \item \(\mathcal H^{n-1}\)-a.e.\ \(x\in\partial_*E\)に対し，measure theoretic unit outer normal \(\nu_E(x)\)が存在して，
+ \[
+ \int_E\operatorname{div}\phi\,dx
+ =\int_{\partial_*E}\phi\cdot\nu_E\,d\mathcal H^{n-1}
+ \]
+ \hfill\(\forall\phi\in C_c^1(\mathbb R^n;\mathbb R^n)\).
+ \end{enumerate}
+ \end{theorem}
+\end{screen}
+\begin{proof}
+ \(\mathcal H^{n-1}\)-a.e.\ \(x\in\partial_*E\)は\(\partial^*E\)に属するので，
+ \[\lim_{r\downarrow0}\frac{\mathcal L^n(B(x,r)\cap E\cap H^+(x))}{r^n}=0.\]
+ \(\phi\in C_c^1(\mathbb R^n;\mathbb R^n)\)に対して
+ \begin{align*}
+ \int_E\operatorname{div}\phi\,dx
+ &=\int_{\mathbb R^n}\phi\cdot\nu_E\,d\|\partial E\|\\
+ &=\int_{\partial^*E}\phi\cdot\nu_E\,d\mathcal H^{n-1}\\
+ &=\int_{\partial_*E}\phi\cdot\nu_E\,d\mathcal H^{n-1}.
+ \end{align*}
+ {\color{red}（確認事項）(i)は構造定理と補題\ref{lem:gmt-essential-boundary}から\(\mathcal H^{n-1}(\partial_*E\cap K)=\|\partial E\|(K)<\infty\)として従う．手書きでは詳細が省略されていた．}
+\end{proof}
+
 \appendix
 
 
