@@ -1,0 +1,186 @@
+\documentclass{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,ascmac,tikz}
+\usetikzlibrary{patterns,arrows.meta}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\renewcommand{\proofname}{\textbf{証明}}
+\begin{document}
+\title{偏微分方程式による等周不等式の証明}
+\author{}
+\date{2026年12月12日 Mathtech 総会 発表資料}
+\maketitle
+\section{Introduction}
+伸び縮みしないひもが囲む領域で，面積が最大のものは何か？（cf. 女王 Dido の問題）
+\begin{center}
+\begin{tikzpicture}
+\draw[pattern=north east lines,pattern color=red!40] plot[smooth cycle] coordinates {(0,0)(.3,1)(1.5,.9)(2,1.1)(2.5,.3)(2,-.2)(1,.2)(.4,-.2)};
+\draw[pattern=north east lines,pattern color=red!40] (3.5,.5) ellipse (.3 and 1.3);
+\draw[pattern=north east lines,pattern color=red!40] plot[smooth cycle] coordinates {(4.5,0)(4.8,1.2)(5.2,1.4)(6,.3)(5.5,-.1)};
+\end{tikzpicture}
+\end{center}
+一般に，表面積の値を固定した領域たちの中で，体積が最大になるものは何か？ 等周不等式がこの問いに答える．
+\begin{screen}
+\begin{theorem}[Classical isoperimetric inequality]
+$\Omega\subset\mathbb R^n$ をなめらかな境界をもつ有界領域，$B$ を球とするとき，
+\[
+\frac{P(\Omega)}{|\Omega|^{(n-1)/n}}\geq
+\frac{P(B)}{|B|^{(n-1)/n}}.
+\]
+等号が成立するのは $\Omega$ が球のときに限る．
+\end{theorem}
+\end{screen}
+ここに $|\Omega|$ は体積，$P(\Omega)$ は表面積（周長，perimeter）である．つまり最初の問いの答えは円である．
+今回は PDE (Partial Differential Equations，偏微分方程式) 的なアプローチを紹介する．上の定理は古典的な等周不等式といわれる．一般化として測度論的な等周不等式もある．
+\begin{screen}
+\begin{theorem}[Measure theoretic isoperimetric inequality]
+$E\subset\mathbb R^n$ を有限周長集合，$|E|<+\infty$，$\|\partial E\|$ を perimeter measure とするとき，ある定数 $C$ に対して
+\[
+|E|^{1-1/n}\leq C\|\partial E\|(\mathbb R^n).
+\]
+\end{theorem}
+\end{screen}
+\section{等周不等式の証明}
+PDE 的なアプローチの部分を予め論じておく．
+$u\in C^2(\overline\Omega)$ を
+\[
+\begin{cases}
+\Delta u=c &\text{in }\Omega,\\
+\partial_\nu u=1 &\text{on }\partial\Omega
+\end{cases}
+\]
+の解とする．ここに $c$ は定数，$\nu$ は外向き単位法線ベクトルである．この $u$ の存在は今回は認める．
+\begin{center}
+\begin{tikzpicture}
+\fill[blue!8] (-2,-1)--(-2,0) to[out=40,in=140] (2,0)--(2,-1)--cycle;
+\draw (-2,0) to[out=40,in=140] (2,0) node[right]{$\partial\Omega$};
+\draw[-{Stealth}] (0,.84)--(0,1.7) node[above]{$\nu$};
+\node at (0,-.5){$\Omega$};
+\end{tikzpicture}
+\end{center}
+解 $u$ は定数を加えることを除いて一意である．実際，$u,v$ が解ならば $w=u-v$ は
+\[
+\Delta w=0\quad\text{in }\Omega,\qquad
+\partial_\nu w=0\quad\text{on }\partial\Omega
+\]
+を満たすが，発散定理より
+\[
+\int_\Omega|\nabla w|^2dx
+=-\int_\Omega w\Delta w\,dx+\int_{\partial\Omega}w\partial_\nu w\,ds=0.
+\]
+従って $|\nabla w|\equiv0$ であり，$w$ は定数である．
+また，発散定理より
+\[
+c|\Omega|=\int_\Omega\Delta u\,dx
+=\int_{\partial\Omega}\partial_\nu u\,ds
+=\int_{\partial\Omega}ds=P(\Omega).
+\]
+従って $c=P(\Omega)/|\Omega|$ でなければならない．
+
+$u$ の下側接触集合を $\Gamma_u$ とおく．すなわち，
+\[
+\Gamma_u:=\{x\in\Omega;\ u(y)\geq u(x)+\nabla u(x)\cdot(y-x)
+\quad(\forall y\in\overline\Omega)\}.
+\]
+$\Gamma_u$ は $u$ のグラフにおける接平面が $\overline\Omega$ 全体でグラフの下側にある点全体の集合である．
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\draw[thick] plot[smooth] coordinates {(-2,2)(-1.5,.6)(-1,0)(-.5,.6)(0,1.5)(.5,1.2)(1,.8)(1.5,1.1)(2,2.5)};
+\draw[red] (-2.4,0)--(2.4,0);
+\fill[blue] (-1,0) circle(2pt) node[below]{$x_1\in\Gamma_u$};
+\draw[red] (-.8,1.5)--(.8,1.5);
+\fill[red] (0,1.5) circle(2pt) node[above]{$x_2\notin\Gamma_u$};
+\node at (2.3,2.5){$u$};
+\end{tikzpicture}
+\end{center}
+$x\in\Gamma_u$ ならば $D^2u(x)\geq0$ である．
+area formula より，
+\begin{align*}
+|\nabla u(\Gamma_u)|
+&=\int_{\nabla u(\Gamma_u)}dy\\
+&\leq\int_{\mathbb R^n}\mathcal H^0(\Gamma_u\cap(\nabla u)^{-1}\{y\})\,d\mathcal H^n(y)\\
+&=\int_{\Gamma_u}|\det D^2u(x)|\,dx
+=\int_{\Gamma_u}\det D^2u(x)\,dx.
+\end{align*}
+ここでは Jacobian が非零であることや $\nabla u$ の単射性を仮定していない．
+
+\textbf{Claim.} $B_1(0)\subset\nabla u(\Gamma_u)$ が成立する．
+\begin{proof}
+$p\in B_1(0)$ をとると $|p|<1$ である．
+\begin{center}
+\begin{tikzpicture}
+\draw[->] (-2.6,-1.4)--(2.6,-1.4) node[right]{$y$};
+\draw[thick,domain=-2:2,samples=60] plot(\x,{.45*\x*\x+.3*\x});
+\draw[red,domain=-2.2:2.2] plot(\x,{.3*\x});
+\draw[domain=-2.2:2.2] plot(\x,{.3*\x-.8}) node[right]{$z=p\cdot y$};
+\foreach \x in {-1.5,-.75,0,.75,1.5}{\draw[blue,->] (\x,{.3*\x-.8})--(\x,{.45*\x*\x+.3*\x});}
+\fill[red] (0,0) circle(2pt);
+\draw[dashed] (0,0)--(0,-1.4) node[below]{$x$};
+\node at (1.8,2.5){$z=u(y)$};
+\end{tikzpicture}
+\end{center}
+$u(y)-p\cdot y$ は $\overline\Omega$ 上で最小値を達成する．境界上では
+\[
+\partial_\nu(u-p\cdot y)=1-p\cdot\nu\geq1-|p|>0
+\]
+なので，最小値を達成する点 $x$ は $\Omega$ の内部にある．従って
+$\nabla(u(y)-p\cdot y)|_{y=x}=0$，すなわち $p=\nabla u(x)$ である．
+また
+\[
+u(x)-\nabla u(x)\cdot x\leq u(y)-\nabla u(x)\cdot y
+\quad(\forall y\in\overline\Omega)
+\]
+だから $x\in\Gamma_u$ である．よって $p\in\nabla u(\Gamma_u)$．
+\end{proof}
+$D^2u(x)$ の固有値を $\lambda_1,\ldots,\lambda_n$ とすると，$\Gamma_u$ 上でこれらは非負であり，AM--GM より
+\[
+\det D^2u=\lambda_1\cdots\lambda_n
+\leq\left(\frac{\lambda_1+\cdots+\lambda_n}{n}\right)^n
+=\left(\frac{\operatorname{tr}D^2u}{n}\right)^n
+=\left(\frac{\Delta u}{n}\right)^n.
+\]
+従って，
+\begin{align*}
+|B_1(0)|&\leq|\nabla u(\Gamma_u)|\\
+&\leq\int_{\Gamma_u}\det D^2u(x)\,dx\\
+&\leq\int_{\Gamma_u}\left(\frac{\Delta u}{n}\right)^n dx\\
+&=\left(\frac{P(\Omega)}{n|\Omega|}\right)^n|\Gamma_u|\\
+&\leq\left(\frac{P(\Omega)}{n|\Omega|}\right)^n|\Omega|
+=\left(\frac{P(\Omega)}{n|\Omega|^{1-1/n}}\right)^n.
+\end{align*}
+一方，$P(B_1)=n|B_1|$ だから
+\[
+\frac{P(B_1)}{|B_1|^{1-1/n}}=n|B_1|^{1/n}
+\leq\frac{P(\Omega)}{|\Omega|^{1-1/n}}.
+\]
+半径 $r$ の球について $|B_r|=r^n|B_1|$，$P(B_r)=r^{n-1}P(B_1)$ なので，左辺の比は半径によらない．
+\section{等号成立条件について}
+等周不等式の等号が成立するとき，
+\begin{enumerate}
+\item AM--GM の等号成立条件より $\lambda_1=\cdots=\lambda_n$ a.e. on $\Gamma_u$．
+$\lambda_1+\cdots+\lambda_n=\Delta u=P(\Omega)/|\Omega|$ だから
+\[
+\lambda_1=\cdots=\lambda_n=\frac{P(\Omega)}{n|\Omega|}=:a.
+\]
+$D^2u$ は実対称行列なので直交対角化可能であり，$D^2u=aI$ a.e. on $\Gamma_u$．
+\item $\Gamma_u\subset\Omega$ による評価の等号成立条件より $|\Gamma_u|=|\Omega|$．
+$\Gamma_u$ は $\Omega$ において相対閉であるから，もし $\Gamma_u\ne\Omega$ ならば球 $B\subset\Omega\setminus\Gamma_u$ が存在し，
+$|\Gamma_u|<|\Gamma_u|+|B|\leq|\Omega|$ となる．従って $\Gamma_u=\Omega$．
+\end{enumerate}
+以上と $D^2u$ の連続性より $D^2u\equiv aI$ in $\Omega$．
+従って $\nabla(\nabla u(x)-ax)\equiv0$ in $\Omega$．
+$\Omega$ は連結なので $\nabla u(x)-ax\equiv y_0$ とおける．
+よって
+\[
+B_1(0)\subset\nabla u(\Gamma_u)=\nabla u(\Omega)=y_0+a\Omega.
+\]
+等号成立より $|B_1(0)|=|\nabla u(\Gamma_u)|=|y_0+a\Omega|$．
+これらはなめらかな境界をもつので $B_1(0)=y_0+a\Omega$．
+従って
+\[
+\Omega=B_{a^{-1}}(-a^{-1}y_0)
+\]
+は球である．
+\begin{thebibliography}{9}
+\bibitem[Ca]{Cabre} X. Cabré, \emph{Isoperimetric, Sobolev, and Eigenvalue Inequalities via the Alexandroff--Bakelman--Pucci method: a Survey}, arXiv:1507.04563v3, 2015.
+\end{thebibliography}
+\end{document}
